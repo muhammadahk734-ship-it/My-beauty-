@@ -17,7 +17,7 @@
           <p class="font-body text-body-md text-body-text text-pretty">“{{ r.quote | escape }}”</p>
         </div>
         <header class="flex items-center gap-gutter-sm lg:gap-gutter-md pt-gutter-xs lg:pt-gutter-sm lg:border-t lg:border-card-border">
-          <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-review-avatar text-on-review-avatar flex items-center justify-center font-label text-label-sm lg:text-label-lg shrink-0" aria-hidden="true">{{ r.name | split: ' ' | map: 'first' | join: '' | slice: 0, 2 | upcase }}</div>
+          <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-review-avatar text-on-review-avatar flex items-center justify-center font-label text-label-sm lg:text-label-lg shrink-0" aria-hidden="true">{%- assign initials = '' -%}{%- assign words = r.name | split: ' ' -%}{%- for w in words limit: 2 -%}{%- assign initials = initials | append: w.first -%}{%- endfor -%}{{ initials | upcase | escape }}</div>
           <div>
             <h3 class="font-title text-title-md text-heading">{{ r.name | escape }}</h3>
             <p class="font-body text-body-md text-muted-text">{% if r.verified_buyer %}<span class="lg:hidden">Verified Buyer</span><span class="hidden lg:inline">Verified Buyer · {{ r.product | escape }}</span>{% else %}{{ r.product | escape }}{% endif %}</p>

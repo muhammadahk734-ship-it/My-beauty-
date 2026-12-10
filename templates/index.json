@@ -220,8 +220,96 @@
     },
     "reviews": {
       "type": "hc-reviews",
-      "disabled": true,
-      "settings": {}
+      "settings": {
+        "eyebrow": "Community Notes",
+        "title": "Loved by Our Ritualists"
+      },
+      "blocks": {
+        "r0": {
+          "type": "review",
+          "settings": {
+            "name": "Elena Rostova",
+            "rating": 5,
+            "product": "Serum",
+            "quote": "The Velvet Plum Peptide Serum feels like liquid silk. Within two weeks my skin barrier felt calmer and noticeably more luminous.",
+            "verified_buyer": false
+          }
+        },
+        "r1": {
+          "type": "review",
+          "settings": {
+            "name": "Sora Lindqvist",
+            "rating": 5,
+            "product": "Cloud Cream",
+            "quote": "I replaced three heavy creams with the Rose Ceramide Cloud Cream. Zero stickiness, gorgeous plum-lidded jar on my vanity.",
+            "verified_buyer": false
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "name": "Maya Chen",
+            "rating": 5,
+            "product": "Lip Glaze",
+            "quote": "Silk Berry Peptide Lip Glaze gives the prettiest sheer rose tint and actually heals dry lips overnight.",
+            "verified_buyer": false
+          }
+        }
+      },
+      "block_order": [
+        "r0",
+        "r1",
+        "r2"
+      ]
+    },
+    "videos": {
+      "type": "hc-video-cards",
+      "settings": {
+        "eyebrow": "Watch the Ritual",
+        "title": "See It on Skin",
+        "text": "Short clips of each formula in use — tap a card to shop it.",
+        "anchor": "watch"
+      },
+      "blocks": {
+        "v0": {
+          "type": "video",
+          "settings": {
+            "name": "Velvet Plum Peptide Serum",
+            "caption": "How to apply",
+            "demo_price": 68
+          }
+        },
+        "v1": {
+          "type": "video",
+          "settings": {
+            "name": "Rose Ceramide Cloud Cream",
+            "caption": "Texture",
+            "demo_price": 54
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "name": "Silk Berry Peptide Lip Glaze",
+            "caption": "Swatch",
+            "demo_price": 28
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "name": "Midnight Orchid Eye Elixir",
+            "caption": "Morning routine",
+            "demo_price": 62
+          }
+        }
+      },
+      "block_order": [
+        "v0",
+        "v1",
+        "v2",
+        "v3"
+      ]
     }
   },
   "order": [
@@ -229,6 +317,7 @@
     "trust",
     "categories",
     "collection",
+    "videos",
     "banners",
     "offer",
     "reviews"

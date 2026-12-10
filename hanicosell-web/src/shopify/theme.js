@@ -3,6 +3,7 @@ import { initCatalog } from '../js/catalog.js';
 import { initCopyCode } from '../js/offer.js';
 import { initShopifyCart } from './cart.js';
 import { initShopifyNewsletter } from './newsletter.js';
+import { initVideoCards } from './videos.js';
 
 function init() {
   const settings = readSettings();
@@ -12,6 +13,7 @@ function init() {
   initCatalog(headerHeight);
   initShopifyNewsletter();
   initCopyCode();
+  initVideoCards();
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-menu-open]');
     if (btn) open($('#mobile-menu'), btn);
