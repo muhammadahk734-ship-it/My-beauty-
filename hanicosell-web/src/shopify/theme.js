@@ -4,16 +4,18 @@ import { initCopyCode } from '../js/offer.js';
 import { initShopifyCart } from './cart.js';
 import { initShopifyNewsletter } from './newsletter.js';
 import { initVideoCards } from './videos.js';
+import { initProduct } from './product.js';
 
 function init() {
   const settings = readSettings();
   const headerHeight = trackHeaderHeight();
   initDrawers();
-  initShopifyCart(settings);
+  const cart = initShopifyCart(settings);
   initCatalog(headerHeight);
   initShopifyNewsletter();
   initCopyCode();
   initVideoCards();
+  if (cart.addToCart) initProduct(cart);
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-menu-open]');
     if (btn) open($('#mobile-menu'), btn);

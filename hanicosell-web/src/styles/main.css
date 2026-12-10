@@ -34,6 +34,25 @@
 
   .img-placeholder { background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(116, 76, 130, 0.05) 14px 15px); }
 
+  /* Rich text from the Shopify product description */
+  .hc-rte > * + * { margin-top: 0.75em; }
+  .hc-rte h2, .hc-rte h3, .hc-rte h4 { @apply font-title text-title-md text-heading mt-gutter-md; }
+  .hc-rte ul { list-style: disc; padding-left: 1.25em; }
+  .hc-rte ol { list-style: decimal; padding-left: 1.25em; }
+  .hc-rte li + li { margin-top: 0.25em; }
+  .hc-rte a { @apply text-primary underline underline-offset-2; }
+  .hc-rte img { max-width: 100%; height: auto; border-radius: 12px; margin-top: 0.75em; }
+  .hc-rte table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
+  .hc-rte td, .hc-rte th { border: 1px solid theme('colors.card-border'); padding: 6px 8px; }
+
+  /* Shopify "Buy it now" button, restyled to match */
+  .hc-dynamic-checkout .shopify-payment-button__button--unbranded { @apply rounded-full bg-heading text-on-primary font-label text-label-lg min-h-[48px]; }
+  .hc-dynamic-checkout .shopify-payment-button__button--unbranded:hover:not([disabled]) { @apply bg-body-text; }
+  .hc-dynamic-checkout .shopify-payment-button__button--branded { border-radius: 9999px; overflow: hidden; }
+  .hc-dynamic-checkout .shopify-payment-button__more-options { @apply font-label text-label-sm text-muted-text underline mt-gutter-sm; }
+
+  [data-sticky-atc].is-visible { transform: none; }
+
   /* Drawers */
   .drawer { transition: visibility 0s linear 250ms; }
   .drawer.is-open { visibility: visible; transition-delay: 0s; }

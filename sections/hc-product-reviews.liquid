@@ -1,0 +1,21 @@
+{%- comment -%} Real product reviews from the Judge.me app (already installed on this store). {%- endcomment -%}
+<section id="reviews" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-xl lg:pb-section-lg scroll-mt-header">
+  <div class="rounded-md lg:rounded-lg bg-product-card border border-card-border p-gutter-lg lg:p-gutter-xl">
+    {%- if section.settings.eyebrow != blank -%}<span class="block font-label text-label-sm uppercase text-muted-text mb-gutter-xs">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading mb-gutter-md">{{ section.settings.title | escape }}</h2>
+    <div class="hc-reviews-widget font-body text-body-md text-body-text">
+      <div style="clear:both"></div>
+      <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget jdgm-outside-widget" data-id="{{ product.id }}">{%- if product.metafields.judgeme.widget != blank -%}{{ product.metafields.judgeme.widget }}{%- else -%}<p class="text-muted-text">No reviews yet. Be the first to share how this product works for you.</p>{%- endif -%}</div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product reviews",
+  "settings": [
+    { "type": "paragraph", "content": "Shows your Judge.me reviews for this product. Turn on the Judge.me app embed in Theme settings → App embeds for the full widget (write a review, photos)." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Community Notes" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Customer Reviews" }
+  ]
+}
+{% endschema %}

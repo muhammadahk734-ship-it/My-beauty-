@@ -3,7 +3,7 @@ import { $, $$, open, toast } from '../js/ui.js';
 /* Shopify AJAX cart (real cart, real checkout). Prices from Shopify are in cents. */
 export function initShopifyCart(settings) {
   const drawer = $('#cart-drawer');
-  if (!drawer) return;
+  if (!drawer) return {};
   const routes = settings.routes || {};
   const root = (routes.cart || '/cart').replace(/\/cart$/, '');
   const threshold = Number(settings.freeShippingThreshold) || 0;
@@ -96,16 +96,21 @@ export function initShopifyCart(settings) {
     if (quantity <= 0) $('[data-drawer-close][aria-label]', drawer)?.focus();
   }
 
+  /** Adds a variant to the Shopify cart, refreshes the drawer and opens it. Throws on failure. */
+  async function addToCart(variantId, quantity, name, opener) {
+    await api('/cart/add.js', { items: [{ id: variantId, quantity }] });
+    cart = await api('/cart.js');
+    render();
+    toast(`${name || 'Item'} added to cart`);
+    open(drawer, opener);
+  }
+
   async function add(btn) {
     const label = $('[data-label]', btn);
     btn.disabled = true;
     if (label) label.textContent = 'Adding…';
     try {
-      await api('/cart/add.js', { items: [{ id: Number(btn.dataset.addToCart), quantity: 1 }] });
-      cart = await api('/cart.js');
-      render();
-      toast(`${btn.dataset.name || 'Item'} added to cart`);
-      open(drawer, btn);
+      await addToCart(Number(btn.dataset.addToCart), 1, btn.dataset.name, btn);
     } catch (e) {
       toast(e.message || 'Could not add to cart');
     } finally {
@@ -123,4 +128,5 @@ export function initShopifyCart(settings) {
     if (opener) { open(drawer, opener); refresh(); }
   });
   refresh();
+  return { formatMoney: fmt, addToCart };
 }

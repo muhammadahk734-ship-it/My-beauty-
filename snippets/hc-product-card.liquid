@@ -1,7 +1,10 @@
-{%- comment -%} Product card for the Hanicosell collection section. Param: block {%- endcomment -%}
+{%- comment -%} Product card. Params: block (home collection block) or prod (any product, e.g. recommendations) {%- endcomment -%}
 {%- liquid
   assign b = block.settings
   assign p = b.product
+  if prod
+    assign p = prod
+  endif
   assign name = b.name | default: p.title
   assign short = b.short_name | default: name
   assign img = b.image | default: p.featured_image
@@ -24,7 +27,7 @@
     echo name | append: ' ' | append: short | append: ' ' | append: b.subtitle | append: ' ' | append: b.concern | append: ' ' | append: b.concern_short | append: ' ' | append: filter | downcase
   endcapture
 -%}
-<article data-product="{{ block.id }}" data-category="{{ filter }}" data-search-text="{{ search_text | escape }}" class="product-card group h-full flex flex-col justify-between rounded-md bg-product-card border border-card-border p-gutter-sm lg:p-gutter-md transition-transform duration-card-lift ease-card-lift hover:-translate-y-0.5" {{ block.shopify_attributes }}>
+<article data-product="{{ block.id | default: p.id }}" data-category="{{ filter }}" data-search-text="{{ search_text | escape }}" class="product-card group h-full flex flex-col justify-between rounded-md bg-product-card border border-card-border p-gutter-sm lg:p-gutter-md transition-transform duration-card-lift ease-card-lift hover:-translate-y-0.5" {% if block %}{{ block.shopify_attributes }}{% endif %}>
   <div>
     <div class="relative rounded-DEFAULT bg-surface-tint aspect-[3/4] mb-gutter-sm lg:mb-gutter-md overflow-hidden">
       {%- if p != blank -%}<a href="{{ p.url }}" class="absolute inset-0 z-[1]" tabindex="-1" aria-hidden="true"></a>{%- endif -%}

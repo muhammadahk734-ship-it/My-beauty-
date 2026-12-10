@@ -1,0 +1,52 @@
+{%- comment -%}
+  Loads Shopify's product recommendations after the page renders (fetch with section_id),
+  so the first paint stays fast. Hidden when Shopify has nothing to recommend.
+{%- endcomment -%}
+<section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-xl lg:pb-section-lg" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related">
+  {%- liquid
+    assign recs = recommendations.products
+    assign has = false
+    if recommendations.performed?
+      if recommendations.products_count > 0
+        assign has = true
+      else
+        assign fallback = section.settings.fallback | default: collections['all']
+        assign recs = fallback.products
+        for r in recs
+          if r.id != product.id
+            assign has = true
+            break
+          endif
+        endfor
+      endif
+    endif
+  -%}
+  {%- if has -%}
+    <div class="flex flex-wrap items-end justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-md lg:mb-gutter-xl">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<span class="hidden lg:block font-label text-label-sm uppercase text-muted-text mb-gutter-xs">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ section.settings.title | escape }}</h2>
+      </div>
+      <a href="{{ routes.all_products_collection_url }}" class="hidden lg:inline font-label text-label-lg text-primary hover:text-lid-accent transition-colors duration-state-change">View all →</a>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch">
+      {%- assign shown = 0 -%}
+      {%- for rec in recs -%}
+        {%- if rec.id == product.id or shown >= section.settings.limit -%}{%- continue -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {% render 'hc-product-card', prod: rec %}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Recommendations",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Complete the Ritual" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "You May Also Love" },
+    { "type": "collection", "id": "fallback", "label": "Show this collection when Shopify has no recommendations", "info": "Empty = all products." },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ]
+}
+{% endschema %}

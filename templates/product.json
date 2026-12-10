@@ -1,4 +1,89 @@
 {
-  "sections": { "main": { "type": "main-product", "settings": {} } },
-  "order": ["main"]
+  "layout": "hanicosell",
+  "sections": {
+    "main": {
+      "type": "hc-main-product",
+      "settings": {},
+      "blocks": {
+        "desc": {
+          "type": "accordion",
+          "settings": {
+            "title": "Description",
+            "source": "description",
+            "open": true
+          }
+        },
+        "benefits": {
+          "type": "accordion",
+          "settings": {
+            "title": "Benefits",
+            "source": "benefits",
+            "open": false
+          }
+        },
+        "features": {
+          "type": "accordion",
+          "settings": {
+            "title": "Features",
+            "source": "features",
+            "open": false
+          }
+        },
+        "how": {
+          "type": "accordion",
+          "settings": {
+            "title": "How to Use",
+            "source": "how_to_use",
+            "open": false
+          }
+        },
+        "ingr": {
+          "type": "accordion",
+          "settings": {
+            "title": "Ingredients",
+            "source": "ingredients_full",
+            "open": false
+          }
+        },
+        "specs": {
+          "type": "accordion",
+          "settings": {
+            "title": "Specifications",
+            "source": "specs",
+            "open": false
+          }
+        },
+        "box": {
+          "type": "accordion",
+          "settings": {
+            "title": "What's in the Box",
+            "source": "in_the_box",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "desc",
+        "benefits",
+        "features",
+        "how",
+        "ingr",
+        "specs",
+        "box"
+      ]
+    },
+    "recommendations": {
+      "type": "hc-recommendations",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "hc-product-reviews",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "recommendations",
+    "reviews"
+  ]
 }
