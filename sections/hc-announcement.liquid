@@ -1,0 +1,18 @@
+{%- liquid
+  assign m = section.settings.text_mobile
+  assign d = section.settings.text_desktop | default: m
+-%}
+{%- if m != blank or d != blank -%}
+<div class="bg-announcement-bar text-on-announcement-bar py-gutter-xs lg:py-gutter-sm px-page-margin lg:px-page-margin-desktop text-center">
+  <p class="font-label text-label-sm lg:tracking-wide"><span class="lg:hidden">{% render 'hc-fill', text: m %}</span><span class="hidden lg:inline">{% render 'hc-fill', text: d %}</span></p>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Hanicosell announcement",
+  "settings": [
+    { "type": "text", "id": "text_mobile", "label": "Text (phone)", "info": "{threshold} = free-shipping amount from theme settings.", "default": "Free Express Shipping on orders over {threshold}" },
+    { "type": "text", "id": "text_desktop", "label": "Text (desktop)", "info": "Leave empty to use the phone text." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#744C82">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+    <title>
+      {{ page_title }}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    {% render 'meta-tags' %}
+
+    {{ 'hc-cormorant-latin-600-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'hc-pt-sans-latin-400-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    <style>
+      @font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 500; font-display: swap; src: url({{ 'hc-cormorant-latin-500-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 600; font-display: swap; src: url({{ 'hc-cormorant-latin-600-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 700; font-display: swap; src: url({{ 'hc-cormorant-latin-700-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Cormorant'; font-style: italic; font-weight: 600; font-display: swap; src: url({{ 'hc-cormorant-latin-600-italic.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'PT Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url({{ 'hc-pt-sans-latin-400-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'PT Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url({{ 'hc-pt-sans-latin-700-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Spline Sans Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url({{ 'hc-spline-sans-mono-latin-500-normal.woff2' | asset_url }}) format('woff2'); }
+    </style>
+    {{ 'hanicosell.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'hanicosell.js' | asset_url }}" defer></script>
+    <script>document.documentElement.classList.replace('no-js','js');</script>
+    {{ content_for_header }}
+  </head>
+
+  <body class="bg-surface text-body-text font-body antialiased min-h-screen flex flex-col">
+    <a href="#main" class="skip-link">Skip to content</a>
+    {% sections 'hc-header-group' %}
+    <main id="main" class="flex-1">
+      {{ content_for_layout }}
+    </main>
+    {% sections 'hc-footer-group' %}
+
+    {% render 'hc-cart-drawer' %}
+
+    {%- if settings.whatsapp_number != blank -%}
+      {%- assign wa_number = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' -%}
+      <a href="https://wa.me/{{ wa_number }}?text={{ settings.whatsapp_message | url_encode }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"
+        class="fixed right-4 bottom-4 lg:right-6 lg:bottom-6 z-30 w-14 h-14 rounded-full bg-[#1F8F4E] text-white flex items-center justify-center shadow-[0_8px_24px_-8px_rgba(31,7,57,0.4)] transition-transform duration-card-lift hover:-translate-y-0.5">
+        <svg viewBox="0 0 24 24" class="w-7 h-7" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>
+      </a>
+    {%- endif -%}
+
+    <div data-toast role="status" aria-live="polite" class="toast fixed left-1/2 bottom-6 z-[60] -translate-x-1/2 rounded-full bg-heading text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg opacity-0 pointer-events-none"></div>
+
+    <script type="application/json" id="site-settings">
+      {
+        "moneyFormat": {{ shop.money_format | json }},
+        "freeShippingThreshold": {{ settings.hc_free_shipping_threshold | default: 0 | times: 100 | json }},
+        "routes": { "cartAdd": {{ routes.cart_add_url | json }}, "cartChange": {{ routes.cart_change_url | json }}, "cart": {{ routes.cart_url | json }} }
+      }
+    </script>
+  </body>
+</html>

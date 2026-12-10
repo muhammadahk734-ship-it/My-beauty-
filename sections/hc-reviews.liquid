@@ -1,0 +1,54 @@
+{%- if section.blocks.size > 0 -%}
+<section id="reviews" class="pb-gutter-xl lg:pb-section-lg scroll-mt-header">
+  <div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop">
+    <div class="flex flex-wrap items-end justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-md lg:mb-gutter-xl">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<span class="hidden lg:block font-label text-label-sm uppercase text-muted-text mb-gutter-xs">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ section.settings.title | escape }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="review-row flex lg:grid lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-page-margin max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-xs" tabindex="0" aria-label="Customer reviews, scroll sideways for more">
+    {%- for block in section.blocks -%}
+      {%- assign r = block.settings -%}
+      <article class="snap-start shrink-0 w-[85%] sm:w-[60%] lg:w-auto h-full flex flex-col justify-between gap-gutter-sm lg:gap-gutter-md rounded-md bg-product-card border border-card-border p-gutter-md lg:p-gutter-lg" {{ block.shopify_attributes }}>
+        <div class="flex flex-col gap-gutter-sm lg:gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs text-star-rating" role="img" aria-label="{{ r.rating }} out of 5 stars">{% render 'hc-stars', n: r.rating, size: 'w-4 h-4 lg:w-[18px] lg:h-[18px]' %}</div>
+          <p class="font-body text-body-md text-body-text text-pretty">“{{ r.quote | escape }}”</p>
+        </div>
+        <header class="flex items-center gap-gutter-sm lg:gap-gutter-md pt-gutter-xs lg:pt-gutter-sm lg:border-t lg:border-card-border">
+          <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-review-avatar text-on-review-avatar flex items-center justify-center font-label text-label-sm lg:text-label-lg shrink-0" aria-hidden="true">{{ r.name | split: ' ' | map: 'first' | join: '' | slice: 0, 2 | upcase }}</div>
+          <div>
+            <h3 class="font-title text-title-md text-heading">{{ r.name | escape }}</h3>
+            <p class="font-body text-body-md text-muted-text">{% if r.verified_buyer %}<span class="lg:hidden">Verified Buyer</span><span class="hidden lg:inline">Verified Buyer · {{ r.product | escape }}</span>{% else %}{{ r.product | escape }}{% endif %}</p>
+          </div>
+        </header>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Hanicosell reviews",
+  "settings": [
+    { "type": "paragraph", "content": "Add only real customer reviews. The section stays hidden until it has at least one." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Community Notes" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Loved by Our Ritualists" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Customer name" },
+        { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Review" },
+        { "type": "text", "id": "product", "label": "Product" },
+        { "type": "checkbox", "id": "verified_buyer", "label": "Confirmed buyer", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hanicosell reviews" }]
+}
+{% endschema %}

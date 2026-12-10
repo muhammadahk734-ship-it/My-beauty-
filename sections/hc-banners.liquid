@@ -1,0 +1,46 @@
+<section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-md lg:pb-section-lg grid grid-cols-1 lg:grid-cols-2 gap-gutter-md lg:gap-gutter-lg">
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    <article{% if b.anchor != blank %} id="{{ b.anchor | handleize }}"{% endif %} class="scroll-mt-header rounded-md lg:rounded-lg {% if b.tone == 'essentials' %}bg-beauty-essentials text-on-beauty-essentials{% else %}bg-new-arrivals text-on-new-arrivals{% endif %} overflow-hidden flex flex-col justify-between border border-card-border" {{ block.shopify_attributes }}>
+      <div class="p-gutter-lg lg:p-gutter-xl flex flex-col items-start gap-gutter-sm lg:gap-gutter-md">
+        <span class="font-label text-label-sm uppercase text-heading"><span class="lg:hidden">{{ b.eyebrow_mobile | default: b.eyebrow | escape }}</span><span class="hidden lg:inline">{{ b.eyebrow | escape }}</span></span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ b.title | escape }}</h2>
+        <p class="font-body text-body-md text-body-text text-pretty max-w-md"><span class="lg:hidden">{{ b.text_mobile | default: b.text | escape }}</span><span class="hidden lg:inline">{{ b.text | escape }}</span></p>
+        {%- if b.cta_label != blank -%}
+          <a href="{{ b.cta_href }}" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-lid-accent px-gutter-lg lg:px-gutter-xl py-gutter-sm text-label-lg tap-target">{{ b.cta_label | escape }}</a>
+        {%- endif -%}
+      </div>
+      {%- if b.image != blank -%}
+        {{ b.image | image_url: width: 1400 | image_tag: class: 'w-full aspect-[16/9] object-cover', widths: '480, 800, 1200, 1400', sizes: '(min-width: 1024px) 616px, 100vw', loading: 'lazy', alt: b.image.alt }}
+      {%- else -%}
+        {%- capture lbl -%}{{ b.title }} image · 16:9{%- endcapture -%}
+        {% render 'hc-placeholder', class: 'w-full aspect-[16/9]', label: lbl %}
+      {%- endif -%}
+    </article>
+  {%- endfor -%}
+</section>
+{% schema %}
+{
+  "name": "Hanicosell banners",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        { "type": "select", "id": "tone", "label": "Colour", "default": "new", "options": [ { "value": "new", "label": "Rose" }, { "value": "essentials", "label": "Blush" } ] },
+        { "type": "text", "id": "anchor", "label": "Anchor id", "info": "Lets menu links like /#new-arrivals jump here." },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Just Landed" },
+        { "type": "text", "id": "eyebrow_mobile", "label": "Eyebrow (phone)" },
+        { "type": "text", "id": "title", "label": "Heading", "default": "New Arrivals" },
+        { "type": "textarea", "id": "text", "label": "Text (desktop)" },
+        { "type": "textarea", "id": "text_mobile", "label": "Text (phone)" },
+        { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop New Arrivals" },
+        { "type": "text", "id": "cta_href", "label": "Button link", "default": "#collection" },
+        { "type": "image_picker", "id": "image", "label": "Image (16:9)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hanicosell banners" }]
+}
+{% endschema %}

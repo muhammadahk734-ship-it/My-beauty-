@@ -1,0 +1,6 @@
+{%- comment -%} Outputs `text` escaped, with {threshold} {code} {percent} {year} filled from theme settings. {%- endcomment -%}
+{%- liquid
+  assign hc_t = settings.hc_free_shipping_threshold | default: 0 | times: 100 | money_without_trailing_zeros
+  assign hc_year = 'now' | date: '%Y'
+  echo text | escape | replace: '{threshold}', hc_t | replace: '{code}', settings.hc_discount_code | replace: '{percent}', settings.hc_discount_percent | replace: '{year}', hc_year
+-%}

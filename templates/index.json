@@ -1,67 +1,236 @@
 {
+  "layout": "hanicosell",
   "sections": {
     "hero": {
-      "type": "hero-slider",
-      "blocks": {
-        "slide-1": { "type": "slide", "settings": { "eyebrow": "Beauty in harmony", "heading_1": "Glow Naturally,", "heading_2": "Feel", "heading_italic": "Beautiful", "text": "Premium skincare & beauty essentials for your everyday glow.", "button_label": "Explore Collection", "button_link": "shopify://collections/all" } },
-        "slide-2": { "type": "slide", "settings": { "eyebrow": "Skincare rituals", "heading_1": "Serums That", "heading_2": "Love Your", "heading_italic": "Skin", "text": "Lightweight formulas for a fresh, radiant look every day.", "button_label": "Shop Serums", "button_link": "shopify://collections/serums" } },
-        "slide-3": { "type": "slide", "settings": { "eyebrow": "Sun care", "heading_1": "Everyday", "heading_2": "Daily", "heading_italic": "Defense", "text": "Sunscreen you'll actually want to wear, every single day.", "button_label": "Shop Sun Care", "button_link": "shopify://collections/sun-care" } },
-        "slide-4": { "type": "slide", "settings": { "eyebrow": "Beauty tech", "heading_1": "Glow Tools", "heading_2": "For Your", "heading_italic": "Routine", "text": "Facial devices that bring the spa experience home.", "button_label": "Shop E-Beauty", "button_link": "shopify://collections/e-beauty" } }
-      },
-      "block_order": ["slide-1", "slide-2", "slide-3", "slide-4"],
-      "settings": { "bg_from": "#F2E2E5", "bg_to": "#E9D4D9", "height": 640, "autoplay": true, "speed": 6 }
+      "type": "hc-hero",
+      "settings": {
+        "eyebrow": "Botanical Luxury Rituals",
+        "title_before": "Rituals for Effortlessly",
+        "title_italic": "Beautiful",
+        "title_after": "Skin",
+        "text": "Cold-pressed plum botanicals, barrier-repair peptides, and silk-textured formulas crafted in small batches for luminous, calm skin every day.",
+        "text_mobile": "Cold-pressed plum botanicals and barrier-repair peptides crafted for luminous, calm skin every day.",
+        "primary_label": "Shop Bestsellers",
+        "primary_href": "#collection",
+        "secondary_label": "Explore New Arrivals",
+        "secondary_href": "#new-arrivals",
+        "show_rating": false
+      }
     },
     "trust": {
-      "type": "trust-strip",
-      "blocks": {
-        "t1": { "type": "item", "settings": { "icon": "gem", "title": "Premium Quality", "subtitle": "Only the best" } },
-        "t2": { "type": "item", "settings": { "icon": "leaf", "title": "Gentle on Skin", "subtitle": "" } },
-        "t3": { "type": "item", "settings": { "icon": "truck", "title": "Fast & Reliable Shipping", "subtitle": "Across Pakistan" } },
-        "t4": { "type": "item", "settings": { "icon": "headset", "title": "Dedicated Support", "subtitle": "Here to help" } }
-      },
-      "block_order": ["t1", "t2", "t3", "t4"],
+      "type": "hc-trust",
+      "disabled": true,
       "settings": {}
     },
-    "best-sellers": {
-      "type": "best-sellers",
-      "blocks": {
-        "f1": { "type": "filter", "settings": { "label": "Skincare", "match": "skin-care" } },
-        "f2": { "type": "filter", "settings": { "label": "Makeup", "match": "beauty" } },
-        "f3": { "type": "filter", "settings": { "label": "Essentials", "match": "e-beauty" } }
+    "categories": {
+      "type": "hc-categories",
+      "settings": {
+        "eyebrow": "Curated Aisles",
+        "title": "Shop by Category",
+        "link_label": "View All Formulas →",
+        "link_href": "#collection"
       },
-      "block_order": ["f1", "f2", "f3"],
-      "settings": { "title": "Best Sellers", "subtitle": "Our most loved beauty essentials.", "limit": 8, "all_label": "All Products", "show_skin_filter": true, "skin_label": "For All Skin Types", "skin_types": "Dry, Oily, Combination, Sensitive, Normal", "show_price_filter": true, "price_step_1": 1500, "price_step_2": 3500 }
+      "blocks": {
+        "c-serums": {
+          "type": "category",
+          "settings": {
+            "name": "Serums",
+            "text": "Peptide & glow elixirs",
+            "icon": "water_drop",
+            "filter": "serums"
+          }
+        },
+        "c-moisturizers": {
+          "type": "category",
+          "settings": {
+            "name": "Moisturizers",
+            "text": "Velvet barrier creams",
+            "icon": "flare",
+            "filter": "moisturizers"
+          }
+        },
+        "c-lip-care": {
+          "type": "category",
+          "settings": {
+            "name": "Lip Care",
+            "text": "Tinted peptide balms",
+            "icon": "brush",
+            "filter": "lip-care"
+          }
+        },
+        "c-eye-care": {
+          "type": "category",
+          "settings": {
+            "name": "Eye Care",
+            "text": "Brightening contours",
+            "icon": "visibility",
+            "filter": "eye-care"
+          }
+        }
+      },
+      "block_order": [
+        "c-serums",
+        "c-moisturizers",
+        "c-lip-care",
+        "c-eye-care"
+      ]
     },
-    "promos": {
-      "type": "promo-banners",
+    "collection": {
+      "type": "hc-collection",
+      "settings": {},
       "blocks": {
-        "b1": { "type": "banner", "settings": { "bg": "#E2C4D3", "eyebrow": "", "title": "New Arrivals", "text": "Discover our latest beauty range.", "button_label": "Shop New", "button_link": "shopify://collections/all" } },
-        "b2": { "type": "banner", "settings": { "bg": "#EAD1DC", "eyebrow": "Most wanted", "title": "Beauty Essentials For Every You", "text": "Simple. Effective. Timeless.", "button_label": "Shop Bestsellers", "button_link": "shopify://collections/all-products" } }
+        "f-serums": {
+          "type": "filter",
+          "settings": {
+            "id": "serums",
+            "label": "Serums",
+            "label_mobile": "Serums"
+          }
+        },
+        "f-moisturizers": {
+          "type": "filter",
+          "settings": {
+            "id": "moisturizers",
+            "label": "Moisturizers",
+            "label_mobile": "Creams"
+          }
+        },
+        "f-lip-care": {
+          "type": "filter",
+          "settings": {
+            "id": "lip-care",
+            "label": "Lip Care",
+            "label_mobile": "Lips"
+          }
+        },
+        "f-eye-care": {
+          "type": "filter",
+          "settings": {
+            "id": "eye-care",
+            "label": "Eye Care",
+            "label_mobile": "Eyes"
+          }
+        },
+        "p0": {
+          "type": "product",
+          "settings": {
+            "filter": "serums",
+            "name": "Velvet Plum Peptide Serum",
+            "short_name": "Velvet Plum Serum",
+            "subtitle": "Plumping Glow Elixir · 30 ml",
+            "concern": "Dullness & Fine Lines",
+            "concern_short": "Dullness & Glow",
+            "demo_price": 68,
+            "badge": "",
+            "asset_image": "hc-velvet-plum-peptide-serum.webp"
+          }
+        },
+        "p1": {
+          "type": "product",
+          "settings": {
+            "filter": "moisturizers",
+            "name": "Rose Ceramide Cloud Cream",
+            "short_name": "Rose Cloud Cream",
+            "subtitle": "Deep Barrier Moisture · 50 ml",
+            "concern": "Dry & Sensitive Barrier",
+            "concern_short": "Barrier Repair",
+            "demo_price": 54,
+            "badge": ""
+          }
+        },
+        "p2": {
+          "type": "product",
+          "settings": {
+            "filter": "lip-care",
+            "name": "Silk Berry Peptide Lip Glaze",
+            "short_name": "Berry Lip Glaze",
+            "subtitle": "Cushioning Lip Treatment · 12 ml",
+            "concern": "Chapped & Dry Lips",
+            "concern_short": "Dry Lips",
+            "demo_price": 28,
+            "badge": "New Shade"
+          }
+        },
+        "p3": {
+          "type": "product",
+          "settings": {
+            "filter": "eye-care",
+            "name": "Midnight Orchid Eye Elixir",
+            "short_name": "Orchid Eye Elixir",
+            "subtitle": "Depuffing Contour Concentrate · 15 ml",
+            "concern": "Dark Circles & Puffiness",
+            "concern_short": "Dark Circles",
+            "demo_price": 62,
+            "badge": ""
+          }
+        }
       },
-      "block_order": ["b1", "b2"],
+      "block_order": [
+        "f-serums",
+        "f-moisturizers",
+        "f-lip-care",
+        "f-eye-care",
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "banners": {
+      "type": "hc-banners",
+      "blocks": {
+        "new": {
+          "type": "banner",
+          "settings": {
+            "tone": "new",
+            "anchor": "new-arrivals",
+            "eyebrow": "Just Landed",
+            "eyebrow_mobile": "Just Landed",
+            "title": "New Arrivals",
+            "text": "Discover our limited-edition botanical plum infusions formulated for autumn radiance.",
+            "text_mobile": "Limited-edition botanical plum infusions for autumn radiance.",
+            "cta_label": "Shop New Arrivals",
+            "cta_href": "#collection"
+          }
+        },
+        "ess": {
+          "type": "banner",
+          "settings": {
+            "tone": "essentials",
+            "anchor": "essentials",
+            "eyebrow": "Daily Curated Set",
+            "eyebrow_mobile": "Curated Set",
+            "title": "Beauty Essentials",
+            "text": "Three effortless steps—cleanse, serum, and seal—designed to work in quiet harmony.",
+            "text_mobile": "Three effortless daily steps designed to work in harmony.",
+            "cta_label": "Explore Essentials",
+            "cta_href": "#collection"
+          }
+        }
+      },
+      "block_order": [
+        "new",
+        "ess"
+      ],
+      "settings": {}
+    },
+    "offer": {
+      "type": "hc-offer",
       "settings": {}
     },
     "reviews": {
-      "type": "reviews",
-      "settings": { "eyebrow": "Real Reviews", "title": "What Our Customers Say", "subtitle": "Real people. Real results." }
-    },
-    "categories": {
-      "type": "category-slider",
-      "blocks": {
-        "c1": { "type": "category", "settings": { "collection": "skin-care", "label": "Skincare" } },
-        "c2": { "type": "category", "settings": { "collection": "beauty", "label": "Makeup" } },
-        "c3": { "type": "category", "settings": { "collection": "hair-care", "label": "Hair Care" } },
-        "c4": { "type": "category", "settings": { "collection": "e-beauty", "label": "Beauty Essentials" } },
-        "c5": { "type": "category", "settings": { "label": "Dry Skin", "link": "/collections/skin-care/concern:dryness" } },
-        "c6": { "type": "category", "settings": { "label": "Anti Acne", "link": "/collections/skin-care/concern:acne" } }
-      },
-      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6"],
-      "settings": { "title": "Shop by Category", "subtitle": "Find your beauty essentials." }
-    },
-    "offer": {
-      "type": "offer-newsletter",
-      "settings": { "bg": "#F5E4EC", "eyebrow": "Special Offer", "big_text": "Get 10% Off", "small_text": "on your first order", "button_label": "Claim Offer", "form_title": "Join Our Beauty Journey", "form_text": "Get exclusive offers, beauty tips and more." }
+      "type": "hc-reviews",
+      "disabled": true,
+      "settings": {}
     }
   },
-  "order": ["hero", "trust", "best-sellers", "promos", "reviews", "categories", "offer"]
+  "order": [
+    "hero",
+    "trust",
+    "categories",
+    "collection",
+    "banners",
+    "offer",
+    "reviews"
+  ]
 }

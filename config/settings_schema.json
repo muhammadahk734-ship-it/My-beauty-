@@ -10,63 +10,257 @@
   {
     "name": "Colors",
     "settings": [
-      { "type": "color", "id": "color_primary", "label": "Primary (buttons, active filter)", "default": "#744C82" },
-      { "type": "color", "id": "color_announcement", "label": "Announcement bar", "default": "#835A92" },
-      { "type": "color", "id": "color_accent", "label": "Italic accent", "default": "#7B518B" },
-      { "type": "color", "id": "color_heading", "label": "Headings", "default": "#1F0739" },
-      { "type": "color", "id": "color_body", "label": "Body text", "default": "#2C153D" },
-      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#5E4B6B" },
-      { "type": "color", "id": "color_page", "label": "Page background", "default": "#FCF6F6" },
-      { "type": "color", "id": "color_card", "label": "Product card", "default": "#FBF3F2" },
-      { "type": "color", "id": "color_image_bg", "label": "Image area / category tile", "default": "#F6E9E9" },
-      { "type": "color", "id": "color_soft", "label": "Soft button / trust strip", "default": "#F6ECEC" },
-      { "type": "color", "id": "color_border", "label": "Card border", "default": "#F7ECED" },
-      { "type": "color", "id": "color_star", "label": "Star rating", "default": "#EE8623" },
-      { "type": "color", "id": "color_avatar", "label": "Review avatar", "default": "#A07AC0" }
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary (buttons, active filter)",
+        "default": "#744C82"
+      },
+      {
+        "type": "color",
+        "id": "color_announcement",
+        "label": "Announcement bar",
+        "default": "#835A92"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Italic accent",
+        "default": "#7B518B"
+      },
+      {
+        "type": "color",
+        "id": "color_heading",
+        "label": "Headings",
+        "default": "#1F0739"
+      },
+      {
+        "type": "color",
+        "id": "color_body",
+        "label": "Body text",
+        "default": "#2C153D"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted text",
+        "default": "#5E4B6B"
+      },
+      {
+        "type": "color",
+        "id": "color_page",
+        "label": "Page background",
+        "default": "#FCF6F6"
+      },
+      {
+        "type": "color",
+        "id": "color_card",
+        "label": "Product card",
+        "default": "#FBF3F2"
+      },
+      {
+        "type": "color",
+        "id": "color_image_bg",
+        "label": "Image area / category tile",
+        "default": "#F6E9E9"
+      },
+      {
+        "type": "color",
+        "id": "color_soft",
+        "label": "Soft button / trust strip",
+        "default": "#F6ECEC"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Card border",
+        "default": "#F7ECED"
+      },
+      {
+        "type": "color",
+        "id": "color_star",
+        "label": "Star rating",
+        "default": "#EE8623"
+      },
+      {
+        "type": "color",
+        "id": "color_avatar",
+        "label": "Review avatar",
+        "default": "#A07AC0"
+      }
     ]
   },
   {
     "name": "Layout",
     "settings": [
-      { "type": "range", "id": "page_width", "label": "Content width", "min": 1000, "max": 1600, "step": 20, "unit": "px", "default": 1320 },
-      { "type": "checkbox", "id": "header_overlay", "label": "Header sits over the hero on the home page", "default": true }
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Content width",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1320
+      },
+      {
+        "type": "checkbox",
+        "id": "header_overlay",
+        "label": "Header sits over the hero on the home page",
+        "default": true
+      }
     ]
   },
   {
     "name": "Brand",
     "settings": [
-      { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to show the text logo." },
-      { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 260, "step": 5, "unit": "px", "default": 150 },
-      { "type": "text", "id": "logo_text", "label": "Text logo", "default": "CosmiBoo" },
-      { "type": "text", "id": "tagline", "label": "Tagline", "default": "Beauty • Care • Confidence" },
-      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Leave empty to show the text logo."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 60,
+        "max": 260,
+        "step": 5,
+        "unit": "px",
+        "default": 150
+      },
+      {
+        "type": "text",
+        "id": "logo_text",
+        "label": "Text logo",
+        "default": "CosmiBoo"
+      },
+      {
+        "type": "text",
+        "id": "tagline",
+        "label": "Tagline",
+        "default": "Beauty • Care • Confidence"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
     ]
   },
   {
     "name": "Cart",
     "settings": [
-      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold", "info": "In your store currency. Set to 0 to hide the progress bar.", "default": 3000 },
-      { "type": "checkbox", "id": "show_cod_note", "label": "Show Cash on Delivery note", "info": "Only turn on if you offer Cash on Delivery.", "default": false },
-      { "type": "text", "id": "cod_text", "label": "Cash on Delivery text", "default": "Cash on Delivery available across Pakistan" },
-      { "type": "checkbox", "id": "show_returns_note", "label": "Show easy returns note", "info": "Only turn on if this matches your return policy.", "default": false },
-      { "type": "text", "id": "returns_text", "label": "Returns text", "default": "Easy returns within 7 days" }
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "info": "In your store currency. Set to 0 to hide the progress bar.",
+        "default": 3000
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cod_note",
+        "label": "Show Cash on Delivery note",
+        "info": "Only turn on if you offer Cash on Delivery.",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "cod_text",
+        "label": "Cash on Delivery text",
+        "default": "Cash on Delivery available across Pakistan"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_returns_note",
+        "label": "Show easy returns note",
+        "info": "Only turn on if this matches your return policy.",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "returns_text",
+        "label": "Returns text",
+        "default": "Easy returns within 7 days"
+      }
     ]
   },
   {
     "name": "WhatsApp",
     "settings": [
-      { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number", "info": "International format, e.g. 923001234567. Leave empty to hide the button." },
-      { "type": "text", "id": "whatsapp_message", "label": "Pre-filled message", "default": "Hi! I have a question about a product." }
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp number",
+        "info": "International format, e.g. 923001234567. Leave empty to hide the button."
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_message",
+        "label": "Pre-filled message",
+        "default": "Hi! I have a question about a product."
+      }
     ]
   },
   {
     "name": "Social media",
     "settings": [
-      { "type": "url", "id": "social_instagram", "label": "Instagram" },
-      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
-      { "type": "url", "id": "social_youtube", "label": "YouTube" },
-      { "type": "url", "id": "social_pinterest", "label": "Pinterest" },
-      { "type": "url", "id": "social_facebook", "label": "Facebook" }
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      }
+    ]
+  },
+  {
+    "name": "Hanicosell home",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Used by the Hanicosell home page layout (announcement, cart drawer, offer)."
+      },
+      {
+        "type": "number",
+        "id": "hc_free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "info": "In your store currency. 0 hides the free-shipping bar.",
+        "default": 75
+      },
+      {
+        "type": "text",
+        "id": "hc_discount_code",
+        "label": "Welcome discount code",
+        "info": "Create the same code in Shopify admin → Discounts.",
+        "default": "HANICO15"
+      },
+      {
+        "type": "number",
+        "id": "hc_discount_percent",
+        "label": "Welcome discount %",
+        "default": 15
+      }
     ]
   }
 ]

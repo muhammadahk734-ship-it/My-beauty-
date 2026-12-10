@@ -1,0 +1,50 @@
+<div id="cart-drawer" data-drawer="cart" class="drawer fixed inset-0 z-50 invisible" aria-hidden="true">
+  <div data-drawer-close class="drawer-overlay absolute inset-0 bg-heading/40 opacity-0"></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="cart-title" class="drawer-panel drawer-right absolute inset-y-0 right-0 w-[min(420px,92vw)] bg-surface flex flex-col">
+    <div class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-card-border">
+      <h2 id="cart-title" class="font-headline text-headline-md text-heading">Your Cart <span class="font-body text-body-md text-muted-text">(<span data-cart-count>{{ cart.item_count }}</span>)</span></h2>
+      <button type="button" data-drawer-close aria-label="Close cart" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-soft text-heading">{% render 'hc-icon', name: 'close' %}</button>
+    </div>
+    <div data-ship class="px-gutter-lg py-gutter-md bg-surface-soft border-b border-card-border">
+      <p data-ship-text class="font-body text-body-md text-heading" aria-live="polite"></p>
+      <div class="mt-gutter-sm h-1.5 rounded-full bg-surface overflow-hidden" role="progressbar" aria-label="Progress to free shipping" aria-valuemin="0" aria-valuemax="100" data-ship-bar>
+        <div data-ship-fill class="h-full rounded-full bg-primary transition-[width] duration-card-lift ease-card-lift" style="width:0%"></div>
+      </div>
+    </div>
+    <ul data-cart-items class="flex-1 overflow-y-auto px-gutter-lg" aria-label="Items in cart"></ul>
+    <div data-cart-empty class="flex-1 flex flex-col items-center justify-center gap-gutter-md px-gutter-lg text-center" hidden>
+      {% render 'hc-icon', name: 'shopping_bag', class: 'w-12 h-12 text-lid-accent' %}
+      <p class="font-headline text-headline-md text-heading">Your cart is empty</p>
+      <a href="{{ routes.root_url }}#collection" data-drawer-link class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-lid-accent px-gutter-lg py-gutter-sm text-label-lg min-h-[44px]">Shop the collection</a>
+    </div>
+    <div data-cart-footer class="px-gutter-lg py-gutter-md border-t border-card-border bg-product-card">
+      <div class="flex justify-between items-baseline mb-gutter-xs">
+        <span class="font-title text-title-md text-heading">Subtotal</span>
+        <span data-cart-subtotal class="font-title text-title-lg text-heading tabular-nums">{{ cart.total_price | money }}</span>
+      </div>
+      <p class="font-body text-body-md text-muted-text mb-gutter-md">Shipping and taxes calculated at checkout.</p>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary hover:bg-lid-accent transition-colors duration-state-change px-gutter-lg py-gutter-md min-h-[48px] font-label text-label-lg">Checkout</button>
+      </form>
+    </div>
+  </div>
+</div>
+<template id="cart-item-template">
+  <li class="flex gap-gutter-md py-gutter-md border-b border-card-border">
+    <div data-ci-media class="w-20 shrink-0 aspect-[3/4] rounded-DEFAULT bg-surface-tint overflow-hidden"></div>
+    <div class="flex-1 min-w-0">
+      <a data-ci-name class="font-title text-title-md text-heading hover:text-primary"></a>
+      <p data-ci-variant class="font-body text-body-md text-muted-text"></p>
+      <p data-ci-price class="font-body text-body-md text-muted-text tabular-nums"></p>
+      <div class="mt-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="inline-flex items-center rounded-full border border-outline">
+          <button type="button" data-ci-dec class="w-11 h-11 inline-flex items-center justify-center text-heading">{% render 'hc-icon', name: 'remove', class: 'w-4 h-4' %}</button>
+          <span data-ci-qty class="w-6 text-center font-label text-label-lg tabular-nums" aria-live="polite"></span>
+          <button type="button" data-ci-inc class="w-11 h-11 inline-flex items-center justify-center text-heading">{% render 'hc-icon', name: 'add', class: 'w-4 h-4' %}</button>
+        </div>
+        <button type="button" data-ci-remove class="inline-flex items-center gap-1 min-h-[44px] px-gutter-xs font-label text-label-sm text-muted-text hover:text-error">{% render 'hc-icon', name: 'delete', class: 'w-4 h-4' %}Remove</button>
+      </div>
+    </div>
+    <p data-ci-line class="font-title text-title-md text-heading tabular-nums"></p>
+  </li>
+</template>

@@ -1,0 +1,50 @@
+{%- assign s = section.settings -%}
+<section id="categories" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-gutter-xl lg:py-section-lg scroll-mt-header">
+  <div class="flex flex-wrap items-end justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-md lg:mb-gutter-xl">
+    <div>
+      {%- if s.eyebrow != blank -%}<span class="hidden lg:block font-label text-label-sm uppercase text-muted-text mb-gutter-xs">{{ s.eyebrow | escape }}</span>{%- endif -%}
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ s.title | escape }}</h2>
+    </div>
+    {%- if s.link_label != blank -%}
+      <a href="{{ s.link_href }}" class="hidden lg:inline font-label text-label-lg text-primary hover:text-lid-accent transition-colors duration-state-change">{{ s.link_label | escape }}</a>
+    {%- endif -%}
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md lg:gap-gutter-lg">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <a href="{% if b.filter != blank %}#collection{% else %}{{ b.href }}{% endif %}"{% if b.filter != blank %} data-category-jump="{{ b.filter | handleize }}"{% endif %} class="flex flex-col items-center text-center rounded-md bg-surface-tint border border-card-border p-gutter-md lg:p-gutter-xl transition-colors duration-state-change ease-state-change hover:bg-offer-banner" {{ block.shopify_attributes }}>
+        <span class="w-12 h-12 lg:w-16 lg:h-16 rounded-full bg-product-card flex items-center justify-center mb-gutter-xs lg:mb-gutter-md text-lid-accent">{% render 'hc-icon', name: b.icon, class: 'w-[22px] h-[22px] lg:w-7 lg:h-7' %}</span>
+        <h3 class="font-title text-title-md lg:text-title-lg text-heading lg:mb-gutter-xs">{{ b.name | escape }}</h3>
+        {%- if b.text != blank -%}<p class="hidden lg:block font-body text-body-md text-muted-text">{{ b.text | escape }}</p>{%- endif -%}
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Hanicosell categories",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Curated Aisles" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Shop by Category" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View All Formulas →" },
+    { "type": "text", "id": "link_href", "label": "Link", "default": "#collection" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category tile",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Serums" },
+        { "type": "text", "id": "text", "label": "Description (desktop)" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "water_drop", "options": [
+          { "value": "water_drop", "label": "Drop" }, { "value": "flare", "label": "Sparkle" }, { "value": "brush", "label": "Brush" },
+          { "value": "visibility", "label": "Eye" }, { "value": "face", "label": "Face" }, { "value": "spa", "label": "Leaf" },
+          { "value": "sanitizer", "label": "Bottle" }, { "value": "wb_sunny", "label": "Sun" }, { "value": "favorite", "label": "Heart" } ] },
+        { "type": "text", "id": "filter", "label": "Filter id", "info": "Must match a filter id in the Signature Collection section. Clicking the tile filters the grid and scrolls to it." },
+        { "type": "text", "id": "href", "label": "Link (used when Filter id is empty)", "default": "/collections/all" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hanicosell categories" }]
+}
+{% endschema %}

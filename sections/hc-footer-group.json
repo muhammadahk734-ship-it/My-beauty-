@@ -1,0 +1,33 @@
+{
+  "type": "footer",
+  "name": "Hanicosell footer",
+  "sections": {
+    "footer": {
+      "type": "hc-footer",
+      "settings": {},
+      "blocks": {
+        "shop": {
+          "type": "column",
+          "settings": {
+            "title": "Shop",
+            "links": "Best Sellers | /#collection\nNew Arrivals | /#new-arrivals\nEssentials | /#essentials"
+          }
+        },
+        "care": {
+          "type": "column",
+          "settings": {
+            "title": "Care",
+            "links": "Shipping & Returns | /pages/shipping-and-returns\nFAQ | /pages/faq\nContact Concierge | /pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "care"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

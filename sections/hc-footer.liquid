@@ -1,0 +1,73 @@
+{%- assign s = section.settings -%}
+{%- assign brand = s.brand | default: shop.name -%}
+<footer class="bg-surface border-t border-outline">
+  <div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-gutter-xl lg:py-section-sm flex flex-col lg:grid lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl">
+    <div class="lg:col-span-4 flex flex-col gap-gutter-xs lg:gap-gutter-sm">
+      <span class="font-display text-headline-lg-mobile lg:text-headline-md text-heading">{{ brand | escape }}</span>
+      <p class="font-body text-body-md text-muted-text text-pretty lg:max-w-xs">{{ s.tagline | escape }}</p>
+    </div>
+    {%- for block in section.blocks -%}
+      <nav aria-label="{{ block.settings.title | escape }}" class="hidden lg:flex lg:col-span-2 flex-col gap-gutter-sm" {{ block.shopify_attributes }}>
+        <h3 class="font-label text-label-sm uppercase text-heading">{{ block.settings.title | escape }}</h3>
+        {%- assign lines = block.settings.links | newline_to_br | split: '<br />' -%}
+        {%- for line in lines -%}
+          {%- assign parts = line | strip | split: '|' -%}
+          {%- if parts.size == 2 -%}
+            <a href="{{ parts[1] | strip }}" class="font-body text-body-md text-muted-text hover:text-primary transition-colors duration-state-change">{{ parts[0] | strip | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endfor -%}
+    <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+      <h3 class="hidden lg:block font-label text-label-sm uppercase text-heading">{{ s.news_title | escape }}</h3>
+      <p class="hidden lg:block font-body text-body-md text-muted-text">{{ s.news_text | escape }}</p>
+      {%- form 'customer', id: 'hc-newsletter' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-gutter-sm lg:pt-gutter-xs">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input id="newsletter-email" name="contact[email]" type="email" required autocomplete="email" placeholder="{{ s.news_placeholder | escape }}" data-placeholder-mobile="{{ s.news_placeholder_mobile | default: s.news_placeholder | escape }}" aria-describedby="newsletter-msg"
+            class="flex-1 w-full rounded-full bg-product-card border border-card-border px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-body-text placeholder:text-muted-text focus:border-primary focus:ring-primary aria-[invalid=true]:border-error">
+          <button type="submit" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-lid-accent w-full lg:w-auto px-gutter-lg py-gutter-sm text-label-lg tap-target"><span class="lg:hidden">{{ s.news_button_mobile | default: s.news_button | escape }}</span><span class="hidden lg:inline">{{ s.news_button | escape }}</span></button>
+        </div>
+        <p id="newsletter-msg" data-newsletter-msg class="font-body text-body-md empty:hidden mt-gutter-sm {% if form.errors %}text-error{% else %}text-primary{% endif %}" aria-live="polite">
+          {%- if form.posted_successfully? -%}You’re on the list. Watch your inbox for early access.{%- elsif form.errors -%}{{ form.errors.translated_fields.email | default: 'Email' }} {{ form.errors.messages.email | default: 'could not be saved. Please try again.' }}{%- endif -%}
+        </p>
+      {%- endform -%}
+    </div>
+    <p class="lg:hidden font-label text-label-sm text-muted-text text-center">{% render 'hc-fill', text: s.copyright_mobile %}</p>
+  </div>
+  <div class="hidden lg:block border-t border-card-border py-gutter-md px-page-margin-desktop text-center">
+    <p class="font-label text-label-sm text-muted-text">{% render 'hc-fill', text: s.copyright %}</p>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Hanicosell footer",
+  "settings": [
+    { "type": "text", "id": "brand", "label": "Brand name", "default": "Hanicosell" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Botanical luxury skincare crafted for calm, luminous skin." },
+    { "type": "header", "content": "Newsletter" },
+    { "type": "paragraph", "content": "Sign-ups are saved as customers tagged 'newsletter' with email marketing consent (Shopify admin → Customers)." },
+    { "type": "text", "id": "news_title", "label": "Heading", "default": "Private Invitations" },
+    { "type": "text", "id": "news_text", "label": "Text", "default": "Early access to small-batch launches and seasonal rituals." },
+    { "type": "text", "id": "news_placeholder", "label": "Placeholder (desktop)", "default": "Enter your email" },
+    { "type": "text", "id": "news_placeholder_mobile", "label": "Placeholder (phone)", "default": "Enter your email for early access" },
+    { "type": "text", "id": "news_button", "label": "Button (desktop)", "default": "Join" },
+    { "type": "text", "id": "news_button_mobile", "label": "Button (phone)", "default": "Join Private List" },
+    { "type": "header", "content": "Copyright" },
+    { "type": "text", "id": "copyright", "label": "Desktop", "default": "© {year} Hanicosell Beauty House. All rights reserved." },
+    { "type": "text", "id": "copyright_mobile", "label": "Phone", "default": "© {year} Hanicosell Beauty House" }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Shop" },
+        { "type": "textarea", "id": "links", "label": "Links", "info": "One per line: Label | /link", "default": "Best Sellers | /#collection" }
+      ]
+    }
+  ],
+  "max_blocks": 2
+}
+{% endschema %}

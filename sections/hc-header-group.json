@@ -1,0 +1,70 @@
+{
+  "type": "header",
+  "name": "Hanicosell header",
+  "sections": {
+    "announcement": {
+      "type": "hc-announcement",
+      "settings": {
+        "text_mobile": "Free Express Shipping on orders over {threshold}",
+        "text_desktop": ""
+      }
+    },
+    "header": {
+      "type": "hc-header",
+      "settings": {
+        "brand": "Hanicosell",
+        "search_placeholder": "Search serums, lip glaze...",
+        "cta_label": "Build Your Ritual",
+        "cta_href": "/#essentials"
+      },
+      "blocks": {
+        "nav0": {
+          "type": "link",
+          "settings": {
+            "label": "Shop All",
+            "href": "/#collection"
+          }
+        },
+        "nav1": {
+          "type": "link",
+          "settings": {
+            "label": "Categories",
+            "href": "/#categories"
+          }
+        },
+        "nav2": {
+          "type": "link",
+          "settings": {
+            "label": "Best Sellers",
+            "href": "/#collection"
+          }
+        },
+        "nav3": {
+          "type": "link",
+          "settings": {
+            "label": "New Arrivals",
+            "href": "/#new-arrivals"
+          }
+        },
+        "nav4": {
+          "type": "link",
+          "settings": {
+            "label": "Bundle & Save",
+            "href": "/#essentials"
+          }
+        }
+      },
+      "block_order": [
+        "nav0",
+        "nav1",
+        "nav2",
+        "nav3",
+        "nav4"
+      ]
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

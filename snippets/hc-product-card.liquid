@@ -1,0 +1,88 @@
+{%- comment -%} Product card for the Hanicosell collection section. Param: block {%- endcomment -%}
+{%- liquid
+  assign b = block.settings
+  assign p = b.product
+  assign name = b.name | default: p.title
+  assign short = b.short_name | default: name
+  assign img = b.image | default: p.featured_image
+  assign v = p.selected_or_first_available_variant
+  assign filter = b.filter | handleize
+  if p != blank
+    assign price = p.price
+    assign compare = p.compare_at_price
+  else
+    assign price = b.demo_price | times: 100
+    assign compare = 0
+  endif
+  assign show_compare = false
+  if compare > price
+    assign show_compare = true
+    # Rounded down so a saving is never overstated.
+    assign pct = compare | minus: price | times: 100 | divided_by: compare
+  endif
+  capture search_text
+    echo name | append: ' ' | append: short | append: ' ' | append: b.subtitle | append: ' ' | append: b.concern | append: ' ' | append: b.concern_short | append: ' ' | append: filter | downcase
+  endcapture
+-%}
+<article data-product="{{ block.id }}" data-category="{{ filter }}" data-search-text="{{ search_text | escape }}" class="product-card group h-full flex flex-col justify-between rounded-md bg-product-card border border-card-border p-gutter-sm lg:p-gutter-md transition-transform duration-card-lift ease-card-lift hover:-translate-y-0.5" {{ block.shopify_attributes }}>
+  <div>
+    <div class="relative rounded-DEFAULT bg-surface-tint aspect-[3/4] mb-gutter-sm lg:mb-gutter-md overflow-hidden">
+      {%- if p != blank -%}<a href="{{ p.url }}" class="absolute inset-0 z-[1]" tabindex="-1" aria-hidden="true"></a>{%- endif -%}
+      {%- if img != blank -%}
+        {{ img | image_url: width: 960 | image_tag: class: 'w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-[1.04]', widths: '360, 480, 720, 960', sizes: '(min-width: 1024px) 280px, 50vw', loading: 'lazy', alt: name }}
+      {%- elsif b.asset_image != blank -%}
+        {%- assign small = b.asset_image | replace: '.webp', '-480w.webp' -%}
+        <img src="{{ b.asset_image | asset_url }}" srcset="{{ small | asset_url }} 480w, {{ b.asset_image | asset_url }} 896w" sizes="(min-width: 1024px) 280px, 50vw" width="896" height="1200" alt="{{ name | escape }}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-card-lift ease-card-lift group-hover:scale-[1.04]">
+      {%- else -%}
+        {% render 'hc-placeholder', class: 'w-full h-full', label: '3:4' %}
+      {%- endif -%}
+      {%- if show_compare -%}
+        <span class="lg:hidden absolute top-2 left-2 z-[2] rounded-full bg-surface-soft px-gutter-xs py-0.5 font-label text-label-sm text-heading tabular-nums">{{ pct }}% off</span>
+      {%- endif -%}
+      {%- if b.badge != blank -%}
+        <span class="hidden lg:inline absolute top-3 left-3 z-[2] rounded-full bg-surface-soft px-gutter-sm py-gutter-xs font-label text-label-sm text-heading">{{ b.badge | escape }}</span>
+      {%- endif -%}
+    </div>
+    <div class="hidden lg:flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+      <span></span>
+      <span class="font-label text-label-sm text-italic-accent text-right">{{ b.concern | escape }}</span>
+    </div>
+    {%- if b.concern_short != blank or b.concern != blank -%}
+      <span class="lg:hidden font-label text-label-sm text-italic-accent block mb-gutter-xs">{{ b.concern_short | default: b.concern | escape }}</span>
+    {%- endif -%}
+    <header class="mb-gutter-xs lg:mb-gutter-sm">
+      <h3 class="font-title text-title-md text-heading">
+        {%- if p != blank -%}<a href="{{ p.url }}" class="hover:text-primary">{%- endif -%}
+        <span class="lg:hidden">{{ short | escape }}</span><span class="hidden lg:inline">{{ name | escape }}</span>
+        {%- if p != blank -%}</a>{%- endif -%}
+      </h3>
+      {%- if b.subtitle != blank -%}<p class="hidden lg:block font-body text-body-md text-muted-text">{{ b.subtitle | escape }}</p>{%- endif -%}
+    </header>
+    <div class="hidden lg:flex items-center gap-gutter-sm mb-gutter-md">
+      <span class="font-title text-title-md text-heading tabular-nums">{{ price | money }}</span>
+      {%- if show_compare -%}
+        <span class="font-body text-body-md text-muted-text line-through tabular-nums"><span class="sr-only">Was </span>{{ compare | money }}</span>
+        <span class="rounded-full bg-offer-banner text-heading px-gutter-sm py-0.5 font-label text-label-sm tabular-nums">{{ pct }}% off</span>
+      {%- endif -%}
+    </div>
+    <div class="lg:hidden flex items-center justify-between mb-gutter-sm">
+      <div class="flex items-baseline gap-gutter-xs">
+        <span class="font-label text-label-lg text-heading tabular-nums">{{ price | money_without_trailing_zeros }}</span>
+        {%- if show_compare -%}<span class="font-body text-body-md text-muted-text line-through tabular-nums"><span class="sr-only">Was </span>{{ compare | money_without_trailing_zeros }}</span>{%- endif -%}
+      </div>
+    </div>
+  </div>
+  <footer>
+    {%- if p != blank and v.available -%}
+      <button type="button" data-add-to-cart="{{ v.id }}" data-name="{{ name | escape }}" class="tap-target add-to-cart-btn w-full inline-flex items-center justify-center rounded-full bg-surface-soft text-on-surface-soft px-gutter-sm lg:px-gutter-lg py-gutter-xs lg:py-gutter-sm font-label text-label-sm lg:text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary">
+        <span data-label>Add to Cart</span><span class="sr-only">: {{ name | escape }}</span>
+      </button>
+    {%- elsif p != blank -%}
+      <button type="button" disabled class="w-full inline-flex items-center justify-center rounded-full bg-surface-soft text-muted-text px-gutter-sm lg:px-gutter-lg py-gutter-xs lg:py-gutter-sm font-label text-label-sm lg:text-label-lg cursor-not-allowed">Sold out</button>
+    {%- else -%}
+      <button type="button" data-coming-soon="{{ name | escape }}" class="tap-target add-to-cart-btn w-full inline-flex items-center justify-center rounded-full bg-surface-soft text-on-surface-soft px-gutter-sm lg:px-gutter-lg py-gutter-xs lg:py-gutter-sm font-label text-label-sm lg:text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary">
+        <span data-label>Add to Cart</span><span class="sr-only">: {{ name | escape }}</span>
+      </button>
+    {%- endif -%}
+  </footer>
+</article>

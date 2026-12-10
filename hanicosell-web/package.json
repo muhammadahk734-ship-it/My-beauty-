@@ -6,7 +6,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "images": "node scripts/convert-images.mjs"
+    "images": "node scripts/convert-images.mjs",
+    "shopify:assets": "node scripts/shopify-assets.mjs",
+    "shopify:css": "tailwindcss -c tailwind.shopify.config.js -i src/styles/main.css -o ../assets/hanicosell.css --minify",
+    "shopify:js": "esbuild src/shopify/theme.js --bundle --format=iife --minify --target=es2019 --outfile=../assets/hanicosell.js",
+    "shopify:build": "npm run shopify:assets && npm run shopify:css && npm run shopify:js"
   },
   "devDependencies": {
     "@fontsource/cormorant": "^5.3.1",

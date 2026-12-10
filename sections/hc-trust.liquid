@@ -1,0 +1,37 @@
+{%- if section.blocks.size > 0 -%}
+<section aria-label="Why {{ shop.name | escape }}" class="bg-surface-soft border-y border-card-border">
+  <div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-gutter-md lg:py-gutter-lg grid grid-cols-2 md:grid-cols-4 gap-gutter-md lg:gap-gutter-lg">
+    {%- for block in section.blocks -%}
+      <div class="flex items-center lg:justify-center gap-gutter-xs lg:gap-gutter-sm" {{ block.shopify_attributes }}>
+        {% render 'hc-icon', name: block.settings.icon, class: 'w-[18px] h-[18px] lg:w-[22px] lg:h-[22px] text-lid-accent' %}
+        <div>
+          <p class="font-label text-label-sm lg:text-label-lg text-heading tabular-nums"><span class="lg:hidden">{{ block.settings.short | default: block.settings.title | escape }}</span><span class="hidden lg:inline">{{ block.settings.title | escape }}</span></p>
+          {%- if block.settings.sub != blank -%}<p class="hidden lg:block font-body text-body-md text-muted-text">{{ block.settings.sub | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Hanicosell trust strip",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust item",
+      "settings": [
+        { "type": "paragraph", "content": "Only add claims you can back up." },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "verified", "options": [
+          { "value": "verified", "label": "Badge" }, { "value": "groups", "label": "People" }, { "value": "spa", "label": "Leaf" },
+          { "value": "redeem", "label": "Gift" }, { "value": "local_shipping", "label": "Truck" }, { "value": "eco", "label": "Eco" }, { "value": "favorite", "label": "Heart" } ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Free Shipping" },
+        { "type": "text", "id": "short", "label": "Short title (phone)" },
+        { "type": "text", "id": "sub", "label": "Subtitle (desktop)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hanicosell trust strip" }]
+}
+{% endschema %}

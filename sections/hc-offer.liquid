@@ -1,0 +1,46 @@
+{%- assign s = section.settings -%}
+{%- assign code = settings.hc_discount_code -%}
+{%- capture code_ui -%}
+  {%- if code != blank -%}
+  <span class="inline-flex items-center gap-gutter-xs align-middle">
+    <span class="font-mono text-mono-sm bg-surface px-gutter-xs lg:px-gutter-sm py-gutter-xs rounded-sm border border-card-border text-heading">{{ code | escape }}</span>
+    <button type="button" data-copy-code="{{ code | escape }}" class="tap-target relative inline-flex items-center gap-1 rounded-full px-gutter-sm py-0.5 font-label text-label-sm text-primary hover:bg-surface-soft transition-colors duration-state-change">
+      {% render 'hc-icon', name: 'content_copy', class: 'w-[14px] h-[14px]' %}<span data-label>Copy</span><span class="sr-only"> code {{ code | escape }}</span>
+    </button>
+  </span>
+  {%- endif -%}
+{%- endcapture -%}
+<section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-xl lg:pb-section-lg">
+  <div class="rounded-md lg:rounded-lg bg-offer-banner text-on-offer-banner border border-card-border p-gutter-lg lg:p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center lg:justify-between gap-gutter-sm lg:gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-sm">
+      <span class="font-label text-label-sm uppercase text-muted-text">{{ s.eyebrow | escape }}</span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance"><span class="lg:hidden">{% render 'hc-fill', text: s.title_mobile %}</span><span class="hidden lg:inline">{% render 'hc-fill', text: s.title %}</span></h2>
+      <p class="font-body text-body-md lg:text-body-lg text-body-text">
+        <span class="lg:hidden">{{ s.before_mobile | escape }}</span><span class="hidden lg:inline">{{ s.before | escape }}</span>
+        {{ code_ui }}
+        <span class="lg:hidden">{{ s.after_mobile | escape }}</span><span class="hidden lg:inline">{{ s.after | escape }}</span>
+      </p>
+    </div>
+    {%- if s.cta_label != blank -%}
+      <a href="{{ s.cta_href }}" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-lid-accent shrink-0 w-full lg:w-auto px-gutter-lg lg:px-gutter-xl py-gutter-sm lg:py-gutter-md text-label-lg tap-target">{% render 'hc-fill', text: s.cta_label %}</a>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Hanicosell offer",
+  "settings": [
+    { "type": "paragraph", "content": "The code and % come from Theme settings → Hanicosell home. {percent} and {code} are filled in automatically." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Welcome Privilege" },
+    { "type": "text", "id": "title", "label": "Heading (desktop)", "default": "Enjoy {percent}% Off Your First Ritual" },
+    { "type": "text", "id": "title_mobile", "label": "Heading (phone)", "default": "{percent}% Off Your First Ritual" },
+    { "type": "text", "id": "before", "label": "Text before code (desktop)", "default": "Apply code" },
+    { "type": "text", "id": "after", "label": "Text after code (desktop)", "default": "at checkout on any full-size formula." },
+    { "type": "text", "id": "before_mobile", "label": "Text before code (phone)", "default": "Use code" },
+    { "type": "text", "id": "after_mobile", "label": "Text after code (phone)", "default": "at checkout." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Claim {percent}% Off" },
+    { "type": "text", "id": "cta_href", "label": "Button link", "default": "#collection" }
+  ],
+  "presets": [{ "name": "Hanicosell offer" }]
+}
+{% endschema %}
