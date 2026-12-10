@@ -1,0 +1,70 @@
+{%- comment -%}
+  Params: product, loading ('lazy'|'eager'), show_atc (bool)
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign tokens = product.type | handleize
+  for t in product.tags
+    assign th = t | handleize
+    assign tokens = tokens | append: ' ' | append: th
+  endfor
+  for c in product.collections
+    assign tokens = tokens | append: ' ' | append: c.handle
+  endfor
+  assign tag_list = product.tags | join: ',' | downcase
+  assign badge = ''
+  if product.compare_at_price > product.price
+    assign badge = 'Sale'
+  elsif tag_list contains 'bestseller' or tag_list contains 'best seller'
+    assign badge = 'Bestseller'
+  elsif tag_list contains 'new'
+    assign badge = 'New'
+  endif
+  assign skin_types = ''
+  for t in product.tags
+    assign tl = t | downcase
+    if tl contains 'skin:'
+      assign st = tl | remove: 'skin:' | strip | handleize
+      assign skin_types = skin_types | append: ' ' | append: st
+    endif
+  endfor
+-%}
+<article class="product-card reveal" data-product-card data-handle="{{ product.handle }}" data-tokens=" {{ tokens }} " data-skin=" {{ skin_types }} " data-price="{{ product.price }}">
+  <div class="product-card__media">
+    <a href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 700 | image_tag: loading: loading, sizes: '(min-width: 990px) 22vw, 48vw', widths: '300,450,600,700', alt: product.featured_media.alt | default: product.title, class: 'img-primary' }}
+        {%- if product.media.size > 1 -%}
+          {{ product.media[1] | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 48vw', widths: '300,450,600,700', alt: '', class: 'img-secondary' }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </a>
+    {%- if badge != '' -%}<span class="product-card__badge{% if badge == 'Sale' %} product-card__badge--sale{% endif %}">{{ badge }}</span>{%- endif -%}
+    <button type="button" class="product-card__wish" aria-label="Add {{ product.title | escape }} to wishlist" aria-pressed="false" data-wishlist-toggle="{{ product.handle }}">{% render 'icon', name: 'heart' %}</button>
+    <button type="button" class="product-card__quick" data-quick-view="{{ product.handle }}">{% render 'icon', name: 'eye' %}Quick view</button>
+  </div>
+  <div class="product-card__info">
+    <h3 class="product-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <div class="price{% if product.compare_at_price > product.price %} price--sale{% endif %}">
+      {%- if product.price_varies -%}From {% endif -%}
+      <span>{{ product.price | money }}</span>
+      {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+    </div>
+    {% render 'stars', product: product %}
+    {%- if show_atc != false -%}
+      <div class="product-card__atc">
+        {%- if product.available -%}
+          {%- if product.has_only_default_variant -%}
+            <button type="button" class="btn btn--soft" data-add-to-cart="{{ variant.id }}">{% render 'icon', name: 'cart' %}Add to Cart</button>
+          {%- else -%}
+            <button type="button" class="btn btn--soft" data-quick-view="{{ product.handle }}">{% render 'icon', name: 'cart' %}Choose options</button>
+          {%- endif -%}
+        {%- else -%}
+          <button type="button" class="btn btn--soft" disabled>Sold out</button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>

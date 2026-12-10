@@ -1,0 +1,67 @@
+{%- comment -%}
+  Only add reviews here that real customers wrote. The section is hidden until at least one review block exists.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<section class="section" id="Reviews-{{ section.id }}">
+  <div class="container reviews">
+    <div class="reviews__intro reveal">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}<p class="section-sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+      <div class="reviews__arrows">
+        <button type="button" class="round-arrow" data-slider-prev="ReviewSlider-{{ section.id }}" aria-label="Previous reviews">{% render 'icon', name: 'arrow-left' %}</button>
+        <button type="button" class="round-arrow" data-slider-next="ReviewSlider-{{ section.id }}" aria-label="Next reviews">{% render 'icon', name: 'arrow-right' %}</button>
+      </div>
+    </div>
+    <div class="slider" id="ReviewSlider-{{ section.id }}" tabindex="0" aria-label="Customer reviews">
+      {%- for block in section.blocks -%}
+        <figure class="review-card" {{ block.shopify_attributes }} style="margin:0">
+          <div class="stars"><span class="stars__row" aria-label="{{ block.settings.rating }} out of 5 stars">
+            {%- for i in (1..5) -%}
+              {%- if i <= block.settings.rating -%}{% render 'icon', name: 'star' %}{%- else -%}<span class="is-empty">{% render 'icon', name: 'star' %}</span>{%- endif -%}
+            {%- endfor -%}
+          </span></div>
+          <blockquote class="review-card__quote" style="margin:0">“{{ block.settings.quote }}”</blockquote>
+          <figcaption class="review-card__author">
+            <span class="avatar" aria-hidden="true">{{ block.settings.name | slice: 0 | upcase }}</span>
+            <span>
+              <span class="review-card__name">{{ block.settings.name }}</span><br>
+              {%- if block.settings.verified -%}<span class="review-card__verified">Verified Buyer</span>{%- endif -%}
+            </span>
+          </figcaption>
+          {%- assign rp = block.settings.product -%}
+          {%- if rp != blank and rp.featured_media -%}
+            {{ rp.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', class: 'review-card__img' }}
+          {%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "settings": [
+    { "type": "paragraph", "content": "Add only genuine customer reviews. This section stays hidden until you add one." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Real Reviews" },
+    { "type": "text", "id": "title", "label": "Title", "default": "What Our Customers Say" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Real people. Real results." }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Review text" },
+        { "type": "text", "id": "name", "label": "Customer name" },
+        { "type": "checkbox", "id": "verified", "label": "Show 'Verified Buyer'", "info": "Only if this person bought from you.", "default": false },
+        { "type": "product", "id": "product", "label": "Reviewed product" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Customer reviews" }]
+}
+{% endschema %}

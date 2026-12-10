@@ -1,0 +1,11 @@
+{
+  "general": {
+    "cart": "Cart",
+    "search": "Search",
+    "account": "Account",
+    "wishlist": "Wishlist",
+    "add_to_cart": "Add to Cart",
+    "sold_out": "Sold out",
+    "quick_view": "Quick view"
+  }
+}

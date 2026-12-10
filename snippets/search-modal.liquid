@@ -1,0 +1,13 @@
+<div class="modal search-modal" id="SearchModal" aria-hidden="true">
+  <div class="modal__overlay" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-label="Search">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-field">
+      {% render 'icon', name: 'search' %}
+      <label for="SearchInput" class="visually-hidden">Search</label>
+      <input id="SearchInput" type="search" name="q" placeholder="Search serums, creams, lipsticks…" autocomplete="off" data-search-input>
+      <input type="hidden" name="type" value="product">
+      <button type="button" class="icon-btn" aria-label="Close search" data-modal-close>{% render 'icon', name: 'close' %}</button>
+    </form>
+    <div class="search-results" data-search-results aria-live="polite"></div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<section class="section section--tight" id="Offer-{{ section.id }}">
+  <div class="container">
+    <div class="offer reveal" style="--offer-bg: {{ section.settings.bg }};">
+      <div class="offer__left">
+        <span class="offer__eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2 class="offer__big">{{ section.settings.big_text }}</h2>
+        <p class="offer__small">{{ section.settings.small_text }}</p>
+        {%- if section.settings.button_label != blank -%}
+          {%- assign offer_link = '#Newsletter-' | append: section.id -%}
+          {%- if section.settings.button_link != blank -%}{%- assign offer_link = section.settings.button_link -%}{%- endif -%}
+          <a class="btn btn--primary" href="{{ offer_link }}">{{ section.settings.button_label }}{% render 'icon', name: 'arrow-right' %}</a>
+        {%- endif -%}
+      </div>
+      <div class="offer__media">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 500 | image_tag: loading: 'lazy', alt: section.settings.image.alt | default: '' }}
+        {%- else -%}
+          <div class="offer__gift" aria-hidden="true">{% render 'icon', name: 'gift' %}</div>
+        {%- endif -%}
+      </div>
+      <div class="offer__right" id="Newsletter-{{ section.id }}">
+        <h3>{{ section.settings.form_title }}</h3>
+        <p>{{ section.settings.form_text }}</p>
+        {%- form 'customer', class: 'newsletter-form', id: 'NewsletterForm-offer' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="newsletter-form__field">
+            <label for="NewsletterEmail-{{ section.id }}" class="visually-hidden">Email address</label>
+            <input id="NewsletterEmail-{{ section.id }}" type="email" name="contact[email]" placeholder="Enter your email" autocomplete="email" required>
+            <button type="submit" class="btn btn--primary">Subscribe</button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p class="newsletter-form__msg newsletter-form__msg--ok" role="status">Thanks for subscribing!</p>
+          {%- elsif form.errors -%}
+            <p class="newsletter-form__msg newsletter-form__msg--err" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Offer & newsletter",
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Background", "default": "#F5E4EC" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Special Offer" },
+    { "type": "text", "id": "big_text", "label": "Big text", "default": "Get 10% Off" },
+    { "type": "text", "id": "small_text", "label": "Small text", "default": "on your first order" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Claim Offer" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Leave empty to scroll to the signup form." },
+    { "type": "image_picker", "id": "image", "label": "Center image (e.g. gift box)" },
+    { "type": "text", "id": "form_title", "label": "Signup title", "default": "Join Our Beauty Journey" },
+    { "type": "text", "id": "form_text", "label": "Signup text", "default": "Get exclusive offers, beauty tips and more." }
+  ],
+  "presets": [{ "name": "Offer & newsletter" }]
+}
+{% endschema %}

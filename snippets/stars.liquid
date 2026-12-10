@@ -1,0 +1,23 @@
+{%- comment -%}
+  Renders real ratings only, from the standard product.metafields.reviews.* fields
+  that review apps (Judge.me, Loox, Shopify Product Reviews, etc.) write. Renders nothing otherwise.
+{%- endcomment -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- if rating != blank -%}
+  {%- assign scale = rating.scale_max | default: 5 -%}
+  {%- assign value = rating.rating | times: 5.0 | divided_by: scale -%}
+  {%- assign count = product.metafields.reviews.rating_count.value | default: 0 -%}
+  <div class="stars" aria-label="Rated {{ value | round: 1 }} out of 5{% if count > 0 %} from {{ count }} reviews{% endif %}">
+    <span class="stars__row">
+      {%- for i in (1..5) -%}
+        {%- assign half = i | minus: 0.5 -%}
+        {%- if value >= half -%}
+          {% render 'icon', name: 'star' %}
+        {%- else -%}
+          <span class="is-empty">{% render 'icon', name: 'star' %}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </span>
+    {%- if count > 0 -%}<span>({{ count }})</span>{%- endif -%}
+  </div>
+{%- endif -%}

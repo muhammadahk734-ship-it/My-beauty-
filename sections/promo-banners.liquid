@@ -1,0 +1,53 @@
+<section class="section section--tight" id="Promos-{{ section.id }}">
+  <div class="container promo-grid">
+    {%- for block in section.blocks -%}
+      <div class="promo reveal" style="background: {{ block.settings.bg }};" {{ block.shopify_attributes }}>
+        <div class="promo__content">
+          {%- if block.settings.eyebrow != blank -%}<span class="promo__eyebrow">{{ block.settings.eyebrow }}</span>{%- endif -%}
+          <h2 class="promo__title">{{ block.settings.title }}</h2>
+          {%- if block.settings.text != blank -%}<p class="promo__text">{{ block.settings.text }}</p>{%- endif -%}
+          {%- if block.settings.button_label != blank -%}
+            <a class="btn btn--primary" href="{{ block.settings.button_link | default: routes.all_products_collection_url }}">{{ block.settings.button_label }}{% render 'icon', name: 'arrow-right' %}</a>
+          {%- endif -%}
+        </div>
+        <div class="promo__media">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300,500,800', alt: block.settings.image.alt | default: block.settings.title }}
+          {%- else -%}
+            <div class="promo__ph">{% if request.design_mode %}Placeholder · upload product image{% endif %}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo banners",
+  "max_blocks": 2,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        { "type": "color", "id": "bg", "label": "Background", "default": "#E2C4D3" },
+        { "type": "image_picker", "id": "image", "label": "Product image", "info": "Transparent PNG/WebP works best." },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "text", "id": "title", "label": "Title", "default": "New Arrivals" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Discover our latest beauty range." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop New" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Promo banners",
+    "blocks": [
+      { "type": "banner" },
+      { "type": "banner", "settings": { "bg": "#EAD1DC", "eyebrow": "Most wanted", "title": "Beauty Essentials For Every You", "text": "Simple. Effective. Timeless.", "button_label": "Shop Bestsellers" } }
+    ]
+  }]
+}
+{% endschema %}

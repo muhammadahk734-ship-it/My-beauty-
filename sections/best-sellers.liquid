@@ -1,0 +1,105 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign products_list = collection.products
+  if collection == blank
+    assign products_list = collections['all'].products
+  endif
+-%}
+<section class="section" id="BestSellers-{{ section.id }}" data-filter-section>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title section-title--line">{{ section.settings.title }}</h2>
+        {%- if section.settings.subtitle != blank -%}<p class="section-sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+      </div>
+      <div class="filters" role="toolbar" aria-label="Filter products">
+        <button type="button" class="pill is-active" data-filter="" aria-pressed="true">{{ section.settings.all_label }}</button>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'filter' -%}
+            <button type="button" class="pill" data-filter="{{ block.settings.match | handleize }}" aria-pressed="false" {{ block.shopify_attributes }}>{{ block.settings.label }}</button>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if section.settings.show_skin_filter -%}
+          <label class="pill-select">
+            <span class="visually-hidden">Skin type</span>
+            <select data-filter-skin>
+              <option value="">{{ section.settings.skin_label }}</option>
+              {%- assign skin_options = section.settings.skin_types | split: ',' -%}
+              {%- for opt in skin_options -%}<option value="{{ opt | strip | handleize }}">{{ opt | strip }}</option>{%- endfor -%}
+            </select>
+            {% render 'icon', name: 'chevron-down' %}
+          </label>
+        {%- endif -%}
+        {%- if section.settings.show_price_filter -%}
+          <label class="pill-select">
+            <span class="visually-hidden">Price</span>
+            <select data-filter-price>
+              <option value="">Price</option>
+              {%- assign p1 = section.settings.price_step_1 | times: 100 -%}
+              {%- assign p2 = section.settings.price_step_2 | times: 100 -%}
+              <option value="0-{{ p1 }}">Under {{ p1 | money_without_trailing_zeros }}</option>
+              <option value="{{ p1 }}-{{ p2 }}">{{ p1 | money_without_trailing_zeros }} – {{ p2 | money_without_trailing_zeros }}</option>
+              <option value="{{ p2 }}-999999999">Over {{ p2 | money_without_trailing_zeros }}</option>
+              <option value="sort-asc">Low to high</option>
+              <option value="sort-desc">High to low</option>
+            </select>
+            {% render 'icon', name: 'chevron-down' %}
+          </label>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="product-grid" data-filter-grid>
+      {%- for product in products_list limit: section.settings.limit -%}
+        {% render 'product-card', product: product, loading: 'lazy' %}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <article class="product-card">
+            <div class="product-card__media">{{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}</div>
+            <div class="product-card__info"><h3 class="product-card__title">Placeholder product</h3><div class="price">{{ 0 | money }}</div></div>
+          </article>
+        {%- endfor -%}
+      {%- endfor -%}
+      <p class="grid-empty" data-filter-empty hidden>No products match this filter yet.</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Best sellers",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Best Sellers" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Our most loved beauty essentials." },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products to load", "min": 4, "max": 24, "step": 4, "default": 8, "info": "Filters work across all loaded products." },
+    { "type": "text", "id": "all_label", "label": "'All' filter label", "default": "All Products" },
+    { "type": "header", "content": "Skin type filter" },
+    { "type": "checkbox", "id": "show_skin_filter", "label": "Show skin type dropdown", "default": true },
+    { "type": "text", "id": "skin_label", "label": "Dropdown label", "default": "For All Skin Types" },
+    { "type": "text", "id": "skin_types", "label": "Skin types", "default": "Dry, Oily, Combination, Sensitive, Normal", "info": "Comma separated. Tag products like 'skin:Dry' to match." },
+    { "type": "header", "content": "Price filter" },
+    { "type": "checkbox", "id": "show_price_filter", "label": "Show price dropdown", "default": true },
+    { "type": "number", "id": "price_step_1", "label": "Price step 1", "default": 1500 },
+    { "type": "number", "id": "price_step_2", "label": "Price step 2", "default": 3500 }
+  ],
+  "blocks": [
+    {
+      "type": "filter",
+      "name": "Filter pill",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Skincare" },
+        { "type": "text", "id": "match", "label": "Matches", "default": "skin-care", "info": "A collection handle, product type or product tag." }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Best sellers",
+    "blocks": [
+      { "type": "filter", "settings": { "label": "Skincare", "match": "skin-care" } },
+      { "type": "filter", "settings": { "label": "Makeup", "match": "beauty" } },
+      { "type": "filter", "settings": { "label": "Essentials", "match": "e-beauty" } }
+    ]
+  }]
+}
+{% endschema %}

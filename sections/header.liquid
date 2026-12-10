@@ -1,0 +1,92 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+<header class="site-header" id="SiteHeader" data-header>
+  <div class="container site-header__inner">
+    <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-controls="MenuDrawer" aria-expanded="false" data-drawer-open="MenuDrawer">
+      {% render 'icon', name: 'menu' %}
+    </button>
+
+    <a href="{{ routes.root_url }}" class="logo site-header__logo" aria-label="{{ shop.name }} home">
+      {%- if settings.logo != blank -%}
+        {%- assign logo_style = '--logo-w:' | append: settings.logo_width | append: 'px' -%}
+        {{ settings.logo | image_url: width: 520 | image_tag: alt: shop.name, style: logo_style, loading: 'eager' }}
+      {%- else -%}
+        {{ settings.logo_text | default: shop.name }}
+      {%- endif -%}
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        {%- for link in menu.links -%}
+          <li class="main-nav__item">
+            <a href="{{ link.url }}" class="main-nav__link" {% if link.current %}aria-current="page"{% endif %}>
+              {{ link.title }}
+              {%- if link.links.size > 0 -%}{% render 'icon', name: 'chevron-down' %}{%- endif -%}
+            </a>
+            {%- if link.links.size > 0 -%}
+              <ul class="dropdown">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      <button class="icon-btn" type="button" aria-label="Search" data-search-open>{% render 'icon', name: 'search' %}</button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-btn hide-tablet" href="{{ routes.account_url }}" aria-label="Account">{% render 'icon', name: 'user' %}</a>
+      {%- endif -%}
+      <a class="icon-btn hide-tablet" href="{{ section.settings.wishlist_page.url | default: '/pages/wishlist' }}" aria-label="Wishlist">
+        {% render 'icon', name: 'heart' %}<span class="count-bubble" data-wishlist-count></span>
+      </a>
+      <a class="icon-btn" href="{{ routes.cart_url }}" aria-label="Cart, {{ cart.item_count }} items" data-cart-open>
+        {% render 'icon', name: 'bag' %}<span class="count-bubble" data-cart-count data-count="{{ cart.item_count }}">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="drawer drawer--left" id="MenuDrawer" aria-hidden="true">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer__head">
+      <span class="logo">{{ settings.logo_text | default: shop.name }}</span>
+      <button class="icon-btn" type="button" aria-label="Close menu" data-drawer-close>{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="drawer__body">
+      <ul class="mobile-nav">
+        {%- for link in menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <details>
+                <summary>{{ link.title }}{% render 'icon', name: 'chevron-down' %}</summary>
+                <ul>
+                  <li><a href="{{ link.url }}">View all {{ link.title | downcase }}</a></li>
+                  {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- if shop.customer_accounts_enabled -%}<li><a href="{{ routes.account_url }}">Account</a></li>{%- endif -%}
+        <li><a href="{{ section.settings.wishlist_page.url | default: '/pages/wishlist' }}">Wishlist</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Add nested links to a menu item to show a dropdown." },
+    { "type": "page", "id": "wishlist_page", "label": "Wishlist page", "info": "Create a page using the 'wishlist' template." }
+  ]
+}
+{% endschema %}

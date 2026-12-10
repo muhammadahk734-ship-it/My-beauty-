@@ -1,0 +1,63 @@
+<footer class="site-footer" id="SiteFooter">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="{{ routes.root_url }}" class="logo">{{ settings.logo_text | default: shop.name }}</a>
+        {%- if settings.tagline != blank -%}<p>{{ settings.tagline }}</p>{%- endif -%}
+      </div>
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            <div class="footer-col" {{ block.shopify_attributes }}>
+              <h4>{{ block.settings.title | default: linklists[block.settings.menu].title }}</h4>
+              <ul>
+                {%- for link in linklists[block.settings.menu].links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+              </ul>
+            </div>
+          {%- when 'social' -%}
+            <div class="footer-col" {{ block.shopify_attributes }}>
+              <h4>{{ block.settings.title }}</h4>
+              <div class="socials">
+                {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', name: 'instagram' %}</a>{%- endif -%}
+                {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon', name: 'tiktok' %}</a>{%- endif -%}
+                {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icon', name: 'youtube' %}</a>{%- endif -%}
+                {%- if settings.social_pinterest != blank -%}<a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener" aria-label="Pinterest">{% render 'icon', name: 'pinterest' %}</a>{%- endif -%}
+                {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', name: 'facebook' %}</a>{%- endif -%}
+              </div>
+              {%- if request.design_mode and settings.social_instagram == blank and settings.social_tiktok == blank -%}
+                <p class="muted" style="font-size:13px;margin-top:8px">Add links in Theme settings → Social media.</p>
+              {%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.logo_text | default: shop.name }}. All rights reserved.</span>
+      <ul>
+        {%- for link in linklists[section.settings.legal_menu].links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        {%- if section.settings.legal_menu == blank -%}
+          {%- if shop.privacy_policy -%}<li><a href="{{ shop.privacy_policy.url }}">Privacy Policy</a></li>{%- endif -%}
+          {%- if shop.terms_of_service -%}<li><a href="{{ shop.terms_of_service.url }}">Terms of Service</a></li>{%- endif -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "link_list", "id": "legal_menu", "label": "Legal links menu", "info": "Leave empty to show your Privacy Policy and Terms of Service." }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Menu column", "settings": [
+      { "type": "text", "id": "title", "label": "Heading" },
+      { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+    ] },
+    { "type": "social", "name": "Social icons", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Heading", "default": "Follow Us" }
+    ] }
+  ]
+}
+{% endschema %}

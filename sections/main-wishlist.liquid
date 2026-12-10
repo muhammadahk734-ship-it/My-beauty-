@@ -1,0 +1,24 @@
+<section class="page-hero"><div class="container"><h1>{{ page.title | default: 'Wishlist' }}</h1><p class="section-sub">Saved on this device.</p></div></section>
+<section class="section" style="padding-top:16px"><div class="container">
+  <div class="product-grid" data-wishlist-grid><p class="grid-empty">Loading…</p></div>
+</div></section>
+<script>
+  (() => {
+    const grid = document.querySelector('[data-wishlist-grid]');
+    const render = async () => {
+      const list = (window.CosmiWishlist && CosmiWishlist.get()) || [];
+      if (!list.length) { grid.innerHTML = '<p class="grid-empty">Your wishlist is empty. Tap the ♡ on any product to save it.</p>'; return; }
+      const html = await Promise.all(list.map(async (h) => {
+        try { const r = await fetch(`/products/${encodeURIComponent(h)}?view=card`); return r.ok ? await r.text() : ''; } catch (_) { return ''; }
+      }));
+      grid.innerHTML = html.join('') || '<p class="grid-empty">Your wishlist is empty.</p>';
+      grid.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      document.querySelectorAll('[data-wishlist-toggle]').forEach((b) => b.setAttribute('aria-pressed', list.includes(b.dataset.wishlistToggle)));
+    };
+    document.addEventListener('wishlist:change', render);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
+  })();
+</script>
+{% schema %}
+{ "name": "Wishlist", "settings": [] }
+{% endschema %}

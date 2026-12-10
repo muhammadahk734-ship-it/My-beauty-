@@ -1,0 +1,22 @@
+<section class="page-hero"><div class="container">
+  <h1>Search</h1>
+  <form action="{{ routes.search_url }}" method="get" class="newsletter-form__field" style="max-width:560px;margin:24px auto 0" role="search">
+    <label for="SearchPage" class="visually-hidden">Search</label>
+    <input id="SearchPage" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products">
+    <input type="hidden" name="type" value="product">
+    <button class="btn btn--primary" type="submit">Search</button>
+  </form>
+</div></section>
+<section class="section" style="padding-top:16px"><div class="container">
+  {%- if search.performed -%}
+    <p class="muted" style="margin-bottom:24px">{{ search.results_count }} results for “{{ search.terms | escape }}”</p>
+    <div class="product-grid">
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' -%}{% render 'product-card', product: item, loading: 'lazy' %}{%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div></section>
+{% schema %}
+{ "name": "Search results", "settings": [] }
+{% endschema %}

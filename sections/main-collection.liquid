@@ -1,0 +1,19 @@
+{%- paginate collection.products by 24 -%}
+<section class="page-hero"><div class="container">
+  <h1>{{ collection.title }}</h1>
+  {%- if collection.description != blank -%}<div class="section-sub rte" style="margin:12px auto 0">{{ collection.description }}</div>{%- endif -%}
+</div></section>
+<section class="section" style="padding-top:16px"><div class="container">
+  <div class="product-grid">
+    {%- for product in collection.products -%}
+      {% render 'product-card', product: product, loading: 'lazy' %}
+    {%- else -%}
+      <p class="grid-empty">No products in this collection yet.</p>
+    {%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}<nav class="filters" style="justify-content:center;margin-top:40px" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{%- endif -%}
+</div></section>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "Collection page", "settings": [] }
+{% endschema %}

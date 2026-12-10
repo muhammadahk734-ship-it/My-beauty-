@@ -1,0 +1,44 @@
+<section class="trust" id="Trust-{{ section.id }}">
+  <div class="container">
+    <div class="trust__card reveal">
+      {%- for block in section.blocks -%}
+        <div class="trust__item" {{ block.shopify_attributes }}>
+          <span class="trust__icon">{% render 'icon', name: block.settings.icon %}</span>
+          <div>
+            <p class="trust__title">{{ block.settings.title }}</p>
+            {%- if block.settings.subtitle != blank -%}<p class="trust__sub">{{ block.settings.subtitle }}</p>{%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if settings.show_cod_note or settings.show_returns_note -%}
+      <div class="trust-notes">
+        {%- if settings.show_cod_note -%}<span>{% render 'icon', name: 'cash' %}{{ settings.cod_text }}</span>{%- endif -%}
+        {%- if settings.show_returns_note -%}<span>{% render 'icon', name: 'return' %}{{ settings.returns_text }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust strip",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "gem", "options": [
+          { "value": "gem", "label": "Gem" }, { "value": "leaf", "label": "Leaf" }, { "value": "truck", "label": "Truck" },
+          { "value": "headset", "label": "Support" }, { "value": "cash", "label": "Cash" }, { "value": "return", "label": "Return" },
+          { "value": "sparkle", "label": "Sparkle" }, { "value": "heart", "label": "Heart" }, { "value": "gift", "label": "Gift" } ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Premium Quality" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Only the best" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Trust strip", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

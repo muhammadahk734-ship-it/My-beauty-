@@ -1,0 +1,89 @@
+{%- liquid
+  assign slide_count = section.blocks.size
+-%}
+<section class="hero" id="Hero-{{ section.id }}"
+  style="--hero-from: {{ section.settings.bg_from }}; --hero-to: {{ section.settings.bg_to }}; --hero-h: {{ section.settings.height }}px;"
+  data-hero data-autoplay="{{ section.settings.autoplay }}" data-speed="{{ section.settings.speed | times: 1000 }}" aria-roledescription="carousel" aria-label="Featured">
+  {%- if section.settings.bg_image != blank -%}
+    {{ section.settings.bg_image | image_url: width: 2400 | image_tag: class: 'hero__bg', loading: 'eager', sizes: '100vw', widths: '750,1100,1500,2000,2400', alt: '', style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9' }}
+  {%- endif -%}
+  <div class="container" style="position:relative">
+    <div class="hero__track">
+      {%- for block in section.blocks -%}
+        <div class="hero__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }} role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slide_count }}" {% unless forloop.first %}aria-hidden="true"{% endunless %}>
+          <div class="hero__content">
+            {%- if block.settings.eyebrow != blank -%}<span class="eyebrow">{{ block.settings.eyebrow }}</span>{%- endif -%}
+            {%- assign tag = 'h2' -%}{%- if forloop.first -%}{%- assign tag = 'h1' -%}{%- endif -%}
+            <{{ tag }} class="hero__title">
+              <span>{{ block.settings.heading_1 }}</span>
+              <span>{{ block.settings.heading_2 }} {%- if block.settings.heading_italic != blank %} <em class="accent-italic">{{ block.settings.heading_italic }}</em>{%- endif -%}</span>
+            </{{ tag }}>
+            {%- if block.settings.text != blank -%}<p class="hero__text">{{ block.settings.text }}</p>{%- endif -%}
+            {%- if block.settings.button_label != blank -%}
+              <div><a href="{{ block.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--primary">{{ block.settings.button_label }}{% render 'icon', name: 'arrow-right' %}</a></div>
+            {%- endif -%}
+          </div>
+          <div class="hero__media{% if block.settings.image_cover %} hero__media--cover{% endif %}">
+            {%- if block.settings.image != blank -%}
+              {%- assign loading = 'lazy' -%}{%- assign fp = 'auto' -%}{%- if forloop.first -%}{%- assign loading = 'eager' -%}{%- assign fp = 'high' -%}{%- endif -%}
+              {{ block.settings.image | image_url: width: 1600 | image_tag: loading: loading, fetchpriority: fp, sizes: '(min-width: 990px) 55vw, 100vw', widths: '450,700,900,1200,1600', alt: block.settings.image.alt | default: block.settings.heading_1 }}
+            {%- else -%}
+              <div class="hero-placeholder" aria-hidden="true">
+                <div class="hero-placeholder__ring"></div>
+                <div class="hero-placeholder__podium hero-placeholder__podium--l"></div>
+                <div class="hero-placeholder__podium hero-placeholder__podium--c"></div>
+                <div class="hero-placeholder__podium hero-placeholder__podium--r"></div>
+                <div class="hero-placeholder__item hero-placeholder__item--jar"></div>
+                <div class="hero-placeholder__item hero-placeholder__item--serum"></div>
+                <div class="hero-placeholder__item hero-placeholder__item--tube"></div>
+                {%- if request.design_mode -%}<span class="hero-placeholder__label">Placeholder · upload your product image</span>{%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if slide_count > 1 -%}
+      <div class="hero__controls">
+        <span class="hero__counter" aria-live="polite"><b data-hero-current>01</b> / {% if slide_count < 10 %}0{% endif %}{{ slide_count }}</span>
+        <div class="hero__progress" aria-hidden="true"><span data-hero-progress style="width: {{ 100.0 | divided_by: slide_count }}%"></span></div>
+        <button type="button" class="round-arrow" data-hero-prev aria-label="Previous slide">{% render 'icon', name: 'arrow-left' %}</button>
+        <button type="button" class="round-arrow" data-hero-next aria-label="Next slide">{% render 'icon', name: 'arrow-right' %}</button>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero slider",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "color", "id": "bg_from", "label": "Gradient start", "default": "#F2E2E5" },
+    { "type": "color", "id": "bg_to", "label": "Gradient end", "default": "#E9D4D9" },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image (e.g. draped silk)", "info": "Optional. Shown behind every slide." },
+    { "type": "range", "id": "height", "label": "Slide height (desktop)", "min": 480, "max": 800, "step": 20, "unit": "px", "default": 640 },
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate slides", "default": true },
+    { "type": "range", "id": "speed", "label": "Seconds per slide", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 6 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Product image", "info": "Transparent PNG/WebP of your products on podiums works best. 1200×1200px+" },
+        { "type": "checkbox", "id": "image_cover", "label": "Crop image to fill", "default": false },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Beauty in harmony" },
+        { "type": "text", "id": "heading_1", "label": "Heading line 1", "default": "Glow Naturally," },
+        { "type": "text", "id": "heading_2", "label": "Heading line 2", "default": "Feel" },
+        { "type": "text", "id": "heading_italic", "label": "Italic accent word", "default": "Beautiful" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Premium skincare & beauty essentials for your everyday glow." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore Collection" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero slider", "blocks": [{ "type": "slide" }, { "type": "slide" }] }]
+}
+{% endschema %}

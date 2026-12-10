@@ -1,0 +1,23 @@
+{%- if section.settings.text != blank -%}
+<div class="announcement" id="AnnouncementBar" role="region" aria-label="Announcement">
+  <div class="container announcement__inner">
+    {%- if section.settings.link != blank -%}<a href="{{ section.settings.link }}">{%- endif -%}
+      {% render 'icon', name: 'sparkle' %}
+      <span>{{ section.settings.text }}</span>
+      {%- if section.settings.link != blank -%}{% render 'icon', name: 'arrow-right' %}{%- endif -%}
+    {%- if section.settings.link != blank -%}</a>{%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "section-announcement",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "Free Shipping on Orders Over Rs 3,000" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Announcement bar" }]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+{%- assign variant = product.selected_or_first_available_variant -%}
+<section class="section" style="padding-top:{% if template.name == 'index' %}0{% else %}48px{% endif %}">
+  <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:start">
+    <div style="display:grid;gap:12px">
+      {%- for media in product.media limit: 6 -%}
+        {%- assign ld = 'lazy' -%}{%- if forloop.first -%}{%- assign ld = 'eager' -%}{%- endif -%}
+        <div style="border-radius:14px;overflow:hidden;background:var(--c-image)">
+          {{ media | image_url: width: 1200 | image_tag: loading: ld, sizes: '(min-width: 990px) 50vw, 100vw', widths: '400,700,1000,1200', alt: media.alt | default: product.title }}
+        </div>
+      {%- else -%}
+        <div style="aspect-ratio:1;border-radius:14px;overflow:hidden">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+      {%- endfor -%}
+    </div>
+    <div style="position:sticky;top:110px;display:flex;flex-direction:column;gap:16px">
+      <h1 style="font-size:clamp(30px,3vw,42px)">{{ product.title }}</h1>
+      {% render 'stars', product: product %}
+      <div class="price" style="font-size:22px" data-product-price>
+        <span>{{ variant.price | money }}</span>
+        {%- if variant.compare_at_price > variant.price -%}<s>{{ variant.compare_at_price | money }}</s>{%- endif -%}
+      </div>
+      {%- form 'product', product, data-product-form: '' -%}
+        {%- unless product.has_only_default_variant -%}
+          <label class="muted" for="Variant-{{ section.id }}" style="display:block;margin-bottom:6px;font-size:14px">Option</label>
+          <select id="Variant-{{ section.id }}" name="id" style="display:block;padding:0 14px;width:100%;height:48px;border-radius:12px;border:1px solid rgba(var(--c-primary-rgb),.2);background:#fff;margin-bottom:14px" data-variant-select>
+            {%- for v in product.variants -%}
+              <option value="{{ v.id }}" {% if v == variant %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>{{ v.title }} – {{ v.price | money }}</option>
+            {%- endfor -%}
+          </select>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+        {%- endunless -%}
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="qty" style="margin:0;height:50px">
+            <label for="Qty-{{ section.id }}" class="visually-hidden">Quantity</label>
+            <input id="Qty-{{ section.id }}" type="number" name="quantity" value="1" min="1" style="width:60px">
+          </div>
+          <button type="submit" class="btn btn--primary" style="flex:1" {% unless product.available %}disabled{% endunless %} data-add-to-cart="{{ variant.id }}">
+            {%- if product.available -%}{% render 'icon', name: 'cart' %}Add to Cart{%- else -%}Sold out{%- endif -%}
+          </button>
+          <button type="button" class="icon-btn" style="width:50px;height:50px" aria-label="Add to wishlist" aria-pressed="false" data-wishlist-toggle="{{ product.handle }}">{% render 'icon', name: 'heart' %}</button>
+        </div>
+      {%- endform -%}
+      {%- if settings.show_cod_note or settings.show_returns_note -%}
+        <div class="trust-notes" style="justify-content:flex-start;margin:0">
+          {%- if settings.show_cod_note -%}<span>{% render 'icon', name: 'cash' %}{{ settings.cod_text }}</span>{%- endif -%}
+          {%- if settings.show_returns_note -%}<span>{% render 'icon', name: 'return' %}{{ settings.returns_text }}</span>{%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="rte" style="margin-top:8px">{{ product.description }}</div>
+    </div>
+  </div>
+</section>
+<script>
+  (() => {
+    const sel = document.querySelector('[data-variant-select]');
+    const btn = document.querySelector('[data-product-form] [data-add-to-cart]');
+    if (sel && btn) sel.addEventListener('change', () => { btn.dataset.addToCart = sel.value; });
+  })();
+</script>
+{% schema %}
+{ "name": "Product page", "settings": [] }
+{% endschema %}

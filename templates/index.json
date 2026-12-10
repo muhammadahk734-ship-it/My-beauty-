@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide-1": { "type": "slide", "settings": { "eyebrow": "Beauty in harmony", "heading_1": "Glow Naturally,", "heading_2": "Feel", "heading_italic": "Beautiful", "text": "Premium skincare & beauty essentials for your everyday glow.", "button_label": "Explore Collection", "button_link": "shopify://collections/all" } },
+        "slide-2": { "type": "slide", "settings": { "eyebrow": "Skincare rituals", "heading_1": "Serums That", "heading_2": "Love Your", "heading_italic": "Skin", "text": "Lightweight formulas for a fresh, radiant look every day.", "button_label": "Shop Serums", "button_link": "shopify://collections/serums" } },
+        "slide-3": { "type": "slide", "settings": { "eyebrow": "Sun care", "heading_1": "Everyday", "heading_2": "Daily", "heading_italic": "Defense", "text": "Sunscreen you'll actually want to wear, every single day.", "button_label": "Shop Sun Care", "button_link": "shopify://collections/sun-care" } },
+        "slide-4": { "type": "slide", "settings": { "eyebrow": "Beauty tech", "heading_1": "Glow Tools", "heading_2": "For Your", "heading_italic": "Routine", "text": "Facial devices that bring the spa experience home.", "button_label": "Shop E-Beauty", "button_link": "shopify://collections/e-beauty" } }
+      },
+      "block_order": ["slide-1", "slide-2", "slide-3", "slide-4"],
+      "settings": { "bg_from": "#F2E2E5", "bg_to": "#E9D4D9", "height": 640, "autoplay": true, "speed": 6 }
+    },
+    "trust": {
+      "type": "trust-strip",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "gem", "title": "Premium Quality", "subtitle": "Only the best" } },
+        "t2": { "type": "item", "settings": { "icon": "leaf", "title": "Gentle on Skin", "subtitle": "" } },
+        "t3": { "type": "item", "settings": { "icon": "truck", "title": "Fast & Reliable Shipping", "subtitle": "Across Pakistan" } },
+        "t4": { "type": "item", "settings": { "icon": "headset", "title": "Dedicated Support", "subtitle": "Here to help" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": {}
+    },
+    "best-sellers": {
+      "type": "best-sellers",
+      "blocks": {
+        "f1": { "type": "filter", "settings": { "label": "Skincare", "match": "skin-care" } },
+        "f2": { "type": "filter", "settings": { "label": "Makeup", "match": "beauty" } },
+        "f3": { "type": "filter", "settings": { "label": "Essentials", "match": "e-beauty" } }
+      },
+      "block_order": ["f1", "f2", "f3"],
+      "settings": { "title": "Best Sellers", "subtitle": "Our most loved beauty essentials.", "limit": 8, "all_label": "All Products", "show_skin_filter": true, "skin_label": "For All Skin Types", "skin_types": "Dry, Oily, Combination, Sensitive, Normal", "show_price_filter": true, "price_step_1": 1500, "price_step_2": 3500 }
+    },
+    "promos": {
+      "type": "promo-banners",
+      "blocks": {
+        "b1": { "type": "banner", "settings": { "bg": "#E2C4D3", "eyebrow": "", "title": "New Arrivals", "text": "Discover our latest beauty range.", "button_label": "Shop New", "button_link": "shopify://collections/all" } },
+        "b2": { "type": "banner", "settings": { "bg": "#EAD1DC", "eyebrow": "Most wanted", "title": "Beauty Essentials For Every You", "text": "Simple. Effective. Timeless.", "button_label": "Shop Bestsellers", "button_link": "shopify://collections/all-products" } }
+      },
+      "block_order": ["b1", "b2"],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": { "eyebrow": "Real Reviews", "title": "What Our Customers Say", "subtitle": "Real people. Real results." }
+    },
+    "categories": {
+      "type": "category-slider",
+      "blocks": {
+        "c1": { "type": "category", "settings": { "collection": "skin-care", "label": "Skincare" } },
+        "c2": { "type": "category", "settings": { "collection": "beauty", "label": "Makeup" } },
+        "c3": { "type": "category", "settings": { "collection": "hair-care", "label": "Hair Care" } },
+        "c4": { "type": "category", "settings": { "collection": "e-beauty", "label": "Beauty Essentials" } },
+        "c5": { "type": "category", "settings": { "label": "Dry Skin", "link": "/collections/skin-care/concern:dryness" } },
+        "c6": { "type": "category", "settings": { "label": "Anti Acne", "link": "/collections/skin-care/concern:acne" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6"],
+      "settings": { "title": "Shop by Category", "subtitle": "Find your beauty essentials." }
+    },
+    "offer": {
+      "type": "offer-newsletter",
+      "settings": { "bg": "#F5E4EC", "eyebrow": "Special Offer", "big_text": "Get 10% Off", "small_text": "on your first order", "button_label": "Claim Offer", "form_title": "Join Our Beauty Journey", "form_text": "Get exclusive offers, beauty tips and more." }
+    }
+  },
+  "order": ["hero", "trust", "best-sellers", "promos", "reviews", "categories", "offer"]
+}

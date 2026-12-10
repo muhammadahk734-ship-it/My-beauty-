@@ -1,0 +1,58 @@
+<section class="section" id="Categories-{{ section.id }}">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title section-title--line">{{ section.settings.title }}</h2>
+        {%- if section.settings.subtitle != blank -%}<p class="section-sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+      </div>
+      <div style="display:flex;gap:12px">
+        <button type="button" class="round-arrow" data-slider-prev="CatSlider-{{ section.id }}" aria-label="Previous categories">{% render 'icon', name: 'arrow-left' %}</button>
+        <button type="button" class="round-arrow" data-slider-next="CatSlider-{{ section.id }}" aria-label="Next categories">{% render 'icon', name: 'arrow-right' %}</button>
+      </div>
+    </div>
+    <div class="slider" id="CatSlider-{{ section.id }}" tabindex="0" aria-label="Categories">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign img = block.settings.image | default: c.featured_image
+          assign label = block.settings.label | default: c.title
+          assign url = c.url | default: block.settings.link | default: routes.collections_url
+        -%}
+        <a class="cat-tile reveal" href="{{ url }}" {{ block.shopify_attributes }}>
+          <span class="cat-tile__media">
+            {%- if img != blank -%}
+              {{ img | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 16vw, 42vw', widths: '240,400,600', alt: label }}
+            {%- else -%}
+              {%- assign ph = forloop.index | modulo: 6 | plus: 1 -%}
+              {{ 'collection-' | append: ph | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </span>
+          <span class="cat-tile__label">{{ label }}{% render 'icon', name: 'arrow-right' %}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by category",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Shop by Category" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Find your beauty essentials." }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Label", "info": "Defaults to the collection title." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the collection image." },
+        { "type": "url", "id": "link", "label": "Link (if no collection)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Shop by category", "blocks": [{ "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }] }]
+}
+{% endschema %}
