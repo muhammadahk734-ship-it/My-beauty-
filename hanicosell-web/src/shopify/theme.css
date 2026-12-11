@@ -71,10 +71,10 @@
   .pc-cta.is-added { @apply bg-heading text-on-primary; }
 
   .cat-tile { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0, 1), box-shadow 0.45s ease, background-color 0.3s ease; }
-  .cat-tile:hover { transform: translateY(-6px); @apply shadow-lift; }
+  .cat-tile:hover { transform: translateY(-3px); @apply shadow-lift border-outline; }
   .cat-tile .cat-icon { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0, 1), background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; }
-  .cat-tile:hover .cat-icon { transform: scale(1.08) rotate(-6deg); @apply bg-primary text-on-primary shadow-glow; }
-  .cat-tile .cat-more { opacity: 0; transform: translateY(6px); transition: opacity 0.3s ease, transform 0.3s ease; }
+  .cat-tile:hover .cat-icon { transform: scale(1.06) rotate(-6deg); @apply bg-primary text-on-primary shadow-glow; }
+  .cat-tile .cat-more { opacity: 0; transform: translateX(-6px); transition: opacity 0.3s ease, transform 0.3s ease; }
   .cat-tile:hover .cat-more, .cat-tile:focus-visible .cat-more { opacity: 1; transform: none; }
 
   .banner-card .banner-img { transition: transform 1.2s cubic-bezier(0.2, 0.7, 0, 1); }

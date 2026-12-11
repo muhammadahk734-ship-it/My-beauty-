@@ -1,15 +1,30 @@
 {%- assign s = section.settings -%}
 <section id="categories" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-section-sm lg:py-section-lg scroll-mt-header">
   {% render 'hc-heading', eyebrow: s.eyebrow, title: s.title, link_label: s.link_label, link_href: s.link_href %}
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md lg:gap-gutter-lg" data-reveal-stagger>
+  {%- comment -%} Compact tiles: icon above the name on phones and tablets, icon beside it on desktop. Up to 6 categories sit on one row on desktop. {%- endcomment -%}
+  {%- liquid
+    case section.blocks.size
+      when 3
+        assign cols = 'md:grid-cols-3'
+      when 5
+        assign cols = 'md:grid-cols-3 lg:grid-cols-5'
+      when 6
+        assign cols = 'md:grid-cols-3 lg:grid-cols-6'
+      else
+        assign cols = 'md:grid-cols-4'
+    endcase
+  -%}
+  <div class="grid grid-cols-2 {{ cols }} gap-gutter-sm md:gap-gutter-md" data-reveal-stagger>
     {%- for block in section.blocks -%}
       {%- assign b = block.settings -%}
-      <a href="{% if b.filter != blank %}#collection{% else %}{{ b.href }}{% endif %}"{% if b.filter != blank %} data-category-jump="{{ b.filter | handleize }}"{% endif %} data-reveal class="cat-tile group relative overflow-hidden flex flex-col items-center text-center rounded-lg bg-gradient-to-b from-surface-tint to-offer-banner/70 border border-card-border px-gutter-md py-gutter-lg lg:px-gutter-xl lg:py-[31px]" {{ block.shopify_attributes }}>
-        <span class="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-white/40 blur-2xl transition-transform duration-700 group-hover:scale-150" aria-hidden="true"></span>
-        <span class="cat-icon relative w-16 h-16 lg:w-[74px] lg:h-[74px] rounded-full bg-product-card shadow-soft flex items-center justify-center mb-gutter-md text-lid-accent">{% render 'hc-icon', name: b.icon, class: 'w-8 h-8 lg:w-10 lg:h-10' %}</span>
-        <h3 class="relative font-headline text-[17px] leading-[24px] lg:text-[22px] lg:leading-[29px] text-heading">{{ b.name | escape }}</h3>
-        {%- if b.text != blank -%}<p class="relative mt-gutter-xs font-body text-body-md text-muted-text">{{ b.text | escape }}</p>{%- endif -%}
-        <span class="cat-more relative mt-gutter-sm hidden lg:inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-[0.12em] text-primary">Shop now{% render 'hc-icon', name: 'chevron_right', class: 'w-4 h-4' %}</span>
+      <a href="{% if b.filter != blank %}#collection{% else %}{{ b.href }}{% endif %}"{% if b.filter != blank %} data-category-jump="{{ b.filter | handleize }}"{% endif %} data-reveal class="cat-tile group relative overflow-hidden flex flex-col lg:flex-row items-center gap-gutter-sm lg:gap-3 text-center lg:text-left rounded-lg bg-gradient-to-br from-surface-tint to-surface-soft border border-card-border px-gutter-sm py-gutter-md lg:pl-gutter-md lg:pr-[28px]" {{ block.shopify_attributes }}>
+        <span class="absolute -top-8 -right-8 w-20 h-20 rounded-full bg-white/50 blur-2xl transition-transform duration-700 group-hover:scale-150" aria-hidden="true"></span>
+        <span class="cat-icon relative shrink-0 w-11 h-11 rounded-full bg-white shadow-soft flex items-center justify-center text-primary">{% render 'hc-icon', name: b.icon, class: 'w-[22px] h-[22px]' %}</span>
+        <span class="relative min-w-0 flex-1">
+          <span class="block font-headline font-semibold text-[15px] leading-[20px] lg:text-[16px] lg:leading-[22px] text-heading tracking-[-0.01em]">{{ b.name | escape }}</span>
+          {%- if b.text != blank -%}<span class="hidden lg:block mt-0.5 font-body text-[13px] leading-[18px] text-muted-text line-clamp-2">{{ b.text | escape }}</span>{%- endif -%}
+        </span>
+        <span class="cat-more hidden lg:inline-flex absolute right-1.5 top-1/2 -mt-3 w-6 h-6 rounded-full bg-white/80 items-center justify-center text-primary" aria-hidden="true">{% render 'hc-icon', name: 'chevron_right', class: 'w-4 h-4' %}</span>
       </a>
     {%- endfor -%}
   </div>
@@ -33,7 +48,7 @@
         { "type": "select", "id": "icon", "label": "Icon", "default": "water_drop", "options": [
           { "value": "water_drop", "label": "Drop" }, { "value": "flare", "label": "Sparkle" }, { "value": "brush", "label": "Brush" },
           { "value": "visibility", "label": "Eye" }, { "value": "face", "label": "Face" }, { "value": "spa", "label": "Leaf" },
-          { "value": "sanitizer", "label": "Bottle" }, { "value": "wb_sunny", "label": "Sun" }, { "value": "favorite", "label": "Heart" } ] },
+          { "value": "sanitizer", "label": "Bottle" }, { "value": "wb_sunny", "label": "Sun" }, { "value": "favorite", "label": "Heart" }, { "value": "science", "label": "Science" }, { "value": "dermatology", "label": "Dermatology" }, { "value": "eco", "label": "Clean" }, { "value": "sparkle", "label": "Brand sparkle" } ] },
         { "type": "text", "id": "filter", "label": "Filter id", "info": "Must match a filter id in the Signature Collection section. Clicking the tile filters the grid and scrolls to it." },
         { "type": "text", "id": "href", "label": "Link (used when Filter id is empty)", "default": "/collections/all" }
       ]
