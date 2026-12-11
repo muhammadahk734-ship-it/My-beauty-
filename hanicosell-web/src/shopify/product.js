@@ -27,7 +27,11 @@ function initGallery(section) {
     if (count) count.textContent = `${i + 1} / ${slides.length}`;
     thumbs.forEach((t, n) => t.setAttribute('aria-current', String(n === i)));
     const active = thumbs[i];
-    active?.parentElement?.parentElement?.scrollTo?.({ left: active.offsetLeft - 8, behavior: behavior() });
+    const list = active?.closest('[data-thumb-list]');
+    if (!list) return;
+    // The rail is vertical on desktop and a sideways row on phones: keep the active thumb in view either way.
+    const vertical = list.scrollHeight > list.clientHeight + 1;
+    list.scrollTo({ [vertical ? 'top' : 'left']: (vertical ? active.offsetTop : active.offsetLeft) - 8, behavior: behavior() });
   };
   const go = (i) => {
     const n = Math.max(0, Math.min(slides.length - 1, i));

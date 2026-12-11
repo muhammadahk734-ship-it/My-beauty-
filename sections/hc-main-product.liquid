@@ -39,8 +39,8 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
 
     {%- comment -%} Gallery {%- endcomment -%}
-    <div class="lg:col-span-6 min-w-0 animate-zoom-in" data-gallery>
-      <div class="group relative rounded-lg lg:rounded-xl overflow-hidden border border-white/70 bg-surface-tint shadow-lift">
+    <div class="lg:col-span-6 min-w-0 animate-zoom-in lg:sticky lg:top-[calc(var(--header-h,120px)+24px)] lg:grid lg:grid-cols-[80px_minmax(0,1fr)] lg:gap-gutter-md" data-gallery>
+      <div class="lg:col-start-2 lg:row-start-1 group relative rounded-lg lg:rounded-xl overflow-hidden border border-white/70 bg-surface-tint shadow-lift">
         {%- if media_count > 0 -%}
           <div data-gallery-track class="review-row flex overflow-x-auto snap-x snap-mandatory" tabindex="0" aria-label="Product images, scroll sideways for more">
             {%- for media in product.media -%}
@@ -70,7 +70,9 @@
         {%- endif -%}
       </div>
       {%- if media_count > 1 -%}
-        <ul class="relative mt-gutter-sm lg:mt-gutter-md flex gap-gutter-xs lg:gap-gutter-sm overflow-x-auto review-row" aria-label="Choose an image">
+        {%- comment -%} Thumbnails: a row under the image on phones, a vertical rail beside it on desktop (its height follows the main image). {%- endcomment -%}
+        <div class="relative lg:col-start-1 lg:row-start-1">
+        <ul data-thumb-list class="relative mt-gutter-sm lg:mt-0 flex lg:flex-col gap-gutter-xs lg:gap-gutter-sm overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto lg:absolute lg:inset-0 lg:p-[3px] review-row" aria-label="Choose an image">
           {%- for media in product.media -%}
             <li class="shrink-0">
               <button type="button" data-thumb="{{ media.id }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" class="relative block w-[60px] h-[60px] lg:w-[74px] lg:h-[74px] rounded-md overflow-hidden border-2 border-transparent opacity-70 transition-all duration-300 hover:opacity-100 aria-[current=true]:opacity-100 aria-[current=true]:border-primary aria-[current=true]:shadow-glow bg-surface-tint">
@@ -80,11 +82,12 @@
             </li>
           {%- endfor -%}
         </ul>
+        </div>
       {%- endif -%}
     </div>
 
-    {%- comment -%} Info {%- endcomment -%}
-    <div class="lg:col-span-6 min-w-0 lg:sticky lg:top-[calc(var(--header-h,120px)+24px)] flex flex-col gap-gutter-lg">
+    {%- comment -%} Info: scrolls past the sticky gallery; the gallery releases when this column ends. {%- endcomment -%}
+    <div class="lg:col-span-6 min-w-0 flex flex-col gap-gutter-lg">
       {%- if eyebrow != blank -%}
         <span class="hero-in self-start inline-flex items-center gap-gutter-xs rounded-full bg-surface-soft border border-card-border px-gutter-md py-1.5 font-label text-label-sm uppercase tracking-[0.12em] text-lid-accent" style="--d:0">{% render 'hc-icon', name: 'flare', class: 'w-4 h-4' %}{{ eyebrow | escape }}</span>
       {%- endif -%}
