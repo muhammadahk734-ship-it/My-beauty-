@@ -1,28 +1,28 @@
 {%- assign s = section.settings -%}
 {%- assign code = settings.hc_discount_code -%}
-{%- capture code_ui -%}
-  {%- if code != blank -%}
-  <span class="inline-flex items-center gap-gutter-xs align-middle">
-    <span class="font-mono text-mono-sm bg-surface px-gutter-xs lg:px-gutter-sm py-gutter-xs rounded-sm border border-card-border text-heading">{{ code | escape }}</span>
-    <button type="button" data-copy-code="{{ code | escape }}" class="tap-target relative inline-flex items-center gap-1 rounded-full px-gutter-sm py-0.5 font-label text-label-sm text-primary hover:bg-surface-soft transition-colors duration-state-change">
-      {% render 'hc-icon', name: 'content_copy', class: 'w-[14px] h-[14px]' %}<span data-label>Copy</span><span class="sr-only"> code {{ code | escape }}</span>
-    </button>
-  </span>
-  {%- endif -%}
-{%- endcapture -%}
-<section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-xl lg:pb-section-lg">
-  <div class="rounded-md lg:rounded-lg bg-offer-banner text-on-offer-banner border border-card-border p-gutter-lg lg:p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center lg:justify-between gap-gutter-sm lg:gap-gutter-xl">
-    <div class="flex flex-col gap-gutter-sm">
-      <span class="font-label text-label-sm uppercase text-muted-text">{{ s.eyebrow | escape }}</span>
-      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance"><span class="lg:hidden">{% render 'hc-fill', text: s.title_mobile %}</span><span class="hidden lg:inline">{% render 'hc-fill', text: s.title %}</span></h2>
-      <p class="font-body text-body-md lg:text-body-lg text-body-text">
+<section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg">
+  <div data-reveal="zoom" class="relative overflow-hidden rounded-lg lg:rounded-xl bg-gradient-to-r from-offer-banner via-[#EBD3E4] to-offer-banner hc-gradient-shift border border-white/70 shadow-soft p-gutter-lg md:p-[44px] lg:p-[56px] flex flex-col lg:flex-row items-start lg:items-center lg:justify-between gap-gutter-lg lg:gap-gutter-xl">
+    <span class="absolute top-6 right-8 text-lid-accent/70 animate-twinkle" aria-hidden="true">{% render 'hc-icon', name: 'flare', class: 'w-8 h-8' %}</span>
+    <span class="absolute bottom-6 left-[45%] text-lid-accent/50 animate-twinkle [animation-delay:-1.4s]" aria-hidden="true">{% render 'hc-icon', name: 'flare', class: 'w-5 h-5' %}</span>
+    <span class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-white/40 blur-3xl" aria-hidden="true"></span>
+    <div class="relative flex flex-col gap-gutter-md">
+      <span class="hc-eyebrow">{{ s.eyebrow | escape }}</span>
+      <h2 class="font-display text-[40px] leading-[44px] lg:text-[60px] lg:leading-[64px] text-heading text-balance"><span class="lg:hidden">{% render 'hc-fill', text: s.title_mobile %}</span><span class="hidden lg:inline">{% render 'hc-fill', text: s.title %}</span></h2>
+      <div class="flex flex-wrap items-center gap-gutter-sm font-body text-body-lg text-body-text">
         <span class="lg:hidden">{{ s.before_mobile | escape }}</span><span class="hidden lg:inline">{{ s.before | escape }}</span>
-        {{ code_ui }}
+        {%- if code != blank -%}
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface/90 border-2 border-dashed border-primary/40 pl-gutter-md pr-1 py-1 shadow-soft">
+            <span class="font-mono text-mono-sm text-heading">{{ code | escape }}</span>
+            <button type="button" data-copy-code="{{ code | escape }}" class="inline-flex items-center gap-1 rounded-full bg-primary text-on-primary min-h-[36px] px-gutter-md font-label text-label-sm transition-[background-color,transform] duration-200 hover:bg-lid-accent active:scale-95">
+              {% render 'hc-icon', name: 'content_copy', class: 'w-4 h-4' %}<span data-label>Copy</span><span class="sr-only"> code {{ code | escape }}</span>
+            </button>
+          </span>
+        {%- endif -%}
         <span class="lg:hidden">{{ s.after_mobile | escape }}</span><span class="hidden lg:inline">{{ s.after | escape }}</span>
-      </p>
+      </div>
     </div>
     {%- if s.cta_label != blank -%}
-      <a href="{{ s.cta_href }}" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-lid-accent shrink-0 w-full lg:w-auto px-gutter-lg lg:px-gutter-xl py-gutter-sm lg:py-gutter-md text-label-lg tap-target">{% render 'hc-fill', text: s.cta_label %}</a>
+      <a href="{{ s.cta_href }}" class="relative hc-btn hc-btn-dark shrink-0 w-full lg:w-auto min-h-[56px] px-[40px] text-[16px]">{% render 'hc-fill', text: s.cta_label %}{% render 'hc-icon', name: 'chevron_right', class: 'hc-arrow w-5 h-5' %}</a>
     {%- endif -%}
   </div>
 </section>

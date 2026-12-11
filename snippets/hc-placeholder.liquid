@@ -1,6 +1,6 @@
 {%- comment -%} Labelled image placeholder. Params: class, label {%- endcomment -%}
 <div class="{{ class }} img-placeholder flex flex-col items-center justify-center gap-gutter-xs bg-surface-tint text-muted-text text-center p-gutter-md" data-placeholder>
-  {% render 'hc-icon', name: 'image', class: 'w-7 h-7 opacity-60' %}
+  <span class="w-14 h-14 rounded-full bg-surface/70 flex items-center justify-center text-lid-accent">{% render 'hc-icon', name: 'image', class: 'w-7 h-7' %}</span>
   <span class="font-label text-label-sm">Image placeholder</span>
   {%- if label != blank -%}<span class="font-body text-body-md opacity-80 hidden sm:block">{{ label | escape }}</span>{%- endif -%}
 </div>

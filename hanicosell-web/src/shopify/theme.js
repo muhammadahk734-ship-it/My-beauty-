@@ -5,10 +5,12 @@ import { initShopifyCart } from './cart.js';
 import { initShopifyNewsletter } from './newsletter.js';
 import { initVideoCards } from './videos.js';
 import { initProduct } from './product.js';
+import { initEffects } from './effects.js';
 
 function init() {
   const settings = readSettings();
   const headerHeight = trackHeaderHeight();
+  initEffects();
   initDrawers();
   const cart = initShopifyCart(settings);
   initCatalog(headerHeight);

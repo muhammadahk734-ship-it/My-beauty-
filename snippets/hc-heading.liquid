@@ -1,0 +1,11 @@
+{%- comment -%} Section heading. Params: eyebrow, title, text, link_label, link_href, center (bool) {%- endcomment -%}
+<div class="flex flex-wrap items-end justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-lg lg:mb-[48px]{% if center %} flex-col items-center text-center{% endif %}" data-reveal>
+  <div class="{% if center %}flex flex-col items-center{% endif %} max-w-2xl">
+    {%- if eyebrow != blank -%}<span class="hc-eyebrow mb-gutter-sm">{{ eyebrow | escape }}</span>{%- endif -%}
+    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ title | escape }}</h2>
+    {%- if text != blank -%}<p class="mt-gutter-sm font-body text-body-lg text-muted-text text-pretty">{{ text | escape }}</p>{%- endif -%}
+  </div>
+  {%- if link_label != blank -%}
+    <a href="{{ link_href }}" class="hc-link">{{ link_label | remove: '→' | strip | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-5 h-5' %}</a>
+  {%- endif -%}
+</div>

@@ -5,8 +5,7 @@
     "announcement": {
       "type": "hc-announcement",
       "settings": {
-        "text_mobile": "Free Express Shipping on orders over {threshold}",
-        "text_desktop": ""
+        "messages": "Free Express Shipping on orders over {threshold}\nWelcome gift: {percent}% off your first ritual with code {code}\nSmall-batch botanical skincare"
       }
     },
     "header": {
@@ -15,7 +14,8 @@
         "brand": "Hanicosell",
         "search_placeholder": "Search serums, lip glaze...",
         "cta_label": "Build Your Ritual",
-        "cta_href": "/#essentials"
+        "cta_href": "/#essentials",
+        "tagline": "Beauty House"
       },
       "blocks": {
         "nav0": {

@@ -1,18 +1,43 @@
 {%- liquid
-  assign m = section.settings.text_mobile
-  assign d = section.settings.text_desktop | default: m
+  assign raw = section.settings.messages | default: section.settings.text_mobile
+  assign msgs = raw | newline_to_br | split: '<br />'
+  assign count = 0
+  for m in msgs
+    assign t = m | strip
+    if t != blank
+      assign count = count | plus: 1
+    endif
+  endfor
 -%}
-{%- if m != blank or d != blank -%}
-<div class="bg-announcement-bar text-on-announcement-bar py-gutter-xs lg:py-gutter-sm px-page-margin lg:px-page-margin-desktop text-center">
-  <p class="font-label text-label-sm lg:tracking-wide"><span class="lg:hidden">{% render 'hc-fill', text: m %}</span><span class="hidden lg:inline">{% render 'hc-fill', text: d %}</span></p>
+{%- if count > 0 -%}
+{%- capture items -%}
+  {%- for m in msgs -%}
+    {%- assign t = m | strip -%}
+    {%- if t != blank -%}
+      <span class="inline-flex items-center gap-gutter-md px-gutter-lg">
+        {% render 'hc-icon', name: 'spa', class: 'w-4 h-4 opacity-80' %}
+        <span>{% render 'hc-fill', text: t %}</span>
+      </span>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="hc-marquee relative overflow-hidden bg-gradient-to-r from-announcement-bar via-primary to-announcement-bar hc-gradient-shift text-on-announcement-bar">
+  {%- if count > 1 -%}
+    <p class="sr-only">{% for m in msgs %}{% assign t = m | strip %}{% if t != blank %}{% render 'hc-fill', text: t %}. {% endif %}{% endfor %}</p>
+    <div class="hc-marquee-track flex w-max animate-marquee py-gutter-sm font-label text-label-sm tracking-wide whitespace-nowrap" aria-hidden="true">
+      {%- for i in (1..4) -%}{{ items }}{%- endfor -%}
+    </div>
+  {%- else -%}
+    <p class="py-gutter-sm px-page-margin text-center font-label text-label-sm tracking-wide">{{ items }}</p>
+  {%- endif -%}
 </div>
 {%- endif -%}
 {% schema %}
 {
   "name": "Hanicosell announcement",
   "settings": [
-    { "type": "text", "id": "text_mobile", "label": "Text (phone)", "info": "{threshold} = free-shipping amount from theme settings.", "default": "Free Express Shipping on orders over {threshold}" },
-    { "type": "text", "id": "text_desktop", "label": "Text (desktop)", "info": "Leave empty to use the phone text." }
+    { "type": "textarea", "id": "messages", "label": "Messages", "info": "One per line. Two or more scroll as a ticker. {threshold}, {code} and {percent} are filled from theme settings.", "default": "Free Express Shipping on orders over {threshold}" },
+    { "type": "text", "id": "text_mobile", "label": "Single message (older setting)", "info": "Used only when Messages is empty." }
   ]
 }
 {% endschema %}

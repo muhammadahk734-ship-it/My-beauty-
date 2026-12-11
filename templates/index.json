@@ -14,7 +14,15 @@
         "primary_href": "#collection",
         "secondary_label": "Explore New Arrivals",
         "secondary_href": "#new-arrivals",
-        "show_rating": false
+        "show_rating": false,
+        "chip_1": "Small-batch botanicals",
+        "chip_2": "Free shipping over {threshold}",
+        "point_1": "Plum botanicals",
+        "point_1_icon": "spa",
+        "point_2": "Barrier peptides",
+        "point_2_icon": "water_drop",
+        "point_3": "{percent}% off first order",
+        "point_3_icon": "redeem"
       }
     },
     "trust": {
@@ -317,9 +325,9 @@
     "trust",
     "categories",
     "collection",
+    "reviews",
     "videos",
     "banners",
-    "offer",
-    "reviews"
+    "offer"
   ]
 }

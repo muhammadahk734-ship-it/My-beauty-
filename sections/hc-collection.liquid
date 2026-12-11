@@ -1,17 +1,17 @@
 {%- assign s = section.settings -%}
-<section id="collection" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-xl lg:pb-section-lg scroll-mt-header">
-  <div class="flex flex-col lg:flex-row lg:flex-wrap lg:items-end lg:justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-lg lg:mb-gutter-xl">
+<section id="collection" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg scroll-mt-header">
+  <div class="flex flex-col lg:flex-row lg:flex-wrap lg:items-end lg:justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-lg lg:mb-[48px]" data-reveal>
     <div>
-      {%- if s.eyebrow != blank -%}<span class="hidden lg:block font-label text-label-sm uppercase text-muted-text mb-gutter-xs">{{ s.eyebrow | escape }}</span>{%- endif -%}
+      {%- if s.eyebrow != blank -%}<span class="hc-eyebrow mb-gutter-sm">{{ s.eyebrow | escape }}</span>{%- endif -%}
       <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ s.title | escape }}</h2>
     </div>
-    <div class="flex flex-wrap items-center gap-gutter-xs lg:gap-gutter-sm" role="group" aria-label="Filter products by category">
-      <button type="button" data-filter="all" aria-pressed="true" class="filter-chip tap-target relative inline-flex items-center justify-center rounded-full px-gutter-md lg:px-gutter-lg py-gutter-xs lg:py-gutter-sm font-label text-label-sm lg:text-label-lg transition-colors duration-state-change ease-state-change">
+    <div class="-mx-page-margin px-page-margin md:mx-0 md:px-0 flex md:flex-wrap items-center gap-gutter-sm overflow-x-auto review-row" role="group" aria-label="Filter products by category">
+      <button type="button" data-filter="all" aria-pressed="true" class="filter-chip shrink-0 inline-flex items-center justify-center rounded-full min-h-[44px] px-gutter-lg font-label text-label-lg">
         <span class="lg:hidden">{{ s.all_chip_mobile | default: s.all_chip | escape }}</span><span class="hidden lg:inline">{{ s.all_chip | escape }}</span>
       </button>
       {%- for block in section.blocks -%}
         {%- if block.type == 'filter' -%}
-          <button type="button" data-filter="{{ block.settings.id | handleize }}" aria-pressed="false" class="filter-chip tap-target relative inline-flex items-center justify-center rounded-full px-gutter-md lg:px-gutter-lg py-gutter-xs lg:py-gutter-sm font-label text-label-sm lg:text-label-lg transition-colors duration-state-change ease-state-change" {{ block.shopify_attributes }}>
+          <button type="button" data-filter="{{ block.settings.id | handleize }}" aria-pressed="false" class="filter-chip shrink-0 inline-flex items-center justify-center rounded-full min-h-[44px] px-gutter-lg font-label text-label-lg" {{ block.shopify_attributes }}>
             <span class="lg:hidden">{{ block.settings.label_mobile | default: block.settings.label | escape }}</span><span class="hidden lg:inline">{{ block.settings.label | escape }}</span>
           </button>
         {%- endif -%}
@@ -19,17 +19,18 @@
     </div>
   </div>
   <p data-results-status class="sr-only" aria-live="polite"></p>
-  <div data-product-grid class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch">
+  <div data-product-grid class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch" data-reveal-stagger>
     {%- for block in section.blocks -%}
       {%- if block.type == 'product' -%}
         {% render 'hc-product-card', block: block %}
       {%- endif -%}
     {%- endfor -%}
   </div>
-  <div data-empty hidden class="rounded-md bg-product-card border border-card-border p-gutter-xl text-center">
+  <div data-empty hidden class="rounded-lg bg-product-card border border-card-border p-gutter-xl lg:p-[56px] text-center">
+    <span class="mx-auto mb-gutter-md w-16 h-16 rounded-full bg-surface-tint text-lid-accent flex items-center justify-center">{% render 'hc-icon', name: 'search', class: 'w-8 h-8' %}</span>
     <p class="font-headline text-headline-md text-heading">{{ s.empty_text | escape }}</p>
-    <p class="font-body text-body-md text-muted-text mt-gutter-xs mb-gutter-md">{{ s.empty_hint | escape }}</p>
-    <button type="button" data-reset-filters class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-lid-accent px-gutter-lg py-gutter-sm text-label-lg min-h-[44px]">{{ s.reset_label | escape }}</button>
+    <p class="font-body text-body-md text-muted-text mt-gutter-xs mb-gutter-lg">{{ s.empty_hint | escape }}</p>
+    <button type="button" data-reset-filters class="hc-btn hc-btn-primary">{{ s.reset_label | escape }}</button>
   </div>
 </section>
 {% schema %}

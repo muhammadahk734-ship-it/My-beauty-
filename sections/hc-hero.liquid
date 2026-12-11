@@ -1,38 +1,74 @@
 {%- assign s = section.settings -%}
-<section class="bg-gradient-to-b lg:bg-gradient-to-br from-hero-from to-hero-to">
-  <div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-gutter-xl lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg lg:gap-gutter-xl">
-    <div class="lg:col-span-6 lg:order-2">
-      <div class="rounded-md lg:rounded-lg overflow-hidden border border-card-border bg-surface-tint">
+<section class="relative overflow-hidden bg-gradient-to-br from-hero-from via-[#F5E6EA] to-hero-to">
+  <span class="hc-orb w-[420px] h-[420px] bg-[#E2C4D3] -top-32 -left-24" aria-hidden="true"></span>
+  <span class="hc-orb w-[360px] h-[360px] bg-[#D9B8E6] top-1/3 right-[-120px] [animation-delay:-6s]" aria-hidden="true"></span>
+  <span class="hc-orb w-[280px] h-[280px] bg-[#F7D9DF] bottom-[-120px] left-1/3 [animation-delay:-11s]" aria-hidden="true"></span>
+
+  <div class="relative max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl lg:gap-[56px]">
+    <div class="lg:col-span-6 lg:order-2 relative">
+      <div class="relative rounded-lg lg:rounded-xl overflow-hidden border border-white/60 bg-surface-tint shadow-lift animate-zoom-in">
         {%- if s.image != blank -%}
-          {{ s.image | image_url: width: 1600 | image_tag: class: 'w-full aspect-[4/3] object-cover', widths: '480, 800, 1200, 1600', sizes: '(min-width: 1024px) 608px, 100vw', fetchpriority: 'high', loading: 'eager', alt: s.image.alt }}
+          {{ s.image | image_url: width: 1600 | image_tag: class: 'w-full aspect-[4/3] lg:aspect-[5/6] object-cover', widths: '480, 800, 1200, 1600', sizes: '(min-width: 1024px) 608px, 100vw', fetchpriority: 'high', loading: 'eager', alt: s.image.alt }}
         {%- else -%}
-          {% render 'hc-placeholder', class: 'w-full aspect-[4/3]', label: 'Hero image · serum bottle & cream jar · 4:3' %}
+          {% render 'hc-placeholder', class: 'w-full aspect-[4/3] lg:aspect-[5/6]', label: 'Hero image · serum bottle & cream jar · 4:5' %}
         {%- endif -%}
       </div>
-    </div>
-    <div class="lg:col-span-6 lg:order-1 flex flex-col items-start gap-gutter-md lg:gap-gutter-lg">
-      {%- if s.eyebrow != blank -%}
-        <span class="inline-flex items-center rounded-full bg-surface-soft border border-card-border px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-muted-text">{{ s.eyebrow | escape }}</span>
+      {%- if s.chip_1 != blank -%}
+        <div class="hidden md:flex absolute -left-6 lg:-left-10 bottom-10 animate-float items-center gap-gutter-sm rounded-full bg-surface/90 backdrop-blur-md border border-white/70 shadow-lift pl-gutter-sm pr-gutter-lg py-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">{% render 'hc-icon', name: 'spa', class: 'w-5 h-5' %}</span>
+          <span class="font-label text-label-lg text-heading">{% render 'hc-fill', text: s.chip_1 %}</span>
+        </div>
       {%- endif -%}
-      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-heading text-balance">
-        {{ s.title_before | escape }} <em class="italic text-italic-accent">{{ s.title_italic | escape }}</em> {{ s.title_after | escape }}
+      {%- if s.chip_2 != blank -%}
+        <div class="hidden md:flex absolute -right-4 lg:-right-6 top-10 animate-float [animation-delay:-3s] items-center gap-gutter-sm rounded-full bg-surface/90 backdrop-blur-md border border-white/70 shadow-lift pl-gutter-sm pr-gutter-lg py-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-offer-banner text-primary flex items-center justify-center">{% render 'hc-icon', name: 'local_shipping', class: 'w-5 h-5' %}</span>
+          <span class="font-label text-label-lg text-heading">{% render 'hc-fill', text: s.chip_2 %}</span>
+        </div>
+      {%- endif -%}
+      <span class="hidden lg:block absolute -top-6 left-1/3 text-lid-accent animate-twinkle" aria-hidden="true">{% render 'hc-icon', name: 'flare', class: 'w-8 h-8' %}</span>
+    </div>
+
+    <div class="lg:col-span-6 lg:order-1 flex flex-col items-start gap-gutter-lg">
+      {%- if s.eyebrow != blank -%}
+        <span class="hero-in inline-flex items-center gap-gutter-sm rounded-full bg-surface/70 backdrop-blur-sm border border-white/70 shadow-soft pl-gutter-sm pr-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-[0.14em] text-lid-accent" style="--d:0">
+          <span class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center">{% render 'hc-icon', name: 'flare', class: 'w-4 h-4' %}</span>{{ s.eyebrow | escape }}
+        </span>
+      {%- endif -%}
+      <h1 class="hero-in font-display text-display-lg-mobile md:text-display-lg xl:text-display-xl text-heading text-balance" style="--d:1">
+        {{ s.title_before | escape }} <em class="italic bg-gradient-to-r from-primary via-[#A06BB0] to-italic-accent bg-clip-text text-transparent pr-1">{{ s.title_italic | escape }}</em> {{ s.title_after | escape }}
       </h1>
-      <p class="font-body text-body-md lg:text-body-lg text-body-text text-pretty max-w-prose">
+      <p class="hero-in font-body text-body-lg text-body-text text-pretty max-w-[34rem]" style="--d:2">
         <span class="lg:hidden">{{ s.text_mobile | default: s.text | escape }}</span><span class="hidden lg:inline">{{ s.text | escape }}</span>
       </p>
-      <div class="w-full md:w-auto flex flex-col md:flex-row md:items-center gap-gutter-sm lg:gap-gutter-md lg:pt-gutter-xs">
+      <div class="hero-in w-full md:w-auto flex flex-col md:flex-row md:items-center gap-gutter-sm lg:gap-gutter-md" style="--d:3">
         {%- if s.primary_label != blank -%}
-          <a href="{{ s.primary_href }}" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-lid-accent w-full md:w-auto px-gutter-xl py-gutter-md text-label-lg">{{ s.primary_label | escape }}</a>
+          <a href="{{ s.primary_href }}" class="hc-btn hc-btn-primary w-full md:w-auto min-h-[56px] px-[36px] text-[16px]">{{ s.primary_label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'hc-arrow w-5 h-5' %}</a>
         {%- endif -%}
         {%- if s.secondary_label != blank -%}
-          <a href="{{ s.secondary_href }}" class="inline-flex items-center justify-center rounded-full bg-surface-soft text-on-surface-soft border border-card-border font-label transition-colors duration-state-change ease-state-change hover:bg-surface-tint hidden md:inline-flex px-gutter-xl py-gutter-md text-label-lg">{{ s.secondary_label | escape }}</a>
+          <a href="{{ s.secondary_href }}" class="hc-btn hc-btn-soft w-full md:w-auto min-h-[56px] px-[36px] text-[16px]">{{ s.secondary_label | escape }}</a>
         {%- endif -%}
       </div>
       {%- if s.show_rating and s.rating_text != blank -%}
-        <div class="hidden lg:flex items-center gap-gutter-md pt-gutter-sm">
-          <div class="flex items-center gap-gutter-xs text-star-rating" role="img" aria-label="{{ s.rating_stars }} out of 5 stars">{% render 'hc-stars', n: s.rating_stars, size: 'w-[18px] h-[18px]' %}</div>
+        <div class="hero-in flex items-center gap-gutter-md pt-gutter-xs" style="--d:4">
+          <div class="flex items-center gap-1 text-star-rating" role="img" aria-label="{{ s.rating_stars }} out of 5 stars">{% render 'hc-stars', n: s.rating_stars, size: 'w-5 h-5' %}</div>
           <span class="font-body text-body-md text-muted-text tabular-nums">{{ s.rating_text | escape }}</span>
         </div>
+      {%- endif -%}
+      {%- assign has_points = false -%}
+      {%- if s.point_1 != blank or s.point_2 != blank or s.point_3 != blank -%}{%- assign has_points = true -%}{%- endif -%}
+      {%- if has_points -%}
+        <ul class="hero-in w-full grid grid-cols-3 gap-gutter-sm pt-gutter-md mt-gutter-xs border-t border-outline/50" style="--d:4">
+          {%- for i in (1..3) -%}
+            {%- capture key -%}point_{{ i }}{%- endcapture -%}
+            {%- capture ikey -%}point_{{ i }}_icon{%- endcapture -%}
+            {%- if s[key] != blank -%}
+              <li class="flex flex-col lg:flex-row lg:items-center gap-gutter-xs lg:gap-gutter-sm">
+                <span class="w-10 h-10 shrink-0 rounded-full bg-surface/80 border border-white/70 text-lid-accent flex items-center justify-center">{% render 'hc-icon', name: s[ikey], class: 'w-5 h-5' %}</span>
+                <span class="font-label text-label-sm lg:text-label-lg text-heading">{% render 'hc-fill', text: s[key] %}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
       {%- endif -%}
     </div>
   </div>
@@ -52,6 +88,17 @@
     { "type": "text", "id": "primary_href", "label": "Main button link", "default": "#collection" },
     { "type": "text", "id": "secondary_label", "label": "Second button label", "default": "Explore New Arrivals" },
     { "type": "text", "id": "secondary_href", "label": "Second button link", "default": "#new-arrivals" },
+    { "type": "header", "content": "Floating chips over the image" },
+    { "type": "text", "id": "chip_1", "label": "Chip 1", "default": "Small-batch botanicals" },
+    { "type": "text", "id": "chip_2", "label": "Chip 2", "info": "{threshold} = free-shipping amount.", "default": "Free shipping over {threshold}" },
+    { "type": "header", "content": "Highlights row" },
+    { "type": "paragraph", "content": "Only use true statements." },
+    { "type": "text", "id": "point_1", "label": "Highlight 1", "default": "Plum botanicals" },
+    { "type": "select", "id": "point_1_icon", "label": "Icon 1", "default": "spa", "options": [ { "value": "spa", "label": "Leaf" }, { "value": "water_drop", "label": "Drop" }, { "value": "local_shipping", "label": "Truck" }, { "value": "redeem", "label": "Gift" }, { "value": "verified", "label": "Badge" }, { "value": "flare", "label": "Sparkle" } ] },
+    { "type": "text", "id": "point_2", "label": "Highlight 2", "default": "Barrier peptides" },
+    { "type": "select", "id": "point_2_icon", "label": "Icon 2", "default": "water_drop", "options": [ { "value": "spa", "label": "Leaf" }, { "value": "water_drop", "label": "Drop" }, { "value": "local_shipping", "label": "Truck" }, { "value": "redeem", "label": "Gift" }, { "value": "verified", "label": "Badge" }, { "value": "flare", "label": "Sparkle" } ] },
+    { "type": "text", "id": "point_3", "label": "Highlight 3", "default": "{percent}% off first order" },
+    { "type": "select", "id": "point_3_icon", "label": "Icon 3", "default": "redeem", "options": [ { "value": "spa", "label": "Leaf" }, { "value": "water_drop", "label": "Drop" }, { "value": "local_shipping", "label": "Truck" }, { "value": "redeem", "label": "Gift" }, { "value": "verified", "label": "Badge" }, { "value": "flare", "label": "Sparkle" } ] },
     { "type": "header", "content": "Rating line" },
     { "type": "paragraph", "content": "Only turn on when the numbers come from your real reviews." },
     { "type": "checkbox", "id": "show_rating", "label": "Show rating", "default": false },

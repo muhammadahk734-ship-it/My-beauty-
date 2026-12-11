@@ -1,26 +1,26 @@
 {%- if section.blocks.size > 0 -%}
-<section id="reviews" class="pb-gutter-xl lg:pb-section-lg scroll-mt-header">
+<section id="reviews" class="relative pb-section-sm lg:pb-section-lg scroll-mt-header">
   <div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop">
-    <div class="flex flex-wrap items-end justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-md lg:mb-gutter-xl">
-      <div>
-        {%- if section.settings.eyebrow != blank -%}<span class="hidden lg:block font-label text-label-sm uppercase text-muted-text mb-gutter-xs">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
-        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ section.settings.title | escape }}</h2>
-      </div>
-    </div>
+    {% render 'hc-heading', eyebrow: section.settings.eyebrow, title: section.settings.title %}
   </div>
-  <div class="review-row flex lg:grid lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-page-margin max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-xs" tabindex="0" aria-label="Customer reviews, scroll sideways for more">
+  <div class="review-row flex lg:grid lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-page-margin max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-md pt-gutter-sm" tabindex="0" aria-label="Customer reviews, scroll sideways for more" data-reveal-stagger>
     {%- for block in section.blocks -%}
       {%- assign r = block.settings -%}
-      <article class="snap-start shrink-0 w-[85%] sm:w-[60%] lg:w-auto h-full flex flex-col justify-between gap-gutter-sm lg:gap-gutter-md rounded-md bg-product-card border border-card-border p-gutter-md lg:p-gutter-lg" {{ block.shopify_attributes }}>
-        <div class="flex flex-col gap-gutter-sm lg:gap-gutter-md">
-          <div class="flex items-center gap-gutter-xs text-star-rating" role="img" aria-label="{{ r.rating }} out of 5 stars">{% render 'hc-stars', n: r.rating, size: 'w-4 h-4 lg:w-[18px] lg:h-[18px]' %}</div>
-          <p class="font-body text-body-md text-body-text text-pretty">“{{ r.quote | escape }}”</p>
+      <article data-reveal class="hc-card relative snap-start shrink-0 w-[86%] sm:w-[60%] lg:w-auto h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg lg:p-gutter-xl overflow-hidden" {{ block.shopify_attributes }}>
+        <span class="absolute -top-6 right-4 font-display text-[140px] leading-none text-primary/10 select-none" aria-hidden="true">&ldquo;</span>
+        <div class="relative flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-1 text-star-rating" role="img" aria-label="{{ r.rating }} out of 5 stars">{% render 'hc-stars', n: r.rating, size: 'w-5 h-5' %}</div>
+          <p class="font-headline text-[22px] leading-[30px] text-heading text-pretty">“{{ r.quote | escape }}”</p>
         </div>
-        <header class="flex items-center gap-gutter-sm lg:gap-gutter-md pt-gutter-xs lg:pt-gutter-sm lg:border-t lg:border-card-border">
-          <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-review-avatar text-on-review-avatar flex items-center justify-center font-label text-label-sm lg:text-label-lg shrink-0" aria-hidden="true">{%- assign initials = '' -%}{%- assign words = r.name | split: ' ' -%}{%- for w in words limit: 2 -%}{%- assign initials = initials | append: w.first -%}{%- endfor -%}{{ initials | upcase | escape }}</div>
-          <div>
+        <header class="relative flex items-center gap-gutter-md pt-gutter-md border-t border-card-border">
+          {%- assign initials = '' -%}{%- assign words = r.name | split: ' ' -%}{%- for w in words limit: 2 -%}{%- assign initials = initials | append: w.first -%}{%- endfor -%}
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-review-avatar to-primary text-on-primary flex items-center justify-center font-label text-label-lg shrink-0 shadow-soft" aria-hidden="true">{{ initials | upcase | escape }}</div>
+          <div class="min-w-0">
             <h3 class="font-title text-title-md text-heading">{{ r.name | escape }}</h3>
-            <p class="font-body text-body-md text-muted-text">{% if r.verified_buyer %}<span class="lg:hidden">Verified Buyer</span><span class="hidden lg:inline">Verified Buyer · {{ r.product | escape }}</span>{% else %}{{ r.product | escape }}{% endif %}</p>
+            <p class="font-body text-body-md text-muted-text flex flex-wrap items-center gap-x-gutter-xs">
+              {%- if r.verified_buyer -%}<span class="inline-flex items-center gap-1 text-primary">{% render 'hc-icon', name: 'verified', class: 'w-4 h-4' %}Verified Buyer</span><span aria-hidden="true">·</span>{%- endif -%}
+              <span>{{ r.product | escape }}</span>
+            </p>
           </div>
         </header>
       </article>

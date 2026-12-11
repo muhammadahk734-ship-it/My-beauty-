@@ -1,4 +1,5 @@
 import { $, $$, reducedMotion } from '../js/ui.js';
+import { observeReveal } from './effects.js';
 
 /* Product page: gallery, variant picker, quantity, sticky phone bar, recommendations. */
 export function initProduct({ formatMoney, addToCart }) {
@@ -124,6 +125,8 @@ function initForm(section, addToCart) {
     label.textContent = 'Adding…';
     try {
       await addToCart(Number(form.querySelector('[data-variant-id]').value), Number(form.querySelector('[data-qty]').value) || 1, atc.dataset.name, atc);
+      label.textContent = 'Added ✓';
+      await new Promise((r) => setTimeout(r, 1400));
     } catch (ex) {
       err.textContent = ex.message || 'Could not add to cart. Please try again.';
       err.hidden = false;
@@ -161,6 +164,6 @@ async function loadRecommendations() {
     const html = await res.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const fresh = doc.querySelector('[data-recommendations]');
-    if (fresh && fresh.innerHTML.trim()) box.innerHTML = fresh.innerHTML;
+    if (fresh && fresh.innerHTML.trim()) { box.innerHTML = fresh.innerHTML; observeReveal(box); }
   } catch { /* recommendations are optional */ }
 }

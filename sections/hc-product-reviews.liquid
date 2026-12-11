@@ -1,9 +1,10 @@
 {%- comment -%} Real product reviews from the Judge.me app (already installed on this store). {%- endcomment -%}
-<section id="reviews" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-xl lg:pb-section-lg scroll-mt-header">
-  <div class="rounded-md lg:rounded-lg bg-product-card border border-card-border p-gutter-lg lg:p-gutter-xl">
-    {%- if section.settings.eyebrow != blank -%}<span class="block font-label text-label-sm uppercase text-muted-text mb-gutter-xs">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
-    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading mb-gutter-md">{{ section.settings.title | escape }}</h2>
-    <div class="hc-reviews-widget font-body text-body-md text-body-text">
+<section id="reviews" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg scroll-mt-header">
+  <div data-reveal class="relative overflow-hidden rounded-lg lg:rounded-xl bg-gradient-to-br from-product-card to-offer-banner/60 border border-card-border shadow-soft p-gutter-lg md:p-[44px] lg:p-[56px]">
+    <span class="absolute -top-10 right-6 font-display text-[200px] leading-none text-primary/10 select-none" aria-hidden="true">&ldquo;</span>
+    {%- if section.settings.eyebrow != blank -%}<span class="hc-eyebrow mb-gutter-sm">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+    <h2 class="relative font-headline text-headline-lg-mobile lg:text-headline-lg text-heading mb-gutter-lg">{{ section.settings.title | escape }}</h2>
+    <div class="relative hc-reviews-widget font-body text-body-lg text-body-text">
       <div style="clear:both"></div>
       <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget jdgm-outside-widget" data-id="{{ product.id }}">{%- if product.metafields.judgeme.widget != blank -%}{{ product.metafields.judgeme.widget }}{%- else -%}<p class="text-muted-text">No reviews yet. Be the first to share how this product works for you.</p>{%- endif -%}</div>
     </div>

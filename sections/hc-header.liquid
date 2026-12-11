@@ -2,52 +2,58 @@
   assign brand = section.settings.brand | default: shop.name
 -%}
 {%- capture count -%}<span data-cart-count class="tabular-nums">{{ cart.item_count }}</span>{%- endcapture -%}
-{%- capture search_desktop -%}
-  <div class="relative max-w-xs">
-    {% render 'hc-icon', name: 'search', class: 'w-[18px] h-[18px] text-muted-text absolute left-3 lg:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none' %}
-    <label for="header-search" class="sr-only">Search products</label>
-    <input id="header-search" data-search type="search" autocomplete="off" placeholder="{{ section.settings.search_placeholder | escape }}" class="w-full rounded-full bg-product-card border border-card-border pl-9 lg:pl-10 pr-gutter-md py-gutter-xs font-body text-body-md text-body-text placeholder:text-muted-text focus:border-primary focus:ring-primary">
-  </div>
+{%- capture search_field -%}
+  {% render 'hc-icon', name: 'search', class: 'w-5 h-5 text-muted-text absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-state-change group-focus-within:text-primary' %}
+  <input id="IDX" data-search type="search" autocomplete="off" placeholder="{{ section.settings.search_placeholder | escape }}" class="w-full h-12 rounded-full bg-product-card border border-card-border pl-12 pr-gutter-md font-body text-body-md text-body-text placeholder:text-muted-text transition-[box-shadow,border-color] duration-300 focus:border-primary focus:ring-0 focus:shadow-ring">
 {%- endcapture -%}
-{%- capture search_mobile -%}
-  <div class="relative">
-    {% render 'hc-icon', name: 'search', class: 'w-[18px] h-[18px] text-muted-text absolute left-3 lg:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none' %}
-    <label for="header-search-mobile" class="sr-only">Search products</label>
-    <input id="header-search-mobile" data-search type="search" autocomplete="off" placeholder="{{ section.settings.search_placeholder | escape }}" class="w-full rounded-full bg-product-card border border-card-border pl-9 lg:pl-10 pr-gutter-md py-gutter-xs font-body text-body-md text-body-text placeholder:text-muted-text focus:border-primary focus:ring-primary">
-  </div>
-{%- endcapture -%}
-<header id="site-header" class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-card-border">
+<header id="site-header" class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-card-border">
   <div class="hidden lg:block">
     <div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-md grid grid-cols-12 items-center gap-gutter-md">
-      <div class="col-span-4">{{ search_desktop }}</div>
+      <div class="col-span-4">
+        <div class="group relative max-w-sm">
+          <label for="header-search" class="sr-only">Search products</label>
+          {{ search_field | replace: 'IDX', 'header-search' }}
+        </div>
+      </div>
       <div class="col-span-4 flex justify-center">
-        <a href="{{ routes.root_url }}" class="font-display text-headline-lg text-heading tracking-tight">{{ brand | escape }}</a>
+        <a href="{{ routes.root_url }}" class="group inline-flex flex-col items-center leading-none">
+          <span class="font-display text-[44px] leading-[48px] text-heading tracking-tight transition-colors duration-300 group-hover:text-primary">{{ brand | escape }}</span>
+          {%- if section.settings.tagline != blank -%}<span class="mt-1 font-label text-[11px] leading-[14px] uppercase tracking-[0.32em] text-lid-accent">{{ section.settings.tagline | escape }}</span>{%- endif -%}
+        </a>
       </div>
       <div class="col-span-4 flex items-center justify-end gap-gutter-sm">
         {%- if section.settings.cta_label != blank -%}
-          <a href="{{ section.settings.cta_href }}" class="inline-flex items-center justify-center rounded-full bg-surface-soft text-on-surface-soft border border-card-border font-label transition-colors duration-state-change ease-state-change hover:bg-surface-tint px-gutter-md py-gutter-xs text-label-sm">{{ section.settings.cta_label | escape }}</a>
+          <a href="{{ section.settings.cta_href }}" class="hc-btn hc-btn-soft min-h-[46px] px-gutter-lg text-label-lg">{% render 'hc-icon', name: 'spa', class: 'w-5 h-5 text-lid-accent' %}{{ section.settings.cta_label | escape }}</a>
         {%- endif -%}
-        <button type="button" data-cart-open aria-haspopup="dialog" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-lid-accent gap-gutter-xs px-gutter-md py-gutter-xs text-label-sm">
-          {% render 'hc-icon', name: 'shopping_bag', class: 'w-4 h-4' %}<span>Cart</span>
-          <span class="rounded-full bg-surface text-heading px-1.5 py-0.5 font-label text-label-sm">{{ count }}<span class="sr-only"> items</span></span>
+        <button type="button" data-cart-open aria-haspopup="dialog" class="hc-btn hc-btn-primary min-h-[46px] px-gutter-lg">
+          {% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}<span>Cart</span>
+          <span data-count-badge class="inline-flex min-w-[24px] h-6 items-center justify-center rounded-full bg-surface text-heading px-1.5 font-label text-label-sm">{{ count }}<span class="sr-only"> items</span></span>
         </button>
       </div>
     </div>
-    <nav aria-label="Primary" class="border-t border-card-border bg-surface">
-      <div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-sm flex items-center justify-center gap-gutter-xl">
+    <nav aria-label="Primary" class="border-t border-card-border/80">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-sm flex items-center justify-center gap-[40px]">
         {%- for block in section.blocks -%}
-          <a href="{{ block.settings.href }}" class="font-label text-label-sm text-body-text hover:text-primary transition-colors duration-state-change" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+          <a href="{{ block.settings.href }}" class="nav-link" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
         {%- endfor -%}
       </div>
     </nav>
   </div>
   <div class="lg:hidden">
     <div class="px-page-margin md:px-page-margin-desktop py-gutter-sm flex items-center justify-between">
-      <button type="button" data-menu-open aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" class="tap-target inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-soft text-heading">{% render 'hc-icon', name: 'menu' %}</button>
-      <a href="{{ routes.root_url }}" class="font-display text-headline-lg-mobile text-heading">{{ brand | escape }}</a>
-      <button type="button" data-cart-open aria-haspopup="dialog" class="tap-target inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-lid-accent gap-gutter-xs px-gutter-sm py-gutter-xs text-label-sm">{% render 'hc-icon', name: 'shopping_bag', class: 'w-4 h-4' %}<span class="sr-only">Cart, </span>{{ count }}<span class="sr-only"> items</span></button>
+      <button type="button" data-menu-open aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-soft text-heading transition-transform duration-200 active:scale-95">{% render 'hc-icon', name: 'menu', class: 'w-6 h-6' %}</button>
+      <a href="{{ routes.root_url }}" class="font-display text-[34px] leading-[38px] text-heading">{{ brand | escape }}</a>
+      <button type="button" data-cart-open aria-haspopup="dialog" class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary shadow-glow transition-transform duration-200 active:scale-95">
+        {% render 'hc-icon', name: 'shopping_bag', class: 'w-6 h-6' %}<span class="sr-only">Cart, </span>
+        <span data-count-badge class="absolute -top-1 -right-1 inline-flex min-w-[22px] h-[22px] items-center justify-center rounded-full bg-heading text-on-primary px-1 font-label text-[12px] leading-none ring-2 ring-surface">{{ count }}</span><span class="sr-only"> items</span>
+      </button>
     </div>
-    <div class="px-page-margin md:px-page-margin-desktop pb-gutter-sm">{{ search_mobile }}</div>
+    <div class="px-page-margin md:px-page-margin-desktop pb-gutter-md">
+      <div class="group relative">
+        <label for="header-search-mobile" class="sr-only">Search products</label>
+        {{ search_field | replace: 'IDX', 'header-search-mobile' }}
+      </div>
+    </div>
   </div>
 </header>
 
@@ -60,7 +66,7 @@
     </div>
     <nav aria-label="Mobile" class="flex-1 overflow-y-auto px-page-margin py-gutter-sm">
       {%- for block in section.blocks -%}
-        <a href="{{ block.settings.href }}" data-drawer-link class="flex items-center justify-between min-h-[48px] border-b border-card-border font-title text-title-md text-heading hover:text-primary">{{ block.settings.label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-5 h-5 text-muted-text' %}</a>
+        <a href="{{ block.settings.href }}" data-drawer-link class="group flex items-center justify-between min-h-[56px] border-b border-card-border font-headline text-[24px] leading-[30px] text-heading transition-colors duration-state-change hover:text-primary">{{ block.settings.label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-6 h-6 text-muted-text transition-transform duration-300 group-hover:translate-x-1 group-hover:text-primary' %}</a>
       {%- endfor -%}
       {%- assign care = linklists[section.settings.care_menu] -%}
       {%- if care.links.size > 0 -%}
@@ -77,6 +83,7 @@
   "name": "Hanicosell header",
   "settings": [
     { "type": "text", "id": "brand", "label": "Brand name", "default": "Hanicosell" },
+    { "type": "text", "id": "tagline", "label": "Small line under the logo (desktop)", "default": "Beauty House" },
     { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search serums, lip glaze..." },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Build Your Ritual" },
     { "type": "text", "id": "cta_href", "label": "Button link", "info": "A page path like /collections/all, or a home-page anchor like /#essentials.", "default": "/#essentials" },

@@ -1,33 +1,34 @@
 {%- assign s = section.settings -%}
 {%- assign brand = s.brand | default: shop.name -%}
-<footer class="bg-surface border-t border-outline">
-  <div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-gutter-xl lg:py-section-sm flex flex-col lg:grid lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl">
+<footer class="relative overflow-hidden bg-gradient-to-b from-surface to-surface-tint border-t border-outline/60">
+  <span class="hc-orb w-[380px] h-[380px] bg-[#EAD1DC] -bottom-40 -right-24" aria-hidden="true"></span>
+  <div class="relative max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-section-sm lg:py-[80px] flex flex-col lg:grid lg:grid-cols-12 gap-gutter-xl" data-reveal>
     <div class="lg:col-span-4 flex flex-col gap-gutter-xs lg:gap-gutter-sm">
-      <span class="font-display text-headline-lg-mobile lg:text-headline-md text-heading">{{ brand | escape }}</span>
-      <p class="font-body text-body-md text-muted-text text-pretty lg:max-w-xs">{{ s.tagline | escape }}</p>
+      <span class="font-display text-[40px] leading-[44px] lg:text-[48px] lg:leading-[52px] text-heading">{{ brand | escape }}</span>
+      <p class="font-body text-body-lg text-muted-text text-pretty lg:max-w-xs">{{ s.tagline | escape }}</p>
     </div>
     {%- for block in section.blocks -%}
       <nav aria-label="{{ block.settings.title | escape }}" class="hidden lg:flex lg:col-span-2 flex-col gap-gutter-sm" {{ block.shopify_attributes }}>
-        <h3 class="font-label text-label-sm uppercase text-heading">{{ block.settings.title | escape }}</h3>
+        <h3 class="font-label text-label-sm uppercase tracking-[0.14em] text-lid-accent">{{ block.settings.title | escape }}</h3>
         {%- assign lines = block.settings.links | newline_to_br | split: '<br />' -%}
         {%- for line in lines -%}
           {%- assign parts = line | strip | split: '|' -%}
           {%- if parts.size == 2 -%}
-            <a href="{{ parts[1] | strip }}" class="font-body text-body-md text-muted-text hover:text-primary transition-colors duration-state-change">{{ parts[0] | strip | escape }}</a>
+            <a href="{{ parts[1] | strip }}" class="group inline-flex items-center gap-1 font-body text-body-lg text-body-text transition-colors duration-state-change hover:text-primary"><span class="w-0 overflow-hidden transition-[width] duration-300 group-hover:w-3" aria-hidden="true">›</span>{{ parts[0] | strip | escape }}</a>
           {%- endif -%}
         {%- endfor -%}
       </nav>
     {%- endfor -%}
     <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
-      <h3 class="hidden lg:block font-label text-label-sm uppercase text-heading">{{ s.news_title | escape }}</h3>
-      <p class="hidden lg:block font-body text-body-md text-muted-text">{{ s.news_text | escape }}</p>
+      <h3 class="font-headline text-headline-md text-heading">{{ s.news_title | escape }}</h3>
+      <p class="font-body text-body-md text-muted-text">{{ s.news_text | escape }}</p>
       {%- form 'customer', id: 'hc-newsletter' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
         <div class="flex flex-col lg:flex-row lg:items-center gap-gutter-sm lg:pt-gutter-xs">
           <label for="newsletter-email" class="sr-only">Email address</label>
           <input id="newsletter-email" name="contact[email]" type="email" required autocomplete="email" placeholder="{{ s.news_placeholder | escape }}" data-placeholder-mobile="{{ s.news_placeholder_mobile | default: s.news_placeholder | escape }}" aria-describedby="newsletter-msg"
-            class="flex-1 w-full rounded-full bg-product-card border border-card-border px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-body-text placeholder:text-muted-text focus:border-primary focus:ring-primary aria-[invalid=true]:border-error">
-          <button type="submit" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-lid-accent w-full lg:w-auto px-gutter-lg py-gutter-sm text-label-lg tap-target"><span class="lg:hidden">{{ s.news_button_mobile | default: s.news_button | escape }}</span><span class="hidden lg:inline">{{ s.news_button | escape }}</span></button>
+            class="flex-1 w-full h-[52px] rounded-full bg-surface border border-outline/60 px-gutter-lg font-body text-body-md text-body-text placeholder:text-muted-text transition-[box-shadow,border-color] duration-300 focus:border-primary focus:ring-0 focus:shadow-ring aria-[invalid=true]:border-error">
+          <button type="submit" class="hc-btn hc-btn-primary w-full lg:w-auto min-h-[52px]"><span class="lg:hidden">{{ s.news_button_mobile | default: s.news_button | escape }}</span><span class="hidden lg:inline">{{ s.news_button | escape }}</span></button>
         </div>
         <p id="newsletter-msg" data-newsletter-msg class="font-body text-body-md empty:hidden mt-gutter-sm {% if form.errors %}text-error{% else %}text-primary{% endif %}" aria-live="polite">
           {%- if form.posted_successfully? -%}You’re on the list. Watch your inbox for early access.{%- elsif form.errors -%}{{ form.errors.translated_fields.email | default: 'Email' }} {{ form.errors.messages.email | default: 'could not be saved. Please try again.' }}{%- endif -%}
@@ -36,7 +37,7 @@
     </div>
     <p class="lg:hidden font-label text-label-sm text-muted-text text-center">{% render 'hc-fill', text: s.copyright_mobile %}</p>
   </div>
-  <div class="hidden lg:block border-t border-card-border py-gutter-md px-page-margin-desktop text-center">
+  <div class="relative hidden lg:block border-t border-outline/40 py-gutter-lg px-page-margin-desktop text-center">
     <p class="font-label text-label-sm text-muted-text">{% render 'hc-fill', text: s.copyright %}</p>
   </div>
 </footer>

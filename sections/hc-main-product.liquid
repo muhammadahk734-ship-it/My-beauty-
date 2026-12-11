@@ -19,7 +19,7 @@
   endif
 -%}
 <div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pt-gutter-md lg:pt-gutter-lg">
-  <nav aria-label="Breadcrumb" class="font-label text-label-sm text-muted-text">
+  <nav aria-label="Breadcrumb" class="font-label text-label-sm text-muted-text hero-in">
     <ol class="flex flex-wrap items-center gap-gutter-xs">
       <li><a href="{{ routes.root_url }}" class="hover:text-primary">Home</a></li>
       <li aria-hidden="true">/</li>
@@ -39,8 +39,8 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
 
     {%- comment -%} Gallery {%- endcomment -%}
-    <div class="lg:col-span-7 min-w-0" data-gallery>
-      <div class="relative rounded-md lg:rounded-lg overflow-hidden border border-card-border bg-surface-tint">
+    <div class="lg:col-span-7 min-w-0 animate-zoom-in" data-gallery>
+      <div class="group relative rounded-lg lg:rounded-xl overflow-hidden border border-white/70 bg-surface-tint shadow-lift">
         {%- if media_count > 0 -%}
           <div data-gallery-track class="review-row flex overflow-x-auto snap-x snap-mandatory" tabindex="0" aria-label="Product images, scroll sideways for more">
             {%- for media in product.media -%}
@@ -58,12 +58,12 @@
             {%- endfor -%}
           </div>
           {%- if media_count > 1 -%}
-            <span data-gallery-count class="absolute bottom-3 right-3 rounded-full bg-surface/90 px-gutter-sm py-0.5 font-label text-label-sm text-heading tabular-nums" aria-hidden="true">1 / {{ media_count }}</span>
-            <button type="button" data-gallery-prev class="hidden lg:inline-flex absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center rounded-full bg-surface/90 text-heading hover:bg-surface">{% render 'hc-icon', name: 'chevron_left' %}<span class="sr-only">Previous image</span></button>
-            <button type="button" data-gallery-next class="hidden lg:inline-flex absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center rounded-full bg-surface/90 text-heading hover:bg-surface">{% render 'hc-icon', name: 'chevron_right' %}<span class="sr-only">Next image</span></button>
+            <span data-gallery-count class="absolute bottom-4 right-4 rounded-full bg-surface/90 backdrop-blur-sm px-gutter-md py-1 font-label text-label-sm text-heading tabular-nums shadow-soft" aria-hidden="true">1 / {{ media_count }}</span>
+            <button type="button" data-gallery-prev class="hidden lg:inline-flex absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 items-center justify-center rounded-full bg-surface/90 backdrop-blur-sm text-heading shadow-soft opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 hover:bg-primary hover:text-on-primary focus-visible:opacity-100">{% render 'hc-icon', name: 'chevron_left', class: 'w-6 h-6' %}<span class="sr-only">Previous image</span></button>
+            <button type="button" data-gallery-next class="hidden lg:inline-flex absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 items-center justify-center rounded-full bg-surface/90 backdrop-blur-sm text-heading shadow-soft opacity-0 translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 hover:bg-primary hover:text-on-primary focus-visible:opacity-100">{% render 'hc-icon', name: 'chevron_right', class: 'w-6 h-6' %}<span class="sr-only">Next image</span></button>
           {%- endif -%}
           {%- if show_compare -%}
-            <span data-sale-pill class="absolute top-3 left-3 rounded-full bg-surface-soft px-gutter-sm py-gutter-xs font-label text-label-sm text-heading tabular-nums">{{ pct }}% off</span>
+            <span data-sale-pill class="absolute top-4 left-4 rounded-full bg-primary text-on-primary px-gutter-md py-1.5 font-label text-label-sm tabular-nums shadow-glow">{{ pct }}% off</span>
           {%- endif -%}
         {%- else -%}
           {% render 'hc-placeholder', class: 'w-full aspect-square', label: 'Product image · 1:1' %}
@@ -73,7 +73,7 @@
         <ul class="relative mt-gutter-sm lg:mt-gutter-md flex gap-gutter-xs lg:gap-gutter-sm overflow-x-auto review-row" aria-label="Choose an image">
           {%- for media in product.media -%}
             <li class="shrink-0">
-              <button type="button" data-thumb="{{ media.id }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" class="relative block w-16 h-16 lg:w-20 lg:h-20 rounded-DEFAULT overflow-hidden border-2 border-transparent aria-[current=true]:border-primary bg-surface-tint">
+              <button type="button" data-thumb="{{ media.id }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" class="relative block w-[72px] h-[72px] lg:w-[88px] lg:h-[88px] rounded-md overflow-hidden border-2 border-transparent opacity-70 transition-all duration-300 hover:opacity-100 aria-[current=true]:opacity-100 aria-[current=true]:border-primary aria-[current=true]:shadow-glow bg-surface-tint">
                 {{ media.preview_image | image_url: width: 160 | image_tag: class: 'w-full h-full object-cover', loading: 'lazy', alt: '' }}
                 <span class="sr-only">Show image {{ forloop.index }}</span>
               </button>
@@ -84,39 +84,39 @@
     </div>
 
     {%- comment -%} Info {%- endcomment -%}
-    <div class="lg:col-span-5 min-w-0 lg:sticky lg:top-[calc(var(--header-h,120px)+24px)] flex flex-col gap-gutter-md">
+    <div class="lg:col-span-5 min-w-0 lg:sticky lg:top-[calc(var(--header-h,120px)+24px)] flex flex-col gap-gutter-lg">
       {%- if eyebrow != blank -%}
-        <span class="self-start inline-flex items-center rounded-full bg-surface-soft border border-card-border px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-muted-text">{{ eyebrow | escape }}</span>
+        <span class="hero-in self-start inline-flex items-center gap-gutter-xs rounded-full bg-surface-soft border border-card-border px-gutter-md py-1.5 font-label text-label-sm uppercase tracking-[0.12em] text-lid-accent" style="--d:0">{% render 'hc-icon', name: 'flare', class: 'w-4 h-4' %}{{ eyebrow | escape }}</span>
       {%- endif -%}
-      <div>
-        <h1 class="font-display text-display-lg-mobile lg:text-[44px] lg:leading-[50px] text-heading text-balance">{{ product.title | escape }}</h1>
-        {%- if tagline != blank -%}<p class="mt-gutter-xs font-headline text-[20px] leading-[26px] italic text-italic-accent">{{ tagline | escape }}</p>{%- endif -%}
+      <div class="hero-in" style="--d:1">
+        <h1 class="font-display text-display-lg-mobile lg:text-[52px] lg:leading-[56px] text-heading text-balance">{{ product.title | escape }}</h1>
+        {%- if tagline != blank -%}<p class="mt-gutter-sm font-headline text-[24px] leading-[30px] italic text-italic-accent">{{ tagline | escape }}</p>{%- endif -%}
         {%- if product.metafields.judgeme.badge != blank -%}<div class="mt-gutter-sm text-star-rating">{{ product.metafields.judgeme.badge }}</div>{%- endif -%}
       </div>
 
-      <div class="flex flex-wrap items-center gap-gutter-sm" data-price-wrap aria-live="polite">
-        <span data-price class="font-headline text-headline-md text-heading tabular-nums">{{ current.price | money }}</span>
+      <div class="hero-in flex flex-wrap items-center gap-gutter-sm" style="--d:2" data-price-wrap aria-live="polite">
+        <span data-price class="font-display text-[40px] leading-[44px] text-heading tabular-nums">{{ current.price | money }}</span>
         <span data-compare class="font-body text-body-lg text-muted-text line-through tabular-nums"{% unless show_compare %} hidden{% endunless %}><span class="sr-only">Was </span><span data-compare-value>{{ current.compare_at_price | money }}</span></span>
-        <span data-save class="rounded-full bg-offer-banner text-heading px-gutter-sm py-0.5 font-label text-label-sm tabular-nums"{% unless show_compare %} hidden{% endunless %}><span data-save-value>{{ pct }}</span>% off</span>
+        <span data-save class="rounded-full bg-primary text-on-primary px-gutter-md py-1 font-label text-label-sm tabular-nums shadow-glow"{% unless show_compare %} hidden{% endunless %}><span data-save-value>{{ pct }}</span>% off</span>
       </div>
       <p class="-mt-gutter-sm font-body text-body-md text-muted-text">{% if cart.taxes_included %}Tax included. {% endif %}Shipping calculated at checkout.</p>
 
       {%- if short_desc != blank -%}
-        <p class="font-body text-body-lg text-body-text text-pretty">{{ short_desc | escape | newline_to_br }}</p>
+        <p class="hero-in font-body text-body-lg text-body-text text-pretty" style="--d:3">{{ short_desc | escape | newline_to_br }}</p>
       {%- endif -%}
 
-      {%- form 'product', product, id: 'hc-product-form', class: 'flex flex-col gap-gutter-md' -%}
+      {%- form 'product', product, id: 'hc-product-form', class: 'hero-in flex flex-col gap-gutter-lg' -%}
         <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
         {%- unless single_default -%}
           {%- for option in product.options_with_values -%}
             <fieldset class="flex flex-col gap-gutter-xs">
-              <legend class="font-label text-label-sm uppercase text-heading mb-gutter-xs">{{ option.name | escape }}: <span class="text-muted-text normal-case" data-option-label="{{ forloop.index0 }}">{{ option.selected_value | escape }}</span></legend>
+              <legend class="font-label text-label-sm uppercase tracking-[0.12em] text-heading mb-gutter-sm">{{ option.name | escape }}: <span class="text-muted-text normal-case" data-option-label="{{ forloop.index0 }}">{{ option.selected_value | escape }}</span></legend>
               <div class="flex flex-wrap gap-gutter-xs lg:gap-gutter-sm">
                 {%- assign oi = forloop.index0 -%}
                 {%- for value in option.values -%}
                   <label class="relative cursor-pointer">
                     <input type="radio" class="peer sr-only" name="option-{{ oi }}" value="{{ value | escape }}" data-option-index="{{ oi }}"{% if option.selected_value == value %} checked{% endif %}>
-                    <span class="tap-target relative inline-flex items-center justify-center min-h-[40px] rounded-full px-gutter-md lg:px-gutter-lg py-gutter-xs font-label text-label-lg border border-card-border bg-surface-soft text-on-surface-soft transition-colors duration-state-change hover:bg-surface-tint peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">{{ value | escape }}</span>
+                    <span class="relative inline-flex items-center justify-center min-h-[48px] rounded-full px-gutter-lg font-label text-label-lg border border-outline/60 bg-surface text-heading transition-all duration-300 hover:border-primary hover:-translate-y-0.5 peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary peer-checked:shadow-glow peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">{{ value | escape }}</span>
                   </label>
                 {%- endfor -%}
               </div>
@@ -125,14 +125,14 @@
         {%- endunless -%}
 
         <div class="flex items-stretch gap-gutter-sm">
-          <div class="inline-flex items-center rounded-full border border-outline bg-product-card">
-            <button type="button" data-qty-dec class="w-11 h-12 inline-flex items-center justify-center text-heading">{% render 'hc-icon', name: 'remove', class: 'w-4 h-4' %}<span class="sr-only">Decrease quantity</span></button>
+          <div class="inline-flex items-center rounded-full border border-outline/70 bg-surface">
+            <button type="button" data-qty-dec class="w-12 h-14 inline-flex items-center justify-center text-heading rounded-full transition-colors hover:text-primary">{% render 'hc-icon', name: 'remove', class: 'w-5 h-5' %}<span class="sr-only">Decrease quantity</span></button>
             <label for="Quantity-{{ section.id }}" class="sr-only">Quantity</label>
             <input id="Quantity-{{ section.id }}" name="quantity" type="number" inputmode="numeric" min="1" max="99" value="1" data-qty class="w-10 border-0 bg-transparent p-0 text-center font-label text-label-lg text-heading tabular-nums focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none">
-            <button type="button" data-qty-inc class="w-11 h-12 inline-flex items-center justify-center text-heading">{% render 'hc-icon', name: 'add', class: 'w-4 h-4' %}<span class="sr-only">Increase quantity</span></button>
+            <button type="button" data-qty-inc class="w-12 h-14 inline-flex items-center justify-center text-heading rounded-full transition-colors hover:text-primary">{% render 'hc-icon', name: 'add', class: 'w-5 h-5' %}<span class="sr-only">Increase quantity</span></button>
           </div>
-          <button type="submit" name="add" data-atc data-name="{{ product.title | escape }}" class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg px-gutter-lg min-h-[48px] transition-colors duration-state-change ease-state-change hover:bg-lid-accent disabled:bg-primary/50 disabled:cursor-not-allowed"{% unless current.available %} disabled{% endunless %}>
-            {% render 'hc-icon', name: 'shopping_bag', class: 'w-4 h-4' %}<span data-atc-label>{% if current.available %}Add to Cart{% else %}Sold out{% endif %}</span>
+          <button type="submit" name="add" data-atc data-name="{{ product.title | escape }}" class="hc-btn hc-btn-primary flex-1 min-h-[56px] text-[16px] disabled:bg-primary/50 disabled:shadow-none disabled:cursor-not-allowed disabled:transform-none"{% unless current.available %} disabled{% endunless %}>
+            {% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}<span data-atc-label>{% if current.available %}Add to Cart{% else %}Sold out{% endif %}</span>
           </button>
         </div>
         {%- if s.show_dynamic_checkout -%}
@@ -142,12 +142,12 @@
       {%- endform -%}
 
       {%- assign threshold = settings.hc_free_shipping_threshold | default: 0 -%}
-      <ul class="flex flex-col gap-gutter-sm rounded-md bg-surface-soft border border-card-border p-gutter-md">
+      <ul class="hero-in flex flex-col gap-gutter-md rounded-lg bg-gradient-to-br from-surface-soft to-offer-banner/60 border border-card-border p-gutter-lg" style="--d:4">
         {%- if threshold > 0 -%}
-          <li class="flex items-start gap-gutter-sm font-body text-body-md text-body-text">{% render 'hc-icon', name: 'local_shipping', class: 'w-5 h-5 text-lid-accent mt-px' %}<span>{% render 'hc-fill', text: s.shipping_note %}</span></li>
+          <li class="flex items-center gap-gutter-md font-body text-body-md text-body-text"><span class="w-10 h-10 shrink-0 rounded-full bg-surface text-lid-accent flex items-center justify-center shadow-soft">{% render 'hc-icon', name: 'local_shipping', class: 'w-5 h-5' %}</span><span>{% render 'hc-fill', text: s.shipping_note %}</span></li>
         {%- endif -%}
         {%- if settings.hc_discount_code != blank -%}
-          <li class="flex flex-wrap items-center gap-gutter-sm font-body text-body-md text-body-text">{% render 'hc-icon', name: 'redeem', class: 'w-5 h-5 text-lid-accent' %}
+          <li class="flex flex-wrap items-center gap-gutter-md font-body text-body-md text-body-text"><span class="w-10 h-10 shrink-0 rounded-full bg-surface text-lid-accent flex items-center justify-center shadow-soft">{% render 'hc-icon', name: 'redeem', class: 'w-5 h-5' %}</span>
             <span>{% render 'hc-fill', text: s.code_note %}</span>
             <span class="inline-flex items-center gap-gutter-xs">
               <span class="font-mono text-mono-sm bg-surface px-gutter-xs py-gutter-xs rounded-sm border border-card-border text-heading">{{ settings.hc_discount_code | escape }}</span>
@@ -156,7 +156,7 @@
           </li>
         {%- endif -%}
         {%- if s.returns_note != blank -%}
-          <li class="flex items-start gap-gutter-sm font-body text-body-md text-body-text">{% render 'hc-icon', name: 'verified', class: 'w-5 h-5 text-lid-accent mt-px' %}<span>{% if s.returns_link != blank %}<a href="{{ s.returns_link }}" class="underline underline-offset-2 hover:text-primary">{{ s.returns_note | escape }}</a>{% else %}{{ s.returns_note | escape }}{% endif %}</span></li>
+          <li class="flex items-center gap-gutter-md font-body text-body-md text-body-text"><span class="w-10 h-10 shrink-0 rounded-full bg-surface text-lid-accent flex items-center justify-center shadow-soft">{% render 'hc-icon', name: 'verified', class: 'w-5 h-5' %}</span><span>{% if s.returns_link != blank %}<a href="{{ s.returns_link }}" class="underline underline-offset-2 hover:text-primary">{{ s.returns_note | escape }}</a>{% else %}{{ s.returns_note | escape }}{% endif %}</span></li>
         {%- endif -%}
       </ul>
 
@@ -164,12 +164,12 @@
         <div class="flex flex-wrap items-center gap-gutter-xs">
           <span class="font-label text-label-sm uppercase text-muted-text mr-gutter-xs">Skin type</span>
           {%- for t in product.metafields.custom.skin_type.value -%}
-            <span class="rounded-full bg-surface-tint px-gutter-sm py-0.5 font-label text-label-sm text-heading">{{ t | escape }}</span>
+            <span class="rounded-full bg-surface border border-outline/50 px-gutter-md py-1 font-label text-label-sm text-heading">{{ t | escape }}</span>
           {%- endfor -%}
         </div>
       {%- endif -%}
 
-      <div class="border-t border-card-border">
+      <div class="hero-in border-t border-card-border" style="--d:5">
         {%- for block in section.blocks -%}
           {%- liquid
             assign b = block.settings
@@ -187,12 +187,12 @@
             endcase
           -%}
           {%- if body != blank -%}
-            <details class="group border-b border-card-border" {% if b.open %}open{% endif %} {{ block.shopify_attributes }}>
-              <summary class="flex items-center justify-between gap-gutter-md min-h-[56px] cursor-pointer list-none [&::-webkit-details-marker]:hidden font-title text-title-md text-heading hover:text-primary">
+            <details class="hc-acc group border-b border-card-border" {% if b.open %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary class="flex items-center justify-between gap-gutter-md min-h-[64px] cursor-pointer list-none [&::-webkit-details-marker]:hidden font-headline text-[24px] leading-[30px] text-heading transition-colors duration-state-change hover:text-primary">
                 {{ b.title | escape }}
-                <span class="transition-transform duration-state-change group-open:rotate-45">{% render 'hc-icon', name: 'add', class: 'w-5 h-5' %}</span>
+                <span class="w-10 h-10 shrink-0 rounded-full bg-surface-soft flex items-center justify-center transition-all duration-300 group-open:rotate-45 group-open:bg-primary group-open:text-on-primary">{% render 'hc-icon', name: 'add', class: 'w-5 h-5' %}</span>
               </summary>
-              <div class="hc-rte break-words pb-gutter-md font-body text-body-md text-body-text">{{ body }}</div>
+              <div class="hc-rte break-words pb-gutter-lg font-body text-body-lg text-body-text">{{ body }}</div>
             </details>
           {%- endif -%}
         {%- endfor -%}
@@ -208,7 +208,7 @@
       <p class="font-title text-title-md text-heading truncate">{{ product.title | escape }}</p>
       <p data-sticky-price class="font-label text-label-lg text-heading tabular-nums">{{ current.price | money }}</p>
     </div>
-    <button type="button" data-sticky-atc-btn tabindex="-1" class="shrink-0 inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-label text-label-lg px-gutter-lg min-h-[44px] hover:bg-lid-accent disabled:bg-primary/50"{% unless current.available %} disabled{% endunless %}>{% if current.available %}Add to Cart{% else %}Sold out{% endif %}</button>
+    <button type="button" data-sticky-atc-btn tabindex="-1" class="hc-btn hc-btn-primary shrink-0 min-h-[48px] px-gutter-lg disabled:bg-primary/50"{% unless current.available %} disabled{% endunless %}>{% if current.available %}Add to Cart{% else %}Sold out{% endif %}</button>
   </div>
 </div>
 

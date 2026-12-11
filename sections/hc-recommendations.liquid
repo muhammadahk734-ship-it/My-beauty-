@@ -2,7 +2,7 @@
   Loads Shopify's product recommendations after the page renders (fetch with section_id),
   so the first paint stays fast. Hidden when Shopify has nothing to recommend.
 {%- endcomment -%}
-<section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-xl lg:pb-section-lg" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related">
+<section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related">
   {%- liquid
     assign recs = recommendations.products
     assign has = false
@@ -22,14 +22,9 @@
     endif
   -%}
   {%- if has -%}
-    <div class="flex flex-wrap items-end justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-md lg:mb-gutter-xl">
-      <div>
-        {%- if section.settings.eyebrow != blank -%}<span class="hidden lg:block font-label text-label-sm uppercase text-muted-text mb-gutter-xs">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
-        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ section.settings.title | escape }}</h2>
-      </div>
-      <a href="{{ routes.all_products_collection_url }}" class="hidden lg:inline font-label text-label-lg text-primary hover:text-lid-accent transition-colors duration-state-change">View all →</a>
-    </div>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch">
+    {%- capture vlabel -%}View all{%- endcapture -%}
+    {% render 'hc-heading', eyebrow: section.settings.eyebrow, title: section.settings.title, link_label: vlabel, link_href: routes.all_products_collection_url %}
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch" data-reveal-stagger>
       {%- assign shown = 0 -%}
       {%- for rec in recs -%}
         {%- if rec.id == product.id or shown >= section.settings.limit -%}{%- continue -%}{%- endif -%}

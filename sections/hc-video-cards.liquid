@@ -1,16 +1,10 @@
 {%- assign s = section.settings -%}
 {%- if section.blocks.size > 0 -%}
-<section id="{{ s.anchor | default: 'watch' | handleize }}" class="pb-gutter-xl lg:pb-section-lg scroll-mt-header">
+<section id="{{ s.anchor | default: 'watch' | handleize }}" class="pb-section-sm lg:pb-section-lg scroll-mt-header">
   <div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop">
-    <div class="flex flex-wrap items-end justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-md lg:mb-gutter-xl">
-      <div>
-        {%- if s.eyebrow != blank -%}<span class="hidden lg:block font-label text-label-sm uppercase text-muted-text mb-gutter-xs">{{ s.eyebrow | escape }}</span>{%- endif -%}
-        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ s.title | escape }}</h2>
-        {%- if s.text != blank -%}<p class="mt-gutter-xs font-body text-body-md text-muted-text max-w-prose">{{ s.text | escape }}</p>{%- endif -%}
-      </div>
-    </div>
+    {% render 'hc-heading', eyebrow: s.eyebrow, title: s.title, text: s.text %}
   </div>
-  <div class="review-row flex lg:grid lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-page-margin max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-xs" tabindex="0" aria-label="Product videos, scroll sideways for more">
+  <div class="review-row flex lg:grid lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-page-margin max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-gutter-md pt-gutter-sm" tabindex="0" aria-label="Product videos, scroll sideways for more" data-reveal-stagger>
     {%- for block in section.blocks -%}
       {%- liquid
         assign b = block.settings
@@ -23,41 +17,41 @@
           assign price = b.demo_price | times: 100
         endif
       -%}
-      <article class="snap-start shrink-0 w-[62%] sm:w-[42%] lg:w-auto flex flex-col rounded-md bg-product-card border border-card-border p-gutter-sm lg:p-gutter-md" {{ block.shopify_attributes }}>
-        <div class="relative rounded-DEFAULT bg-surface-tint aspect-[9/16] overflow-hidden mb-gutter-sm lg:mb-gutter-md" data-video-card>
+      <article data-reveal class="hc-card group relative snap-start shrink-0 w-[66%] sm:w-[42%] lg:w-auto flex flex-col p-gutter-sm lg:p-gutter-md" {{ block.shopify_attributes }}>
+        <div class="relative rounded-md bg-surface-tint aspect-[9/16] overflow-hidden mb-gutter-md" data-video-card>
           {%- if b.video != blank -%}
-            {{ b.video | video_tag: class: 'w-full h-full object-cover', image_size: '720x', muted: true, loop: true, playsinline: true, preload: 'none', autoplay: false, controls: false }}
-            <button type="button" data-video-toggle aria-pressed="false" class="tap-target absolute bottom-2 right-2 z-[2] inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface/90 text-heading">
-              <span data-icon-play>{% render 'hc-icon', name: 'play_arrow', class: 'w-5 h-5' %}</span>
-              <span data-icon-pause hidden>{% render 'hc-icon', name: 'pause', class: 'w-5 h-5' %}</span>
+            {{ b.video | video_tag: class: 'w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105', image_size: '720x', muted: true, loop: true, playsinline: true, preload: 'none', autoplay: false, controls: false }}
+            <button type="button" data-video-toggle aria-pressed="false" class="absolute bottom-3 right-3 z-[2] inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface/90 backdrop-blur-sm text-heading shadow-soft transition-transform duration-200 hover:scale-110 active:scale-95">
+              <span data-icon-play>{% render 'hc-icon', name: 'play_arrow', class: 'w-6 h-6' %}</span>
+              <span data-icon-pause hidden>{% render 'hc-icon', name: 'pause', class: 'w-6 h-6' %}</span>
               <span class="sr-only">Play video: {{ name | escape }}</span>
             </button>
           {%- else -%}
             <div class="w-full h-full img-placeholder flex flex-col items-center justify-center gap-gutter-xs bg-surface-tint text-muted-text text-center p-gutter-md" data-placeholder>
-              {% render 'hc-icon', name: 'play_circle', class: 'w-9 h-9 opacity-60' %}
+              <span class="relative flex items-center justify-center w-16 h-16 rounded-full bg-surface/80 text-primary shadow-soft"><span class="absolute inset-0 rounded-full bg-primary/20 animate-ping [animation-duration:2.4s]" aria-hidden="true"></span>{% render 'hc-icon', name: 'play_arrow', class: 'relative w-8 h-8' %}</span>
               <span class="font-label text-label-sm">Video placeholder</span>
               <span class="font-body text-body-md opacity-80">9:16</span>
             </div>
           {%- endif -%}
           {%- if b.caption != blank -%}
-            <span class="absolute top-2 left-2 z-[2] rounded-full bg-surface-soft px-gutter-sm py-0.5 font-label text-label-sm text-heading">{{ b.caption | escape }}</span>
+            <span class="absolute top-3 left-3 z-[2] rounded-full bg-surface/90 backdrop-blur-sm px-gutter-md py-1 font-label text-label-sm text-heading shadow-soft">{{ b.caption | escape }}</span>
           {%- endif -%}
         </div>
         <div class="flex-1 flex flex-col justify-between gap-gutter-sm">
           <div>
-            <h3 class="font-title text-title-md text-heading">
+            <h3 class="font-title text-title-md lg:text-title-lg text-heading">
               {%- if p != blank -%}<a href="{{ p.url }}" class="hover:text-primary">{{ name | escape }}</a>{%- else -%}{{ name | escape }}{%- endif -%}
             </h3>
-            {%- if price > 0 -%}<p class="font-label text-label-lg text-heading tabular-nums mt-gutter-xs">{{ price | money }}</p>{%- endif -%}
+            {%- if price > 0 -%}<p class="font-headline text-[22px] leading-[28px] text-heading tabular-nums mt-gutter-xs">{{ price | money }}</p>{%- endif -%}
           </div>
           {%- if p != blank and v.available -%}
-            <button type="button" data-add-to-cart="{{ v.id }}" data-name="{{ name | escape }}" class="tap-target w-full inline-flex items-center justify-center rounded-full bg-surface-soft text-on-surface-soft px-gutter-sm lg:px-gutter-lg py-gutter-xs lg:py-gutter-sm font-label text-label-sm lg:text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary">
+            <button type="button" data-add-to-cart="{{ v.id }}" data-name="{{ name | escape }}" class="pc-cta w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-soft text-heading border border-card-border min-h-[46px] px-gutter-md font-label text-label-lg transition-colors duration-300 hover:bg-primary hover:text-on-primary hover:shadow-glow">
               <span data-label>Add to Cart</span><span class="sr-only">: {{ name | escape }}</span>
             </button>
           {%- elsif p != blank -%}
             <button type="button" disabled class="w-full inline-flex items-center justify-center rounded-full bg-surface-soft text-muted-text px-gutter-sm py-gutter-xs lg:py-gutter-sm font-label text-label-sm lg:text-label-lg cursor-not-allowed">Sold out</button>
           {%- else -%}
-            <button type="button" data-coming-soon="{{ name | escape }}" class="tap-target w-full inline-flex items-center justify-center rounded-full bg-surface-soft text-on-surface-soft px-gutter-sm lg:px-gutter-lg py-gutter-xs lg:py-gutter-sm font-label text-label-sm lg:text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary">
+            <button type="button" data-coming-soon="{{ name | escape }}" class="pc-cta w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-soft text-heading border border-card-border min-h-[46px] px-gutter-md font-label text-label-lg transition-colors duration-300 hover:bg-primary hover:text-on-primary hover:shadow-glow">
               <span data-label>Add to Cart</span><span class="sr-only">: {{ name | escape }}</span>
             </button>
           {%- endif -%}

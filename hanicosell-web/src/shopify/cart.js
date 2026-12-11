@@ -109,13 +109,19 @@ export function initShopifyCart(settings) {
     const label = $('[data-label]', btn);
     btn.disabled = true;
     if (label) label.textContent = 'Adding…';
+    let ok = false;
     try {
       await addToCart(Number(btn.dataset.addToCart), 1, btn.dataset.name, btn);
+      ok = true;
     } catch (e) {
       toast(e.message || 'Could not add to cart');
     } finally {
       btn.disabled = false;
-      if (label) label.textContent = 'Add to Cart';
+      if (label) label.textContent = ok ? 'Added ✓' : 'Add to Cart';
+      if (ok) {
+        btn.classList.add('is-added');
+        setTimeout(() => { btn.classList.remove('is-added'); if (label) label.textContent = 'Add to Cart'; }, 1800);
+      }
     }
   }
 
