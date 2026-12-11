@@ -1,6 +1,6 @@
 {
   "type": "header",
-  "name": "Hanicosell header",
+  "name": "Deromize header",
   "sections": {
     "announcement": {
       "type": "hc-announcement",
@@ -11,11 +11,11 @@
     "header": {
       "type": "hc-header",
       "settings": {
-        "brand": "Hanicosell",
+        "brand": "Deromize",
         "search_placeholder": "Search serums, lip glaze...",
         "cta_label": "Build Your Ritual",
         "cta_href": "/#essentials",
-        "tagline": "Beauty House"
+        "tagline": "The Beauty Science"
       },
       "blocks": {
         "nav0": {

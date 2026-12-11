@@ -235,11 +235,11 @@
     ]
   },
   {
-    "name": "Hanicosell home",
+    "name": "Deromize home",
     "settings": [
       {
         "type": "paragraph",
-        "content": "Used by the Hanicosell home page layout (announcement, cart drawer, offer)."
+        "content": "Used by the Deromize home page layout (announcement, cart drawer, offer)."
       },
       {
         "type": "number",
