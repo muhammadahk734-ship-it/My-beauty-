@@ -1,10 +1,10 @@
 {%- assign s = section.settings -%}
 {%- assign brand = s.brand | default: shop.name -%}
 <footer class="relative overflow-hidden bg-gradient-to-b from-surface to-surface-tint border-t border-outline/60">
-  <span class="hc-orb w-[380px] h-[380px] bg-[#EAD1DC] -bottom-40 -right-24" aria-hidden="true"></span>
+  <span class="hc-orb w-[380px] h-[380px] bg-[#DDD2FD] -bottom-40 -right-24" aria-hidden="true"></span>
   <div class="relative max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-section-sm lg:py-[62px] flex flex-col lg:grid lg:grid-cols-12 gap-gutter-xl" data-reveal>
     <div class="lg:col-span-4 flex flex-col gap-gutter-xs lg:gap-gutter-sm">
-      <span class="font-display text-[34px] leading-[44px] lg:text-[40px] lg:leading-[52px] text-heading">{{ brand | escape }}</span>
+      <span class="font-display text-[29px] leading-[38px] lg:text-[34px] lg:leading-[45px] text-heading">{{ brand | escape }}</span>
       <p class="font-body text-body-lg text-muted-text text-pretty lg:max-w-xs">{{ s.tagline | escape }}</p>
     </div>
     {%- for block in section.blocks -%}
@@ -46,7 +46,7 @@
   "name": "Deromize footer",
   "settings": [
     { "type": "text", "id": "brand", "label": "Brand name", "default": "Deromize" },
-    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Botanical luxury skincare crafted for calm, luminous skin." },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Beauty, backed by science. Skin · Hair · Lips." },
     { "type": "header", "content": "Newsletter" },
     { "type": "paragraph", "content": "Sign-ups are saved as customers tagged 'newsletter' with email marketing consent (Shopify admin → Customers)." },
     { "type": "text", "id": "news_title", "label": "Heading", "default": "Private Invitations" },
@@ -56,7 +56,7 @@
     { "type": "text", "id": "news_button", "label": "Button (desktop)", "default": "Join" },
     { "type": "text", "id": "news_button_mobile", "label": "Button (phone)", "default": "Join Private List" },
     { "type": "header", "content": "Copyright" },
-    { "type": "text", "id": "copyright", "label": "Desktop", "default": "© {year} Deromize · The Beauty Science. All rights reserved." },
+    { "type": "text", "id": "copyright", "label": "Desktop", "default": "© {year} Deromize · The Glow. All rights reserved." },
     { "type": "text", "id": "copyright_mobile", "label": "Phone", "default": "© {year} Deromize" }
   ],
   "blocks": [

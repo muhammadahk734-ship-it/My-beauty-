@@ -5,7 +5,7 @@
     "announcement": {
       "type": "hc-announcement",
       "settings": {
-        "messages": "Free Express Shipping on orders over {threshold}\nWelcome gift: {percent}% off your first ritual with code {code}\nSmall-batch botanical skincare"
+        "messages": "Free Express Shipping on orders over {threshold}\nWelcome gift: {percent}% off your first ritual with code {code}\nBeauty, backed by science"
       }
     },
     "header": {
@@ -15,7 +15,7 @@
         "search_placeholder": "Search serums, lip glaze...",
         "cta_label": "Build Your Ritual",
         "cta_href": "/#essentials",
-        "tagline": "The Beauty Science"
+        "tagline": "The Glow"
       },
       "blocks": {
         "nav0": {

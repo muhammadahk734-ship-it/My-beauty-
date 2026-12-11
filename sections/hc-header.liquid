@@ -27,14 +27,14 @@
           {%- if logo != blank -%}
             {{ logo | image_url: width: 640 | image_tag: class: 'block w-auto max-w-[320px] object-contain transition-transform duration-300 group-hover:scale-[1.03]', style: logo_style, widths: '160, 320, 480, 640', sizes: '320px', alt: brand, loading: 'eager' }}
           {%- else -%}
-            <span class="font-display text-[37px] leading-[48px] text-heading tracking-tight transition-colors duration-300 group-hover:text-primary">{{ brand | escape }}</span>
+            <span class="inline-flex items-start gap-1 font-display font-semibold text-[30px] leading-[36px] tracking-[-0.04em] text-heading transition-colors duration-300 group-hover:text-primary">{{ brand | escape }}<svg class="w-[14px] h-[14px] text-primary transition-transform duration-500 group-hover:rotate-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 5.9 4.1 9.4 10 10-5.9.6-9.4 4.1-10 10-.6-5.9-4.1-9.4-10-10C7.9 9.4 11.4 5.9 12 0z"/></svg></span>
           {%- endif -%}
-          {%- if section.settings.tagline != blank and show_tagline -%}<span class="mt-1 font-label text-[11px] leading-[14px] uppercase tracking-[0.32em] text-lid-accent">{{ section.settings.tagline | escape }}</span>{%- endif -%}
+          {%- if section.settings.tagline != blank and show_tagline -%}<span class="mt-1.5 pl-[0.5em] font-label font-medium text-[10px] leading-[12px] uppercase tracking-[0.5em] text-primary">{{ section.settings.tagline | escape }}</span>{%- endif -%}
         </a>
       </div>
       <div class="col-span-4 flex items-center justify-end gap-gutter-sm">
         {%- if section.settings.cta_label != blank -%}
-          <a href="{{ section.settings.cta_href }}" class="hc-btn hc-btn-soft min-h-[46px] px-gutter-lg text-label-lg">{% render 'hc-icon', name: 'spa', class: 'w-5 h-5 text-lid-accent' %}{{ section.settings.cta_label | escape }}</a>
+          <a href="{{ section.settings.cta_href }}" class="hc-btn hc-btn-soft min-h-[46px] px-gutter-lg text-label-lg whitespace-nowrap">{% render 'hc-icon', name: 'sparkle', class: 'w-5 h-5 text-lid-accent' %}{{ section.settings.cta_label | escape }}</a>
         {%- endif -%}
         <button type="button" data-cart-open aria-haspopup="dialog" class="hc-btn hc-btn-primary min-h-[46px] px-gutter-lg">
           {% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}<span>Cart</span>
@@ -53,7 +53,7 @@
   <div class="lg:hidden">
     <div class="px-page-margin md:px-page-margin-desktop py-gutter-sm flex items-center justify-between">
       <button type="button" data-menu-open aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-soft text-heading transition-transform duration-200 active:scale-95">{% render 'hc-icon', name: 'menu', class: 'w-6 h-6' %}</button>
-      <a href="{{ routes.root_url }}" class="font-display text-[29px] leading-[38px] text-heading">
+      <a href="{{ routes.root_url }}" class="font-display text-[25px] leading-[33px] text-heading">
         {%- if logo != blank -%}
           {{ logo | image_url: width: 400 | image_tag: class: 'block w-auto max-w-[180px] object-contain', style: logo_style_m, widths: '120, 240, 400', sizes: '180px', alt: brand, loading: 'eager' }}
         {%- else -%}{{ brand | escape }}{%- endif -%}
@@ -81,7 +81,7 @@
     </div>
     <nav aria-label="Mobile" class="flex-1 overflow-y-auto px-page-margin py-gutter-sm">
       {%- for block in section.blocks -%}
-        <a href="{{ block.settings.href }}" data-drawer-link class="group flex items-center justify-between min-h-[48px] border-b border-card-border font-headline text-[20px] leading-[30px] text-heading transition-colors duration-state-change hover:text-primary">{{ block.settings.label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-6 h-6 text-muted-text transition-transform duration-300 group-hover:translate-x-1 group-hover:text-primary' %}</a>
+        <a href="{{ block.settings.href }}" data-drawer-link class="group flex items-center justify-between min-h-[48px] border-b border-card-border font-headline text-[17px] leading-[26px] text-heading transition-colors duration-state-change hover:text-primary">{{ block.settings.label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-6 h-6 text-muted-text transition-transform duration-300 group-hover:translate-x-1 group-hover:text-primary' %}</a>
       {%- endfor -%}
       {%- assign care = linklists[section.settings.care_menu] -%}
       {%- if care.links.size > 0 -%}
@@ -102,7 +102,7 @@
     { "type": "range", "id": "logo_height_mobile", "label": "Logo height (phone)", "min": 20, "max": 64, "step": 2, "unit": "px", "default": 36 },
     { "type": "checkbox", "id": "logo_tagline", "label": "Show the small line under the logo image", "default": false },
     { "type": "text", "id": "brand", "label": "Brand name", "info": "Shown when there is no logo, and used as the logo's alt text.", "default": "Deromize" },
-    { "type": "text", "id": "tagline", "label": "Small line under the logo (desktop)", "default": "The Beauty Science" },
+    { "type": "text", "id": "tagline", "label": "Small line under the logo (desktop)", "default": "The Glow" },
     { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search serums, lip glaze..." },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Build Your Ritual" },
     { "type": "text", "id": "cta_href", "label": "Button link", "info": "A page path like /collections/all, or a home-page anchor like /#essentials.", "default": "/#essentials" },

@@ -7,7 +7,7 @@
       <a href="{% if b.filter != blank %}#collection{% else %}{{ b.href }}{% endif %}"{% if b.filter != blank %} data-category-jump="{{ b.filter | handleize }}"{% endif %} data-reveal class="cat-tile group relative overflow-hidden flex flex-col items-center text-center rounded-lg bg-gradient-to-b from-surface-tint to-offer-banner/70 border border-card-border px-gutter-md py-gutter-lg lg:px-gutter-xl lg:py-[31px]" {{ block.shopify_attributes }}>
         <span class="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-white/40 blur-2xl transition-transform duration-700 group-hover:scale-150" aria-hidden="true"></span>
         <span class="cat-icon relative w-16 h-16 lg:w-[74px] lg:h-[74px] rounded-full bg-product-card shadow-soft flex items-center justify-center mb-gutter-md text-lid-accent">{% render 'hc-icon', name: b.icon, class: 'w-8 h-8 lg:w-10 lg:h-10' %}</span>
-        <h3 class="relative font-headline text-[20px] leading-[28px] lg:text-[25px] lg:leading-[34px] text-heading">{{ b.name | escape }}</h3>
+        <h3 class="relative font-headline text-[17px] leading-[24px] lg:text-[22px] lg:leading-[29px] text-heading">{{ b.name | escape }}</h3>
         {%- if b.text != blank -%}<p class="relative mt-gutter-xs font-body text-body-md text-muted-text">{{ b.text | escape }}</p>{%- endif -%}
         <span class="cat-more relative mt-gutter-sm hidden lg:inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-[0.12em] text-primary">Shop now{% render 'hc-icon', name: 'chevron_right', class: 'w-4 h-4' %}</span>
       </a>

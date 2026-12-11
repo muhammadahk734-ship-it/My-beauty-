@@ -4,7 +4,7 @@
     "hero": {
       "type": "hc-hero",
       "settings": {
-        "eyebrow": "Botanical Luxury Rituals",
+        "eyebrow": "Skin · Hair · Lips · Science",
         "title_before": "Rituals for Effortlessly",
         "title_italic": "Beautiful",
         "title_after": "Skin",
@@ -15,12 +15,12 @@
         "secondary_label": "Explore New Arrivals",
         "secondary_href": "#new-arrivals",
         "show_rating": false,
-        "chip_1": "Small-batch botanicals",
+        "chip_1": "Dermatology safe",
         "chip_2": "Free shipping over {threshold}",
-        "point_1": "Plum botanicals",
-        "point_1_icon": "spa",
-        "point_2": "Barrier peptides",
-        "point_2_icon": "water_drop",
+        "point_1": "Science driven",
+        "point_1_icon": "science",
+        "point_2": "Clean beauty",
+        "point_2_icon": "eco",
         "point_3": "{percent}% off first order",
         "point_3_icon": "redeem"
       }

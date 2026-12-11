@@ -3,7 +3,7 @@
 
 @layer base {
   body { font-feature-settings: 'kern', 'liga'; text-rendering: optimizeLegibility; }
-  ::selection { background: rgba(116, 76, 130, 0.22); }
+  ::selection { background: rgba(107, 91, 214, 0.22); }
 }
 
 @layer components {

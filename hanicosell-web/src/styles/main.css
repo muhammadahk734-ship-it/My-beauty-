@@ -32,7 +32,7 @@
   .review-row::-webkit-scrollbar { display: none; }
   @media (min-width: 1024px) { .review-row { overflow: visible; } }
 
-  .img-placeholder { background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(116, 76, 130, 0.05) 14px 15px); }
+  .img-placeholder { background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(107, 91, 214, 0.06) 14px 15px); }
 
   /* Rich text from the Shopify product description */
   .hc-rte > * + * { margin-top: 0.75em; }

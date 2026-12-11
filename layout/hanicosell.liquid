@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#744C82">
+    <meta name="theme-color" content="#6B5BD6">
     <link rel="canonical" href="{{ canonical_url }}">
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
@@ -18,15 +18,14 @@
     {%- endif -%}
     {% render 'meta-tags' %}
 
-    {{ 'hc-cormorant-latin-600-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-    {{ 'hc-pt-sans-latin-400-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'hc-sora-latin-400-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'hc-sora-latin-600-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     <style>
-      @font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 500; font-display: swap; src: url({{ 'hc-cormorant-latin-500-normal.woff2' | asset_url }}) format('woff2'); }
-      @font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 600; font-display: swap; src: url({{ 'hc-cormorant-latin-600-normal.woff2' | asset_url }}) format('woff2'); }
-      @font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 700; font-display: swap; src: url({{ 'hc-cormorant-latin-700-normal.woff2' | asset_url }}) format('woff2'); }
-      @font-face { font-family: 'Cormorant'; font-style: italic; font-weight: 600; font-display: swap; src: url({{ 'hc-cormorant-latin-600-italic.woff2' | asset_url }}) format('woff2'); }
-      @font-face { font-family: 'PT Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url({{ 'hc-pt-sans-latin-400-normal.woff2' | asset_url }}) format('woff2'); }
-      @font-face { font-family: 'PT Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url({{ 'hc-pt-sans-latin-700-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Sora'; font-style: normal; font-weight: 300; font-display: swap; src: url({{ 'hc-sora-latin-300-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Sora'; font-style: normal; font-weight: 400; font-display: swap; src: url({{ 'hc-sora-latin-400-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Sora'; font-style: normal; font-weight: 500; font-display: swap; src: url({{ 'hc-sora-latin-500-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Sora'; font-style: normal; font-weight: 600; font-display: swap; src: url({{ 'hc-sora-latin-600-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Sora'; font-style: normal; font-weight: 700; font-display: swap; src: url({{ 'hc-sora-latin-700-normal.woff2' | asset_url }}) format('woff2'); }
       @font-face { font-family: 'Spline Sans Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url({{ 'hc-spline-sans-mono-latin-500-normal.woff2' | asset_url }}) format('woff2'); }
     </style>
     {{ 'hanicosell.css' | asset_url | stylesheet_tag }}

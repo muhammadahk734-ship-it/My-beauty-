@@ -13,8 +13,7 @@
     "shopify:build": "npm run shopify:assets && npm run shopify:css && npm run shopify:js"
   },
   "devDependencies": {
-    "@fontsource/cormorant": "^5.3.1",
-    "@fontsource/pt-sans": "^5.3.1",
+    "@fontsource/sora": "^5.3.1",
     "@fontsource/spline-sans-mono": "^5.3.1",
     "@material-symbols/svg-400": "^0.50.0",
     "@tailwindcss/container-queries": "^0.1.1",

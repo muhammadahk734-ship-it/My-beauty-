@@ -92,13 +92,13 @@
         <span class="hero-in self-start inline-flex items-center gap-gutter-xs rounded-full bg-surface-soft border border-card-border px-gutter-md py-1.5 font-label text-label-sm uppercase tracking-[0.12em] text-lid-accent" style="--d:0">{% render 'hc-icon', name: 'flare', class: 'w-4 h-4' %}{{ eyebrow | escape }}</span>
       {%- endif -%}
       <div class="hero-in" style="--d:1">
-        <h1 class="font-display text-display-lg-mobile lg:text-[44px] lg:leading-[56px] text-heading text-balance">{{ product.title | escape }}</h1>
-        {%- if tagline != blank -%}<p class="mt-gutter-sm font-headline text-[20px] leading-[30px] italic text-italic-accent">{{ tagline | escape }}</p>{%- endif -%}
+        <h1 class="font-display text-display-lg-mobile lg:text-[38px] lg:leading-[48px] text-heading text-balance">{{ product.title | escape }}</h1>
+        {%- if tagline != blank -%}<p class="mt-gutter-sm font-headline font-medium text-[18px] leading-[24px] text-primary">{{ tagline | escape }}</p>{%- endif -%}
         {%- if product.metafields.judgeme.badge != blank -%}<div class="mt-gutter-sm text-star-rating">{{ product.metafields.judgeme.badge }}</div>{%- endif -%}
       </div>
 
       <div class="hero-in flex flex-wrap items-center gap-gutter-sm" style="--d:2" data-price-wrap aria-live="polite">
-        <span data-price class="font-display text-[34px] leading-[44px] text-heading tabular-nums">{{ current.price | money }}</span>
+        <span data-price class="font-display text-[29px] leading-[38px] text-heading tabular-nums">{{ current.price | money }}</span>
         <span data-compare class="font-body text-body-lg text-muted-text line-through tabular-nums"{% unless show_compare %} hidden{% endunless %}><span class="sr-only">Was </span><span data-compare-value>{{ current.compare_at_price | money }}</span></span>
         <span data-save class="rounded-full bg-primary text-on-primary px-gutter-md py-1 font-label text-label-sm tabular-nums shadow-glow"{% unless show_compare %} hidden{% endunless %}><span data-save-value>{{ pct }}</span>% off</span>
       </div>
@@ -191,7 +191,7 @@
           -%}
           {%- if body != blank -%}
             <details class="hc-acc group border-b border-card-border" {% if b.open %}open{% endif %} {{ block.shopify_attributes }}>
-              <summary class="flex items-center justify-between gap-gutter-md min-h-[55px] cursor-pointer list-none [&::-webkit-details-marker]:hidden font-headline text-[20px] leading-[30px] text-heading transition-colors duration-state-change hover:text-primary">
+              <summary class="flex items-center justify-between gap-gutter-md min-h-[55px] cursor-pointer list-none [&::-webkit-details-marker]:hidden font-headline text-[17px] leading-[26px] text-heading transition-colors duration-state-change hover:text-primary">
                 {{ b.title | escape }}
                 <span class="w-10 h-10 shrink-0 rounded-full bg-surface-soft flex items-center justify-center transition-all duration-300 group-open:rotate-45 group-open:bg-primary group-open:text-on-primary">{% render 'hc-icon', name: 'add', class: 'w-5 h-5' %}</span>
               </summary>

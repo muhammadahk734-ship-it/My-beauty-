@@ -1,11 +1,11 @@
 <section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg grid grid-cols-1 lg:grid-cols-2 gap-gutter-md lg:gap-gutter-lg" data-reveal-stagger>
   {%- for block in section.blocks -%}
     {%- assign b = block.settings -%}
-    <article data-reveal{% if b.anchor != blank %} id="{{ b.anchor | handleize }}"{% endif %} class="banner-card group scroll-mt-header relative rounded-lg lg:rounded-xl {% if b.tone == 'essentials' %}bg-gradient-to-br from-beauty-essentials to-[#F3DDE6]{% else %}bg-gradient-to-br from-new-arrivals to-[#EBD3DF]{% endif %} text-heading overflow-hidden flex flex-col justify-between border border-white/60 shadow-soft transition-shadow duration-500 hover:shadow-lift" {{ block.shopify_attributes }}>
+    <article data-reveal{% if b.anchor != blank %} id="{{ b.anchor | handleize }}"{% endif %} class="banner-card group scroll-mt-header relative rounded-lg lg:rounded-xl {% if b.tone == 'essentials' %}bg-gradient-to-br from-beauty-essentials to-[#F4F0FF]{% else %}bg-gradient-to-br from-new-arrivals to-[#ECE5FE]{% endif %} text-heading overflow-hidden flex flex-col justify-between border border-white/60 shadow-soft transition-shadow duration-500 hover:shadow-lift" {{ block.shopify_attributes }}>
       <span class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-white/35 blur-2xl transition-transform duration-1000 group-hover:scale-125" aria-hidden="true"></span>
       <div class="relative p-gutter-lg lg:p-[34px] flex flex-col items-start gap-gutter-md">
         <span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface/70 backdrop-blur-sm px-gutter-md py-1.5 font-label text-label-sm uppercase tracking-[0.12em] text-lid-accent">{% render 'hc-icon', name: 'flare', class: 'w-4 h-4' %}<span class="lg:hidden">{{ b.eyebrow_mobile | default: b.eyebrow | escape }}</span><span class="hidden lg:inline">{{ b.eyebrow | escape }}</span></span>
-        <h2 class="font-display text-[34px] leading-[44px] lg:text-[47px] lg:leading-[60px] text-heading text-balance">{{ b.title | escape }}</h2>
+        <h2 class="font-display text-[29px] leading-[38px] lg:text-[40px] lg:leading-[52px] text-heading text-balance">{{ b.title | escape }}</h2>
         <p class="font-body text-body-lg text-body-text text-pretty max-w-md"><span class="lg:hidden">{{ b.text_mobile | default: b.text | escape }}</span><span class="hidden lg:inline">{{ b.text | escape }}</span></p>
         {%- if b.cta_label != blank -%}
           <a href="{{ b.cta_href }}" class="hc-btn hc-btn-primary mt-gutter-xs">{{ b.cta_label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'hc-arrow w-5 h-5' %}</a>
