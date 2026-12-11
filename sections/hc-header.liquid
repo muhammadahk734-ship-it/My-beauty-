@@ -17,7 +17,7 @@
       </div>
       <div class="col-span-4 flex justify-center">
         <a href="{{ routes.root_url }}" class="group inline-flex flex-col items-center leading-none">
-          <span class="font-display text-[44px] leading-[48px] text-heading tracking-tight transition-colors duration-300 group-hover:text-primary">{{ brand | escape }}</span>
+          <span class="font-display text-[37px] leading-[48px] text-heading tracking-tight transition-colors duration-300 group-hover:text-primary">{{ brand | escape }}</span>
           {%- if section.settings.tagline != blank -%}<span class="mt-1 font-label text-[11px] leading-[14px] uppercase tracking-[0.32em] text-lid-accent">{{ section.settings.tagline | escape }}</span>{%- endif -%}
         </a>
       </div>
@@ -32,7 +32,7 @@
       </div>
     </div>
     <nav aria-label="Primary" class="border-t border-card-border/80">
-      <div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-sm flex items-center justify-center gap-[40px]">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-sm flex items-center justify-center gap-[31px]">
         {%- for block in section.blocks -%}
           <a href="{{ block.settings.href }}" class="nav-link" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
         {%- endfor -%}
@@ -42,7 +42,7 @@
   <div class="lg:hidden">
     <div class="px-page-margin md:px-page-margin-desktop py-gutter-sm flex items-center justify-between">
       <button type="button" data-menu-open aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-soft text-heading transition-transform duration-200 active:scale-95">{% render 'hc-icon', name: 'menu', class: 'w-6 h-6' %}</button>
-      <a href="{{ routes.root_url }}" class="font-display text-[34px] leading-[38px] text-heading">{{ brand | escape }}</a>
+      <a href="{{ routes.root_url }}" class="font-display text-[29px] leading-[38px] text-heading">{{ brand | escape }}</a>
       <button type="button" data-cart-open aria-haspopup="dialog" class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary shadow-glow transition-transform duration-200 active:scale-95">
         {% render 'hc-icon', name: 'shopping_bag', class: 'w-6 h-6' %}<span class="sr-only">Cart, </span>
         <span data-count-badge class="absolute -top-1 -right-1 inline-flex min-w-[22px] h-[22px] items-center justify-center rounded-full bg-heading text-on-primary px-1 font-label text-[12px] leading-none ring-2 ring-surface">{{ count }}</span><span class="sr-only"> items</span>
@@ -66,7 +66,7 @@
     </div>
     <nav aria-label="Mobile" class="flex-1 overflow-y-auto px-page-margin py-gutter-sm">
       {%- for block in section.blocks -%}
-        <a href="{{ block.settings.href }}" data-drawer-link class="group flex items-center justify-between min-h-[56px] border-b border-card-border font-headline text-[24px] leading-[30px] text-heading transition-colors duration-state-change hover:text-primary">{{ block.settings.label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-6 h-6 text-muted-text transition-transform duration-300 group-hover:translate-x-1 group-hover:text-primary' %}</a>
+        <a href="{{ block.settings.href }}" data-drawer-link class="group flex items-center justify-between min-h-[48px] border-b border-card-border font-headline text-[20px] leading-[30px] text-heading transition-colors duration-state-change hover:text-primary">{{ block.settings.label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-6 h-6 text-muted-text transition-transform duration-300 group-hover:translate-x-1 group-hover:text-primary' %}</a>
       {%- endfor -%}
       {%- assign care = linklists[section.settings.care_menu] -%}
       {%- if care.links.size > 0 -%}

@@ -103,6 +103,9 @@
 
 @layer base {
   :root { interpolate-size: allow-keywords; }
+  /* Compact storefront scale: rem-based spacing and controls shrink with the root size. */
+  html { font-size: 15px; }
+  @media (min-width: 1024px) { html { font-size: 14px; } }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -7,10 +7,10 @@
     {%- for block in section.blocks -%}
       {%- assign r = block.settings -%}
       <article data-reveal class="hc-card relative snap-start shrink-0 w-[86%] sm:w-[60%] lg:w-auto h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg lg:p-gutter-xl overflow-hidden" {{ block.shopify_attributes }}>
-        <span class="absolute -top-6 right-4 font-display text-[140px] leading-none text-primary/10 select-none" aria-hidden="true">&ldquo;</span>
+        <span class="absolute -top-6 right-4 font-display text-[105px] leading-none text-primary/10 select-none" aria-hidden="true">&ldquo;</span>
         <div class="relative flex flex-col gap-gutter-md">
           <div class="flex items-center gap-1 text-star-rating" role="img" aria-label="{{ r.rating }} out of 5 stars">{% render 'hc-stars', n: r.rating, size: 'w-5 h-5' %}</div>
-          <p class="font-headline text-[22px] leading-[30px] text-heading text-pretty">“{{ r.quote | escape }}”</p>
+          <p class="font-headline text-[18px] leading-[30px] text-heading text-pretty">“{{ r.quote | escape }}”</p>
         </div>
         <header class="relative flex items-center gap-gutter-md pt-gutter-md border-t border-card-border">
           {%- assign initials = '' -%}{%- assign words = r.name | split: ' ' -%}{%- for w in words limit: 2 -%}{%- assign initials = initials | append: w.first -%}{%- endfor -%}

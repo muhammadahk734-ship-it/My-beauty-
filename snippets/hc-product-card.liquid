@@ -66,7 +66,7 @@
       {%- if b.subtitle != blank -%}<p class="hidden lg:block mt-1 font-body text-body-md text-muted-text">{{ b.subtitle | escape }}</p>{%- endif -%}
     </header>
     <div class="flex flex-wrap items-baseline gap-x-gutter-sm gap-y-1 mb-gutter-md">
-      <span class="font-headline text-[24px] leading-[28px] lg:text-[26px] text-heading tabular-nums">{{ price | money }}</span>
+      <span class="font-headline text-[20px] leading-[28px] lg:text-[22px] text-heading tabular-nums">{{ price | money }}</span>
       {%- if show_compare -%}
         <span class="font-body text-body-md text-muted-text line-through tabular-nums"><span class="sr-only">Was </span>{{ compare | money }}</span>
       {%- endif -%}

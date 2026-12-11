@@ -1,6 +1,6 @@
 {%- assign s = section.settings -%}
 <section id="collection" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg scroll-mt-header">
-  <div class="flex flex-col lg:flex-row lg:flex-wrap lg:items-end lg:justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-lg lg:mb-[48px]" data-reveal>
+  <div class="flex flex-col lg:flex-row lg:flex-wrap lg:items-end lg:justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-lg lg:mb-[37px]" data-reveal>
     <div>
       {%- if s.eyebrow != blank -%}<span class="hc-eyebrow mb-gutter-sm">{{ s.eyebrow | escape }}</span>{%- endif -%}
       <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ s.title | escape }}</h2>
@@ -26,7 +26,7 @@
       {%- endif -%}
     {%- endfor -%}
   </div>
-  <div data-empty hidden class="rounded-lg bg-product-card border border-card-border p-gutter-xl lg:p-[56px] text-center">
+  <div data-empty hidden class="rounded-lg bg-product-card border border-card-border p-gutter-xl lg:p-[44px] text-center">
     <span class="mx-auto mb-gutter-md w-16 h-16 rounded-full bg-surface-tint text-lid-accent flex items-center justify-center">{% render 'hc-icon', name: 'search', class: 'w-8 h-8' %}</span>
     <p class="font-headline text-headline-md text-heading">{{ s.empty_text | escape }}</p>
     <p class="font-body text-body-md text-muted-text mt-gutter-xs mb-gutter-lg">{{ s.empty_hint | escape }}</p>

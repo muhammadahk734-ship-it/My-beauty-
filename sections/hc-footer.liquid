@@ -2,9 +2,9 @@
 {%- assign brand = s.brand | default: shop.name -%}
 <footer class="relative overflow-hidden bg-gradient-to-b from-surface to-surface-tint border-t border-outline/60">
   <span class="hc-orb w-[380px] h-[380px] bg-[#EAD1DC] -bottom-40 -right-24" aria-hidden="true"></span>
-  <div class="relative max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-section-sm lg:py-[80px] flex flex-col lg:grid lg:grid-cols-12 gap-gutter-xl" data-reveal>
+  <div class="relative max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-section-sm lg:py-[62px] flex flex-col lg:grid lg:grid-cols-12 gap-gutter-xl" data-reveal>
     <div class="lg:col-span-4 flex flex-col gap-gutter-xs lg:gap-gutter-sm">
-      <span class="font-display text-[40px] leading-[44px] lg:text-[48px] lg:leading-[52px] text-heading">{{ brand | escape }}</span>
+      <span class="font-display text-[34px] leading-[44px] lg:text-[40px] lg:leading-[52px] text-heading">{{ brand | escape }}</span>
       <p class="font-body text-body-lg text-muted-text text-pretty lg:max-w-xs">{{ s.tagline | escape }}</p>
     </div>
     {%- for block in section.blocks -%}
@@ -27,8 +27,8 @@
         <div class="flex flex-col lg:flex-row lg:items-center gap-gutter-sm lg:pt-gutter-xs">
           <label for="newsletter-email" class="sr-only">Email address</label>
           <input id="newsletter-email" name="contact[email]" type="email" required autocomplete="email" placeholder="{{ s.news_placeholder | escape }}" data-placeholder-mobile="{{ s.news_placeholder_mobile | default: s.news_placeholder | escape }}" aria-describedby="newsletter-msg"
-            class="flex-1 w-full h-[52px] rounded-full bg-surface border border-outline/60 px-gutter-lg font-body text-body-md text-body-text placeholder:text-muted-text transition-[box-shadow,border-color] duration-300 focus:border-primary focus:ring-0 focus:shadow-ring aria-[invalid=true]:border-error">
-          <button type="submit" class="hc-btn hc-btn-primary w-full lg:w-auto min-h-[52px]"><span class="lg:hidden">{{ s.news_button_mobile | default: s.news_button | escape }}</span><span class="hidden lg:inline">{{ s.news_button | escape }}</span></button>
+            class="flex-1 w-full h-[44px] rounded-full bg-surface border border-outline/60 px-gutter-lg font-body text-body-md text-body-text placeholder:text-muted-text transition-[box-shadow,border-color] duration-300 focus:border-primary focus:ring-0 focus:shadow-ring aria-[invalid=true]:border-error">
+          <button type="submit" class="hc-btn hc-btn-primary w-full lg:w-auto min-h-[46px]"><span class="lg:hidden">{{ s.news_button_mobile | default: s.news_button | escape }}</span><span class="hidden lg:inline">{{ s.news_button | escape }}</span></button>
         </div>
         <p id="newsletter-msg" data-newsletter-msg class="font-body text-body-md empty:hidden mt-gutter-sm {% if form.errors %}text-error{% else %}text-primary{% endif %}" aria-live="polite">
           {%- if form.posted_successfully? -%}You’re on the list. Watch your inbox for early access.{%- elsif form.errors -%}{{ form.errors.translated_fields.email | default: 'Email' }} {{ form.errors.messages.email | default: 'could not be saved. Please try again.' }}{%- endif -%}

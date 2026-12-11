@@ -42,7 +42,7 @@
             <h3 class="font-title text-title-md lg:text-title-lg text-heading">
               {%- if p != blank -%}<a href="{{ p.url }}" class="hover:text-primary">{{ name | escape }}</a>{%- else -%}{{ name | escape }}{%- endif -%}
             </h3>
-            {%- if price > 0 -%}<p class="font-headline text-[22px] leading-[28px] text-heading tabular-nums mt-gutter-xs">{{ price | money }}</p>{%- endif -%}
+            {%- if price > 0 -%}<p class="font-headline text-[18px] leading-[28px] text-heading tabular-nums mt-gutter-xs">{{ price | money }}</p>{%- endif -%}
           </div>
           {%- if p != blank and v.available -%}
             <button type="button" data-add-to-cart="{{ v.id }}" data-name="{{ name | escape }}" class="pc-cta w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-soft text-heading border border-card-border min-h-[46px] px-gutter-md font-label text-label-lg transition-colors duration-300 hover:bg-primary hover:text-on-primary hover:shadow-glow">

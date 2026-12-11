@@ -1,13 +1,13 @@
 {%- assign s = section.settings -%}
 {%- assign code = settings.hc_discount_code -%}
 <section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg">
-  <div data-reveal="zoom" class="relative overflow-hidden rounded-lg lg:rounded-xl bg-gradient-to-r from-offer-banner via-[#EBD3E4] to-offer-banner hc-gradient-shift border border-white/70 shadow-soft p-gutter-lg md:p-[44px] lg:p-[56px] flex flex-col lg:flex-row items-start lg:items-center lg:justify-between gap-gutter-lg lg:gap-gutter-xl">
+  <div data-reveal="zoom" class="relative overflow-hidden rounded-lg lg:rounded-xl bg-gradient-to-r from-offer-banner via-[#EBD3E4] to-offer-banner hc-gradient-shift border border-white/70 shadow-soft p-gutter-lg md:p-[34px] lg:p-[44px] flex flex-col lg:flex-row items-start lg:items-center lg:justify-between gap-gutter-lg lg:gap-gutter-xl">
     <span class="absolute top-6 right-8 text-lid-accent/70 animate-twinkle" aria-hidden="true">{% render 'hc-icon', name: 'flare', class: 'w-8 h-8' %}</span>
     <span class="absolute bottom-6 left-[45%] text-lid-accent/50 animate-twinkle [animation-delay:-1.4s]" aria-hidden="true">{% render 'hc-icon', name: 'flare', class: 'w-5 h-5' %}</span>
     <span class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-white/40 blur-3xl" aria-hidden="true"></span>
     <div class="relative flex flex-col gap-gutter-md">
       <span class="hc-eyebrow">{{ s.eyebrow | escape }}</span>
-      <h2 class="font-display text-[40px] leading-[44px] lg:text-[60px] lg:leading-[64px] text-heading text-balance"><span class="lg:hidden">{% render 'hc-fill', text: s.title_mobile %}</span><span class="hidden lg:inline">{% render 'hc-fill', text: s.title %}</span></h2>
+      <h2 class="font-display text-[34px] leading-[44px] lg:text-[50px] lg:leading-[64px] text-heading text-balance"><span class="lg:hidden">{% render 'hc-fill', text: s.title_mobile %}</span><span class="hidden lg:inline">{% render 'hc-fill', text: s.title %}</span></h2>
       <div class="flex flex-wrap items-center gap-gutter-sm font-body text-body-lg text-body-text">
         <span class="lg:hidden">{{ s.before_mobile | escape }}</span><span class="hidden lg:inline">{{ s.before | escape }}</span>
         {%- if code != blank -%}
@@ -22,7 +22,7 @@
       </div>
     </div>
     {%- if s.cta_label != blank -%}
-      <a href="{{ s.cta_href }}" class="relative hc-btn hc-btn-dark shrink-0 w-full lg:w-auto min-h-[56px] px-[40px] text-[16px]">{% render 'hc-fill', text: s.cta_label %}{% render 'hc-icon', name: 'chevron_right', class: 'hc-arrow w-5 h-5' %}</a>
+      <a href="{{ s.cta_href }}" class="relative hc-btn hc-btn-dark shrink-0 w-full lg:w-auto min-h-[48px] px-[31px] text-[16px]">{% render 'hc-fill', text: s.cta_label %}{% render 'hc-icon', name: 'chevron_right', class: 'hc-arrow w-5 h-5' %}</a>
     {%- endif -%}
   </div>
 </section>
