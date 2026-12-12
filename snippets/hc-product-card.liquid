@@ -65,7 +65,22 @@
         {%- elsif b.badge != blank -%}
           <span class="hc-badges"><span class="hc-badge hc-badge--{{ settings.hc_badge_default | default: 'purple' }}">{{ b.badge | escape }}</span></span>
         {%- endif -%}
-        {%- if show_compare -%}
+        {%- liquid
+          assign show_sale = show_compare
+          assign auto_mode = settings.hc_badge_auto | default: 'manual_first'
+          if auto_mode == 'off'
+            assign show_sale = false
+          elsif auto_mode == 'manual_first' and p != blank
+            for tag in p.tags
+              assign th = tag | downcase | strip | slice: 0, 6
+              if th == 'badge:'
+                assign show_sale = false
+                break
+              endif
+            endfor
+          endif
+        -%}
+        {%- if show_sale -%}
           <span class="rounded-full bg-surface text-heading px-gutter-sm py-1 font-label text-[12px] leading-4 tabular-nums shadow-soft">{{ pct }}% off</span>
         {%- endif -%}
       </div>

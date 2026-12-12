@@ -8,10 +8,13 @@
     badge:Acne control:green     → a named color: purple, lavender, green, mint, pink, rose, gold, peach,
                                    blue, sky, red, black, white
     badge:Bestseller:#0EA5E9     → any hex color (shown with white text, so pick a mid or dark shade)
-  Tag "no-new-badge" turns the automatic New badge off for that product; so does a tag badge that says "new".
+  Automatic New badge: products younger than new_days. Theme settings > Badges > "Automatic badges" decides
+  whether it also shows on products that have badge tags (default: no, the tags are the full list).
+  Tag "no-new-badge" turns it off for one product; so does a tag badge that says "new".
 {%- endcomment -%}
 {%- liquid
-  assign max = max | default: settings.hc_badge_max | default: 2
+  assign max = max | default: settings.hc_badge_max | default: 3
+  assign auto_mode = settings.hc_badge_auto | default: 'manual_first'
   assign default_color = settings.hc_badge_default | default: 'purple'
   assign list = ''
   assign count = 0
@@ -42,11 +45,14 @@
       assign no_new = true
     endif
     if text != blank
+      if auto_mode == 'manual_first'
+        assign no_new = true
+      endif
       assign list = list | append: text | append: '~' | append: color | append: '¦'
       assign count = count | plus: 1
     endif
   endfor
-  if count < max and new_days > 0 and no_new == false and product != blank
+  if count < max and new_days > 0 and no_new == false and product != blank and auto_mode != 'off'
     assign now_s = 'now' | date: '%s' | times: 1
     assign created_s = product.created_at | date: '%s' | times: 1
     assign age_s = now_s | minus: created_s

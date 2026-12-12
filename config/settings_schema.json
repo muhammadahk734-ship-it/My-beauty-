@@ -268,7 +268,28 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Add badges with product tags: badge:Acne control. Add a color: badge:Acne control:green (purple, lavender, green, mint, pink, rose, gold, peach, blue, sky, red, black, white) or a hex color: badge:Bestseller:#0EA5E9. A product can have several badge tags; they show in tag order. Tag no-new-badge hides the automatic New badge."
+        "content": "Add badges with product tags, one tag per badge: badge:Acne control:green, badge:Bestseller:gold, badge:New:black. They show in tag order. Colors: purple, lavender, green, mint, pink, rose, gold, peach, blue, sky, red, black, white, or a hex like #E11D48. Tag no-new-badge hides the automatic New badge on one product."
+      },
+      {
+        "type": "select",
+        "id": "hc_badge_auto",
+        "label": "Automatic badges (New, % off)",
+        "default": "manual_first",
+        "options": [
+          {
+            "value": "manual_first",
+            "label": "Only on products without badge tags"
+          },
+          {
+            "value": "always",
+            "label": "Always, next to badge tags"
+          },
+          {
+            "value": "off",
+            "label": "Never"
+          }
+        ],
+        "info": "With the first option, a product with badge tags shows exactly those badges."
       },
       {
         "type": "select",
@@ -478,11 +499,11 @@
       {
         "type": "range",
         "id": "hc_badge_max",
-        "label": "Badges per product card",
+        "label": "Most badges per product card",
         "min": 1,
         "max": 4,
         "step": 1,
-        "default": 2
+        "default": 3
       },
       {
         "type": "range",
