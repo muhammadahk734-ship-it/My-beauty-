@@ -55,6 +55,9 @@ export function initShopifyCart(settings) {
       const vEl = $('[data-ci-variant]', li);
       vEl.textContent = variant;
       vEl.hidden = !variant;
+      const bundle = item.properties && item.properties.Bundle;
+      const bEl = $('[data-ci-bundle]', li);
+      if (bEl) { bEl.hidden = !bundle; if (bundle) $('span', bEl).textContent = bundle; }
       $('[data-ci-price]', li).textContent = fmt(item.final_price);
       $('[data-ci-qty]', li).textContent = item.quantity;
       $('[data-ci-line]', li).textContent = fmt(item.final_line_price);
@@ -72,6 +75,14 @@ export function initShopifyCart(settings) {
     list.hidden = empty;
     $('[data-cart-footer]', drawer).hidden = empty;
     $('[data-cart-subtotal]', drawer).textContent = fmt(cart.total_price);
+    const saved = cart.total_discount || 0;
+    const sEl = $('[data-cart-savings]', drawer);
+    if (sEl) {
+      sEl.hidden = !saved;
+      const codes = (cart.discount_codes || []).filter((c) => c.applicable).map((c) => c.code);
+      $('[data-cart-savings-label]', sEl).textContent = codes.length ? `Savings (${codes.join(', ')})` : 'Savings';
+      $('[data-cart-savings-amount]', sEl).textContent = `−${fmt(saved)}`;
+    }
     const subtotal = cart.total_price;
     $('[data-ship]', drawer).hidden = !threshold || empty;
     if (threshold) {
@@ -134,5 +145,11 @@ export function initShopifyCart(settings) {
     if (opener) { open(drawer, opener); refresh(); }
   });
   refresh();
-  return { formatMoney: fmt, addToCart };
+  return {
+    formatMoney: fmt,
+    addToCart,
+    /** Re-reads the cart and redraws the drawer and counts (after another module changed the cart). */
+    refresh,
+    openDrawer: (opener) => open(drawer, opener),
+  };
 }

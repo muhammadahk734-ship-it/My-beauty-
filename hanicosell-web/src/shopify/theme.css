@@ -1,6 +1,9 @@
 /* Shopify theme stylesheet: the shared design base plus storefront motion and effects. */
 @import '../styles/main.css';
 
+/* The hidden attribute always wins over display utilities such as .flex. */
+[hidden] { display: none !important; }
+
 @layer base {
   body { font-feature-settings: 'kern', 'liga'; text-rendering: optimizeLegibility; }
   ::selection { background: rgba(107, 91, 214, 0.22); }
@@ -118,12 +121,55 @@
   @media (min-width: 1024px) { html { font-size: 14px; } }
 }
 
+/* ---------- Bundle builder ---------- */
+@layer components {
+  .bundle-step[aria-current="step"] { @apply border-primary bg-surface-tint text-heading; }
+  .bundle-step[aria-current="step"] .bundle-step-num { @apply bg-primary text-on-primary; }
+  .bundle-step.is-done { @apply text-heading; }
+  .bundle-step.is-done .bundle-step-num { @apply bg-primary/15 text-primary; }
+  .bundle-box { transition: border-color .25s ease, box-shadow .25s ease, transform .35s cubic-bezier(.2,.7,0,1), background-color .25s ease; }
+  .bundle-box:hover { transform: translateY(-2px); @apply shadow-soft border-outline; }
+  .bundle-box[aria-checked="true"] { @apply border-primary bg-surface-soft shadow-glow; }
+  .bundle-box[aria-checked="true"] .bundle-box-icon { @apply bg-primary text-on-primary; }
+  .bundle-box .bundle-box-check > span { transform: scale(0); transition: transform .3s cubic-bezier(.2,.7,0,1); }
+  .bundle-box[aria-checked="true"] .bundle-box-check { @apply border-primary; }
+  .bundle-box[aria-checked="true"] .bundle-box-check > span { transform: scale(1); }
+  .bundle-chip { @apply shrink-0 min-h-[40px] rounded-full border border-card-border bg-white px-gutter-md font-label text-label-lg text-heading whitespace-nowrap transition-colors duration-200 hover:border-primary/50; }
+  .bundle-chip[aria-pressed="true"] { @apply border-primary bg-primary text-on-primary; }
+  .bundle-card:hover { @apply shadow-soft border-outline; }
+  .bundle-card.is-in { @apply border-primary shadow-glow; }
+  .bundle-card.is-hidden { display: none; }
+  .bundle-tool { @apply inline-flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-md bg-surface-soft font-label text-[12px] leading-4 text-heading transition-colors duration-200 hover:bg-surface-tint hover:text-primary; }
+  .bundle-collapse { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s cubic-bezier(.2,.7,0,1), opacity .3s ease; }
+  .bundle-collapse.is-open { grid-template-rows: 1fr; opacity: 1; }
+  .bundle-slot { @apply relative aspect-square rounded-md border-2 border-dashed border-outline bg-surface-soft flex items-center justify-center font-label text-label-sm text-muted-text overflow-hidden; }
+  .bundle-slot.is-filled { @apply border-solid border-card-border bg-white; animation: slot-pop .45s cubic-bezier(.2,.7,0,1.4) both; }
+  .bundle-slot.is-next { @apply border-primary/60 text-primary; }
+  .bundle-slot .bundle-slot-x { @apply absolute top-1 right-1 w-6 h-6 rounded-full bg-white/90 text-heading shadow-soft flex items-center justify-center opacity-0 transition-opacity duration-200; }
+  .bundle-slot:hover .bundle-slot-x, .bundle-slot .bundle-slot-x:focus-visible { opacity: 1; }
+  @media (hover: none) { .bundle-slot .bundle-slot-x { opacity: 1; } }
+  .bundle-mark { @apply absolute top-1/2 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-outline transition-colors duration-300; }
+  .bundle-mark.is-on { @apply bg-primary; }
+  [data-tier-bar].is-celebrate { animation: tier-glow 1s ease; }
+  .bundle-shake { animation: bundle-shake .45s ease; }
+  /* Phone: the summary is a bottom sheet. */
+  @media (max-width: 1023.98px) {
+    .bundle-summary { position: fixed; left: 0; right: 0; bottom: 0; z-index: 46; transform: translateY(105%); visibility: hidden; transition: transform .45s cubic-bezier(.2,.7,0,1), visibility 0s linear .45s; }
+    .bundle-summary.is-open { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.2,.7,0,1); }
+  }
+}
+@keyframes slot-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tier-glow { 0%, 100% { box-shadow: none; } 40% { box-shadow: 0 0 0 6px rgba(107, 91, 214, .18); } }
+@keyframes bundle-shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
   .hero-in, .hc-orb, .hc-gradient-shift, .hc-marquee-track, .animate-float, .animate-twinkle { animation: none !important; }
   .hc-card:hover, .cat-tile:hover, .hc-btn:hover { transform: none; }
   .product-card:hover .pc-img, .banner-card:hover .banner-img { transform: none; }
   #site-header, #site-header .hc-head-row, #site-header .hc-tagline, #site-header .hc-collapse { transition: none; }
+  .bundle-slot.is-filled, [data-tier-bar].is-celebrate, .bundle-shake { animation: none; }
+  .bundle-summary, .bundle-collapse, .bundle-box { transition: none; }
 }
 
 /* Outside @layer so Tailwind keeps it (Shopify adds this wrapper class, not our templates).

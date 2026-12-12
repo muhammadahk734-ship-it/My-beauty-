@@ -10,7 +10,7 @@
           "type": "column",
           "settings": {
             "title": "Shop",
-            "links": "Best Sellers | /#collection\nNew Arrivals | /#new-arrivals\nEssentials | /#essentials"
+            "links": "Best Sellers | /#collection\nNew Arrivals | /#new-arrivals\nEssentials | /#essentials\nBuild a Bundle | /pages/build-a-bundle"
           }
         },
         "care": {

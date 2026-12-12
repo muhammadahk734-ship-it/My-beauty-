@@ -13,8 +13,8 @@
       "settings": {
         "brand": "Deromize",
         "search_placeholder": "Search serums, lip glaze...",
-        "cta_label": "Build Your Ritual",
-        "cta_href": "/#essentials",
+        "cta_label": "Build a Bundle",
+        "cta_href": "/pages/build-a-bundle",
         "tagline": "The Glow"
       },
       "blocks": {
@@ -49,8 +49,8 @@
         "nav4": {
           "type": "link",
           "settings": {
-            "label": "Bundle & Save",
-            "href": "/#essentials"
+            "label": "Build a Bundle",
+            "href": "/pages/build-a-bundle"
           }
         },
         "nav5": {

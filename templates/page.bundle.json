@@ -1,0 +1,48 @@
+{
+  "layout": "hanicosell",
+  "sections": {
+    "builder": {
+      "type": "hc-bundle-builder",
+      "blocks": {
+        "own": {
+          "type": "box",
+          "settings": {
+            "name": "Build your own",
+            "badge": "Best value",
+            "text": "Up to 6 favourites, biggest savings.",
+            "slots": 6,
+            "icon": "spa"
+          }
+        },
+        "gift": {
+          "type": "box",
+          "settings": {
+            "name": "Gift set",
+            "text": "3 picks in our signature gift box.",
+            "slots": 3,
+            "gift_default": true,
+            "icon": "redeem"
+          }
+        },
+        "duo": {
+          "type": "box",
+          "settings": {
+            "name": "Duo",
+            "text": "A perfect pair to try.",
+            "slots": 2,
+            "icon": "favorite"
+          }
+        }
+      },
+      "block_order": [
+        "own",
+        "gift",
+        "duo"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "builder"
+  ]
+}

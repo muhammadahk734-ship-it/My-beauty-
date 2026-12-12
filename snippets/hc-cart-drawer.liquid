@@ -18,6 +18,10 @@
       <a href="{{ routes.root_url }}#collection" data-drawer-link class="hc-btn hc-btn-primary">Shop the collection</a>
     </div>
     <div data-cart-footer class="px-gutter-lg py-gutter-md border-t border-card-border bg-product-card">
+      <div data-cart-savings hidden class="flex justify-between items-baseline mb-gutter-xs font-label text-label-lg text-primary">
+        <span data-cart-savings-label>Bundle savings</span>
+        <span data-cart-savings-amount class="tabular-nums"></span>
+      </div>
       <div class="flex justify-between items-baseline mb-gutter-xs">
         <span class="font-title text-title-md text-heading">Subtotal</span>
         <span data-cart-subtotal class="font-title text-title-lg text-heading tabular-nums">{{ cart.total_price | money }}</span>
@@ -35,6 +39,7 @@
     <div class="flex-1 min-w-0">
       <a data-ci-name class="font-title text-title-md text-heading hover:text-primary"></a>
       <p data-ci-variant class="font-body text-body-md text-muted-text"></p>
+      <p data-ci-bundle hidden class="mt-0.5 inline-flex items-center gap-1 rounded-full bg-surface-tint px-2 py-0.5 font-label text-[11px] leading-4 text-primary">{% render 'hc-icon', name: 'redeem', class: 'w-3.5 h-3.5' %}<span></span></p>
       <p data-ci-price class="font-body text-body-md text-muted-text tabular-nums"></p>
       <div class="mt-gutter-sm flex items-center justify-between gap-gutter-sm">
         <div class="inline-flex items-center rounded-full border border-outline">

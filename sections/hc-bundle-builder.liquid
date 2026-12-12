@@ -1,0 +1,367 @@
+{%- comment -%}
+  Build-a-bundle page. Shoppers pick a box (block "box"), fill its slots from a collection, optionally make it a
+  gift, and add everything to the cart in one go. The more items in the box, the higher the discount tier; each
+  tier names a Shopify discount code, which the builder applies to the cart (see src/shopify/bundle.js).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  if s.collection != blank
+    assign source = s.collection
+  else
+    assign source = collections.all
+  endif
+  assign gift = s.gift_product
+  assign gift_variant = gift.selected_or_first_available_variant
+  assign best = 0
+  for i in (1..3)
+    capture k_pct
+      echo 'tier_' | append: i | append: '_pct'
+    endcapture
+    if s[k_pct] > best
+      assign best = s[k_pct]
+    endif
+  endfor
+  assign types = source.products | map: 'type' | uniq | sort
+-%}
+
+<div data-bundle class="relative">
+  {%- comment -%} Intro band {%- endcomment -%}
+  <section class="relative overflow-hidden bg-gradient-to-br from-hero-from via-[#F1EDFF] to-hero-to">
+    <span class="hc-orb w-[360px] h-[360px] bg-[#D9CCFD] -top-32 -right-24" aria-hidden="true"></span>
+    <span class="hc-orb w-[260px] h-[260px] bg-[#EDE9FE] bottom-[-120px] left-[10%] [animation-delay:-7s]" aria-hidden="true"></span>
+    <div class="relative max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-gutter-xl lg:py-[48px] flex flex-col lg:flex-row lg:items-end lg:justify-between gap-gutter-lg">
+      <div class="max-w-2xl">
+        {%- if s.eyebrow != blank -%}
+          <span class="hero-in inline-flex items-center gap-gutter-xs rounded-full bg-white/70 border border-white px-gutter-md py-1.5 font-label text-label-sm uppercase tracking-[0.14em] text-primary" style="--d:0">{% render 'hc-icon', name: 'redeem', class: 'w-4 h-4' %}{{ s.eyebrow | escape }}</span>
+        {%- endif -%}
+        <h1 class="hero-in mt-gutter-md font-display text-display-lg-mobile lg:text-display-lg text-heading text-balance" style="--d:1">{{ s.title | escape }}</h1>
+        {%- if s.text != blank -%}<p class="hero-in mt-gutter-sm font-body text-body-lg text-body-text max-w-xl text-pretty" style="--d:2">{{ s.text | escape }}</p>{%- endif -%}
+      </div>
+      {%- comment -%} Offer ladder {%- endcomment -%}
+      <ol class="hero-in grid grid-cols-3 gap-gutter-sm lg:min-w-[420px]" style="--d:3" aria-label="Bundle offers">
+        {%- for i in (1..3) -%}
+          {%- capture kq -%}tier_{{ i }}_qty{%- endcapture -%}
+          {%- capture kp -%}tier_{{ i }}_pct{%- endcapture -%}
+          {%- if s[kp] > 0 -%}
+            <li class="rounded-lg bg-white/80 backdrop-blur border border-white shadow-soft px-gutter-sm py-gutter-md text-center {% if s[kp] == best %}ring-2 ring-primary/40{% endif %}">
+              <span class="block font-display text-[26px] leading-[30px] lg:text-[30px] lg:leading-[34px] font-semibold text-primary tabular-nums">{{ s[kp] }}%</span>
+              <span class="block mt-0.5 font-label text-label-sm text-heading">off {{ s[kq] }}{% if forloop.last %}+{% endif %} items</span>
+              {%- if s[kp] == best -%}<span class="mt-1 inline-block rounded-full bg-primary px-2 py-0.5 font-label text-[10px] leading-4 uppercase tracking-wider text-on-primary">Best value</span>{%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    </div>
+  </section>
+
+  {%- comment -%} Steps {%- endcomment -%}
+  <nav aria-label="Bundle steps" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pt-gutter-lg">
+    <ol class="flex items-center gap-gutter-xs sm:gap-gutter-sm font-label text-label-sm">
+      {%- for step in (1..3) -%}
+        {%- case step -%}
+          {%- when 1 -%}{%- assign label = 'Choose your box' -%}{%- assign target = 'bundle-step-box' -%}
+          {%- when 2 -%}{%- assign label = 'Fill it' -%}{%- assign target = 'bundle-step-fill' -%}
+          {%- when 3 -%}{%- assign label = 'Make it a gift' -%}{%- assign target = 'bundle-step-gift' -%}
+        {%- endcase -%}
+        <li class="flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0">
+          <a href="#{{ target }}" data-step-link="{{ step }}" class="bundle-step group inline-flex items-center gap-gutter-xs rounded-full border border-card-border bg-white px-2.5 sm:px-gutter-md py-1.5 text-muted-text whitespace-nowrap">
+            <span class="bundle-step-num inline-flex w-5 h-5 items-center justify-center rounded-full bg-surface-tint text-[11px] tabular-nums">{{ step }}</span><span class="{% unless step == 1 %}hidden sm:inline{% endunless %}">{{ label }}</span>
+          </a>
+          {%- unless forloop.last -%}<span class="w-4 sm:w-8 h-px bg-outline" aria-hidden="true"></span>{%- endunless -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pt-gutter-lg pb-[120px] lg:pb-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+    <div class="lg:col-span-8 min-w-0 flex flex-col gap-gutter-xl">
+
+      {%- comment -%} Step 1: box type {%- endcomment -%}
+      <section id="bundle-step-box" class="scroll-mt-6" aria-labelledby="bundle-box-title">
+        <h2 id="bundle-box-title" class="font-headline text-headline-md text-heading">1. Choose your box</h2>
+        <div class="mt-gutter-md grid grid-cols-1 {% case section.blocks.size %}{% when 1 %}sm:grid-cols-1{% when 2 %}sm:grid-cols-2{% else %}sm:grid-cols-3{% endcase %} gap-gutter-sm" role="radiogroup" aria-labelledby="bundle-box-title">
+          {%- for block in section.blocks -%}
+            {%- assign b = block.settings -%}
+            <button type="button" role="radio" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" data-box="{{ block.id }}" class="bundle-box relative text-left rounded-lg border-2 border-card-border bg-white p-gutter-md flex items-start gap-gutter-sm" {{ block.shopify_attributes }}>
+              <span class="bundle-box-icon shrink-0 w-11 h-11 rounded-full bg-surface-tint text-primary flex items-center justify-center">{% render 'hc-icon', name: b.icon, class: 'w-[22px] h-[22px]' %}</span>
+              <span class="min-w-0">
+                <span class="flex items-center gap-gutter-xs flex-wrap">
+                  <span class="font-headline font-semibold text-[16px] leading-[22px] text-heading">{{ b.name | escape }}</span>
+                  {%- if b.badge != blank -%}<span class="rounded-full bg-primary px-2 py-0.5 font-label text-[10px] leading-4 uppercase tracking-wider text-on-primary">{{ b.badge | escape }}</span>{%- endif -%}
+                </span>
+                <span class="block mt-0.5 font-label text-label-sm text-primary">{{ b.slots }} items</span>
+                {%- if b.text != blank -%}<span class="block mt-1 font-body text-[13px] leading-[18px] text-muted-text">{{ b.text | escape }}</span>{%- endif -%}
+              </span>
+              <span class="bundle-box-check absolute top-3 right-3 w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center" aria-hidden="true"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span></span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </section>
+
+      {%- comment -%} Step 2: products {%- endcomment -%}
+      <section id="bundle-step-fill" class="scroll-mt-6" aria-labelledby="bundle-fill-title">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-gutter-sm">
+          <h2 id="bundle-fill-title" class="font-headline text-headline-md text-heading">2. Fill it</h2>
+          <p class="font-label text-label-lg text-muted-text"><span data-fill-count class="text-primary tabular-nums">0</span> of <span data-fill-cap class="tabular-nums">0</span> picked</p>
+        </div>
+        <div class="mt-gutter-md flex flex-col md:flex-row gap-gutter-sm md:items-center">
+          <div class="relative flex-1 min-w-0">
+            <label for="bundle-search" class="sr-only">Search products</label>
+            <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-text">{% render 'hc-icon', name: 'search', class: 'w-5 h-5' %}</span>
+            <input id="bundle-search" data-bundle-search type="search" autocomplete="off" placeholder="Search products" class="w-full h-11 rounded-full border border-card-border bg-white pl-11 pr-4 font-body text-body-md text-heading placeholder:text-muted-text focus:border-primary focus:ring-0 focus:shadow-ring transition-shadow">
+          </div>
+          <div class="relative min-w-0">
+            <div class="review-row relative flex gap-gutter-xs overflow-x-auto" role="group" aria-label="Filter products">
+              <button type="button" data-bundle-filter="" aria-pressed="true" class="bundle-chip">All</button>
+              {%- for t in types -%}{%- if t != blank -%}<button type="button" data-bundle-filter="{{ t | handleize }}" aria-pressed="false" class="bundle-chip">{{ t | capitalize | escape }}</button>{%- endif -%}{%- endfor -%}
+            </div>
+          </div>
+          <label class="sr-only" for="bundle-sort">Sort</label>
+          <select id="bundle-sort" data-bundle-sort class="h-11 rounded-full border border-card-border bg-white pl-4 pr-10 font-label text-label-lg text-heading focus:border-primary focus:ring-0 focus:shadow-ring">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+
+        <ul data-bundle-grid class="mt-gutter-md grid grid-cols-2 md:grid-cols-3 gap-gutter-sm md:gap-gutter-md" role="list">
+          {%- for product in source.products limit: 50 -%}
+            {%- if gift != blank and product.id == gift.id -%}{%- continue -%}{%- endif -%}
+            {%- assign v = product.selected_or_first_available_variant -%}
+            <li data-bp="{{ product.id }}" data-type="{{ product.type | handleize }}" data-name="{{ product.title | downcase | escape }}" data-price="{{ v.price }}" data-order="{{ forloop.index0 }}" class="bundle-card group relative flex flex-col rounded-lg border border-card-border bg-white p-gutter-sm transition-[box-shadow,border-color,transform] duration-300">
+              <a href="{{ product.url }}" class="relative block aspect-square overflow-hidden rounded-md bg-surface-tint" tabindex="-1" aria-hidden="true">
+                {%- if product.featured_image -%}
+                  {{ product.featured_image | image_url: width: 600 | image_tag: class: 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105', widths: '200, 300, 400, 600', sizes: '(min-width: 1024px) 240px, (min-width: 768px) 30vw, 45vw', loading: 'lazy', alt: '' }}
+                {%- else -%}
+                  {% render 'hc-placeholder', class: 'w-full h-full', label: '' %}
+                {%- endif -%}
+                <span data-bp-badge hidden class="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 font-label text-[11px] leading-4 text-on-primary shadow-glow tabular-nums"></span>
+              </a>
+              <div class="flex flex-1 flex-col pt-gutter-sm">
+                {%- if product.type != blank -%}<p class="font-label text-[11px] leading-4 uppercase tracking-wider text-primary">{{ product.type | escape }}</p>{%- endif -%}
+                <h3 class="mt-0.5 font-title text-[14px] leading-[19px] md:text-[15px] md:leading-[20px] text-heading line-clamp-2"><a href="{{ product.url }}" class="hover:text-primary">{{ product.title | escape }}</a></h3>
+                <p class="mt-1 font-label text-label-lg text-heading tabular-nums"><span data-bp-price>{{ v.price | money }}</span>{%- if v.compare_at_price > v.price -%} <s data-bp-compare class="ml-1 text-label-sm text-muted-text">{{ v.compare_at_price | money }}</s>{%- endif -%}</p>
+                {%- unless product.has_only_default_variant -%}
+                  <label for="bp-{{ product.id }}" class="sr-only">Option for {{ product.title | escape }}</label>
+                  <select id="bp-{{ product.id }}" data-bp-variant class="mt-gutter-xs h-9 w-full rounded-full border border-card-border bg-surface-soft pl-3 pr-8 font-label text-[13px] text-heading focus:border-primary focus:ring-0">
+                    {%- for variant in product.variants -%}
+                      <option value="{{ variant.id }}" {% if variant.id == v.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title | escape }}{% unless variant.available %} (sold out){% endunless %}</option>
+                    {%- endfor -%}
+                  </select>
+                {%- endunless -%}
+                <div class="mt-auto pt-gutter-sm">
+                  <button type="button" data-bp-add class="pc-cta w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full border border-primary/30 bg-surface-soft px-gutter-sm font-label text-label-lg text-primary disabled:opacity-50 disabled:cursor-not-allowed" {% unless product.available %}disabled{% endunless %}>
+                    {% render 'hc-icon', name: 'add', class: 'w-4 h-4' %}<span data-bp-add-label>{% if product.available %}Add to box{% else %}Sold out{% endif %}</span>
+                  </button>
+                  <div data-bp-stepper hidden class="flex items-center justify-between min-h-[40px] rounded-full bg-primary text-on-primary px-1">
+                    <button type="button" data-bp-dec class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/15">{% render 'hc-icon', name: 'remove', class: 'w-4 h-4' %}<span class="sr-only">Remove one {{ product.title | escape }}</span></button>
+                    <span class="font-label text-label-lg tabular-nums" aria-live="polite"><span data-bp-qty>0</span> in box</span>
+                    <button type="button" data-bp-inc class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/15 disabled:opacity-40">{% render 'hc-icon', name: 'add', class: 'w-4 h-4' %}<span class="sr-only">Add one more {{ product.title | escape }}</span></button>
+                  </div>
+                </div>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div data-bundle-empty hidden class="mt-gutter-md rounded-lg border border-dashed border-outline bg-surface-soft p-gutter-xl text-center">
+          <p class="font-title text-title-md text-heading">No products match.</p>
+          <button type="button" data-bundle-reset class="hc-link mt-gutter-xs font-label text-label-lg text-primary">Clear search and filters</button>
+        </div>
+      </section>
+
+      {%- comment -%} Step 3: gift {%- endcomment -%}
+      <section id="bundle-step-gift" class="scroll-mt-6 rounded-lg border border-card-border bg-gradient-to-br from-surface-soft to-white p-gutter-md md:p-gutter-lg" aria-labelledby="bundle-gift-title">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="shrink-0 w-11 h-11 rounded-full bg-white shadow-soft text-primary flex items-center justify-center">{% render 'hc-icon', name: 'redeem', class: 'w-[22px] h-[22px]' %}</span>
+            <div>
+              <h2 id="bundle-gift-title" class="font-headline text-headline-md text-heading">3. Make it a gift</h2>
+              <p class="mt-0.5 font-body text-body-md text-muted-text">{{ s.gift_text | escape }}{% if gift_variant %} · {{ gift_variant.price | money }}{% else %} · Free{% endif %}</p>
+            </div>
+          </div>
+          <label class="bundle-switch relative inline-flex shrink-0 cursor-pointer items-center">
+            <input type="checkbox" data-gift-toggle class="peer sr-only">
+            <span class="sr-only">Add gift box</span>
+            <span class="w-12 h-7 rounded-full bg-outline transition-colors duration-300 peer-checked:bg-primary peer-focus-visible:shadow-ring"></span>
+            <span class="absolute left-1 top-1 w-5 h-5 rounded-full bg-white shadow-soft transition-transform duration-300 peer-checked:translate-x-5"></span>
+          </label>
+        </div>
+        <div data-gift-fields class="bundle-collapse" aria-hidden="true">
+          <div class="min-h-0 overflow-hidden">
+            <div class="pt-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div>
+                <label for="gift-to" class="font-label text-label-sm text-heading">To</label>
+                <input id="gift-to" data-gift="to" type="text" maxlength="40" autocomplete="off" class="mt-1 w-full h-11 rounded-md border border-card-border bg-white px-3 font-body text-body-md text-heading focus:border-primary focus:ring-0 focus:shadow-ring">
+              </div>
+              <div>
+                <label for="gift-from" class="font-label text-label-sm text-heading">From</label>
+                <input id="gift-from" data-gift="from" type="text" maxlength="40" autocomplete="off" class="mt-1 w-full h-11 rounded-md border border-card-border bg-white px-3 font-body text-body-md text-heading focus:border-primary focus:ring-0 focus:shadow-ring">
+              </div>
+              <div class="sm:col-span-2">
+                <div class="flex justify-between"><label for="gift-msg" class="font-label text-label-sm text-heading">Gift message</label><span class="font-label text-label-sm text-muted-text tabular-nums"><span data-gift-count>0</span>/200</span></div>
+                <textarea id="gift-msg" data-gift="msg" rows="3" maxlength="200" class="mt-1 w-full rounded-md border border-card-border bg-white px-3 py-2 font-body text-body-md text-heading focus:border-primary focus:ring-0 focus:shadow-ring resize-none" placeholder="Write a note — we’ll print it on a card inside the box."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    {%- comment -%} Summary: a sticky column on desktop, a slide-up sheet on phones {%- endcomment -%}
+    <div data-bundle-scrim class="fixed inset-0 z-[45] bg-heading/40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+    <aside data-bundle-summary id="bundle-summary" aria-labelledby="bundle-summary-title" class="bundle-summary lg:col-span-4 lg:sticky lg:top-6">
+      <div class="rounded-t-xl lg:rounded-xl border border-card-border bg-white shadow-lift lg:shadow-soft p-gutter-md lg:p-gutter-lg max-h-[85vh] lg:max-h-none overflow-y-auto">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-label text-label-sm uppercase tracking-[0.14em] text-primary">Your bundle</p>
+            <h2 id="bundle-summary-title" data-sum-title class="font-headline text-[20px] leading-[26px] font-semibold text-heading">Box</h2>
+          </div>
+          <button type="button" data-summary-close class="lg:hidden w-10 h-10 rounded-full bg-surface-soft flex items-center justify-center text-heading">{% render 'hc-icon', name: 'close', class: 'w-5 h-5' %}<span class="sr-only">Close bundle summary</span></button>
+        </div>
+
+        <div data-slots class="bundle-slots mt-gutter-md grid grid-cols-4 gap-gutter-xs" aria-label="Box slots"></div>
+
+        <div class="mt-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p data-tier-text class="font-label text-label-lg text-heading" aria-live="polite"></p>
+          </div>
+          <div class="relative mt-gutter-sm h-2 rounded-full bg-surface-tint" role="progressbar" aria-label="Bundle discount progress" aria-valuemin="0" aria-valuemax="100" data-tier-bar>
+            <div data-tier-fill class="h-full rounded-full bg-gradient-to-r from-primary via-[#8B6FF0] to-[#A78BFA] transition-[width] duration-500 ease-out" style="width:0%"></div>
+            <div data-tier-marks class="absolute inset-0"></div>
+          </div>
+        </div>
+
+        <ul data-bundle-items class="mt-gutter-md divide-y divide-card-border" aria-label="Items in your bundle"></ul>
+
+        <dl class="mt-gutter-md space-y-1.5 border-t border-card-border pt-gutter-md font-body text-body-md">
+          <div class="flex justify-between"><dt class="text-muted-text">Items</dt><dd data-sum-sub class="tabular-nums text-heading">—</dd></div>
+          <div data-sum-disc-row hidden class="flex justify-between text-primary"><dt>Bundle discount <span data-sum-pct></span></dt><dd data-sum-disc class="tabular-nums"></dd></div>
+          <div data-sum-gift-row hidden class="flex justify-between"><dt class="text-muted-text">Gift box</dt><dd data-sum-gift class="tabular-nums text-heading"></dd></div>
+          <div class="flex justify-between items-baseline pt-1.5"><dt class="font-title text-title-md text-heading">Total</dt><dd class="text-right"><s data-sum-was hidden class="mr-1.5 text-label-sm text-muted-text tabular-nums"></s><span data-sum-total class="font-display text-[24px] leading-[28px] font-semibold text-heading tabular-nums">—</span></dd></div>
+        </dl>
+        <p data-sum-save hidden class="mt-gutter-sm rounded-md bg-surface-tint px-gutter-sm py-2 text-center font-label text-label-lg text-primary"></p>
+
+        <button type="button" data-bundle-add class="hc-btn hc-btn-primary mt-gutter-md w-full min-h-[52px] text-label-lg" disabled>
+          {% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}<span data-bundle-add-label>Add bundle to cart</span>
+        </button>
+        <p data-bundle-hint class="mt-gutter-xs text-center font-body text-[13px] leading-[18px] text-muted-text"></p>
+
+        <div class="mt-gutter-md grid grid-cols-3 gap-gutter-xs">
+          <button type="button" data-bundle-surprise class="bundle-tool">{% render 'hc-icon', name: 'sparkle', class: 'w-4 h-4' %}Surprise me</button>
+          <button type="button" data-bundle-share class="bundle-tool">{% render 'hc-icon', name: 'content_copy', class: 'w-4 h-4' %}Share</button>
+          <button type="button" data-bundle-clear class="bundle-tool">{% render 'hc-icon', name: 'delete', class: 'w-4 h-4' %}Clear</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  {%- comment -%} Phone bar {%- endcomment -%}
+  <div data-bundle-bar class="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-card-border bg-white/95 backdrop-blur-md px-page-margin pt-gutter-sm pb-[calc(env(safe-area-inset-bottom,0px)+12px)] shadow-[0_-8px_24px_-12px_rgba(31,31,47,0.18)]">
+    <div class="flex items-center gap-gutter-sm">
+      <div data-bar-slots class="flex -space-x-2 shrink-0" aria-hidden="true"></div>
+      <div class="min-w-0 flex-1">
+        <p class="font-label text-label-sm text-muted-text"><span data-bar-count class="tabular-nums">0/0</span> items <span data-bar-pct class="text-primary"></span></p>
+        <p data-bar-total class="font-title text-title-md text-heading tabular-nums">—</p>
+      </div>
+      <button type="button" data-summary-open aria-controls="bundle-summary" aria-expanded="false" class="hc-btn hc-btn-primary min-h-[46px] px-gutter-md text-label-lg">Review box</button>
+    </div>
+  </div>
+
+  <template id="bundle-item-template">
+    <li class="flex items-center gap-gutter-sm py-gutter-sm animate-rise">
+      <span data-bi-media class="w-12 h-12 shrink-0 overflow-hidden rounded-md bg-surface-tint"></span>
+      <span class="min-w-0 flex-1">
+        <span data-bi-name class="block font-title text-[14px] leading-[19px] text-heading truncate"></span>
+        <span data-bi-meta class="block font-body text-[12px] leading-4 text-muted-text truncate"></span>
+      </span>
+      <span class="flex items-center rounded-full border border-card-border">
+        <button type="button" data-bi-dec class="w-7 h-7 flex items-center justify-center text-heading hover:text-primary">{% render 'hc-icon', name: 'remove', class: 'w-3.5 h-3.5' %}</button>
+        <span data-bi-qty class="w-5 text-center font-label text-label-sm tabular-nums"></span>
+        <button type="button" data-bi-inc class="w-7 h-7 flex items-center justify-center text-heading hover:text-primary disabled:opacity-40">{% render 'hc-icon', name: 'add', class: 'w-3.5 h-3.5' %}</button>
+      </span>
+      <span data-bi-price class="w-16 text-right font-label text-label-lg text-heading tabular-nums"></span>
+    </li>
+  </template>
+
+  <script type="application/json" data-bundle-config>
+    {
+      "tiers": [
+        {%- for i in (1..3) -%}
+          {%- capture kq -%}tier_{{ i }}_qty{%- endcapture -%}{%- capture kp -%}tier_{{ i }}_pct{%- endcapture -%}{%- capture kc -%}tier_{{ i }}_code{%- endcapture -%}
+          {"qty": {{ s[kq] | json }}, "pct": {{ s[kp] | json }}, "code": {{ s[kc] | strip | json }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "boxes": [
+        {%- for block in section.blocks -%}
+          {"id": {{ block.id | json }}, "name": {{ block.settings.name | json }}, "slots": {{ block.settings.slots | json }}, "gift": {{ block.settings.gift_default | json }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "gift": {% if gift_variant %}{"variant": {{ gift_variant.id | json }}, "price": {{ gift_variant.price | json }}}{% else %}{"variant": null, "price": 0}{% endif %},
+      "products": [
+        {%- for product in source.products limit: 50 -%}
+          {%- if gift != blank and product.id == gift.id -%}{%- continue -%}{%- endif -%}
+          {"id": {{ product.id | json }}, "title": {{ product.title | json }}, "image": {{ product.featured_image | image_url: width: 200 | json }}, "variants": [
+            {%- for variant in product.variants -%}
+              {"id": {{ variant.id | json }}, "title": {{ variant.title | json }}, "price": {{ variant.price | json }}, "compare": {{ variant.compare_at_price | default: 0 | json }}, "available": {{ variant.available | json }}, "image": {% if variant.featured_image %}{{ variant.featured_image | image_url: width: 200 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</div>
+
+{% schema %}
+{
+  "name": "Bundle builder",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Bundle & save" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Build a Bundle" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Pick a box, fill it with your favourites and watch the savings grow. Make it a gift with a hand-written note." },
+    { "type": "collection", "id": "collection", "label": "Products to choose from", "info": "Leave empty to offer every product." },
+    { "type": "header", "content": "Offers" },
+    { "type": "paragraph", "content": "Each tier names a Shopify discount code. The builder applies the code for the tier the box reaches. Create matching codes in Discounts (for example 15% off, minimum 3 items), or leave a code empty to show no discount for that tier." },
+    { "type": "range", "id": "tier_1_qty", "label": "Tier 1: items", "min": 1, "max": 12, "step": 1, "default": 2 },
+    { "type": "range", "id": "tier_1_pct", "label": "Tier 1: % off", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 10 },
+    { "type": "text", "id": "tier_1_code", "label": "Tier 1: discount code", "default": "BUNDLE10" },
+    { "type": "range", "id": "tier_2_qty", "label": "Tier 2: items", "min": 1, "max": 12, "step": 1, "default": 3 },
+    { "type": "range", "id": "tier_2_pct", "label": "Tier 2: % off", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 15 },
+    { "type": "text", "id": "tier_2_code", "label": "Tier 2: discount code", "default": "BUNDLE15" },
+    { "type": "range", "id": "tier_3_qty", "label": "Tier 3: items", "min": 1, "max": 12, "step": 1, "default": 4 },
+    { "type": "range", "id": "tier_3_pct", "label": "Tier 3: % off", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 20 },
+    { "type": "text", "id": "tier_3_code", "label": "Tier 3: discount code", "default": "BUNDLE20" },
+    { "type": "header", "content": "Gift box" },
+    { "type": "text", "id": "gift_text", "label": "Gift box description", "default": "Signature gift box, tissue wrap and a printed note" },
+    { "type": "product", "id": "gift_product", "label": "Paid gift box product", "info": "Optional. Leave empty for a free gift box; the choice and message are saved on the order." }
+  ],
+  "blocks": [
+    {
+      "type": "box",
+      "name": "Box",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Build your own" },
+        { "type": "text", "id": "badge", "label": "Badge" },
+        { "type": "text", "id": "text", "label": "Description" },
+        { "type": "range", "id": "slots", "label": "Items in the box", "min": 2, "max": 12, "step": 1, "default": 6 },
+        { "type": "checkbox", "id": "gift_default", "label": "Gift box on by default", "default": false },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "spa", "options": [
+          { "value": "spa", "label": "Leaf" }, { "value": "redeem", "label": "Gift" }, { "value": "favorite", "label": "Heart" },
+          { "value": "sparkle", "label": "Sparkle" }, { "value": "science", "label": "Science" }, { "value": "face", "label": "Face" } ] }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle builder",
+      "blocks": [
+        { "type": "box", "settings": { "name": "Build your own", "badge": "Best value", "text": "Up to 6 favourites, biggest savings.", "slots": 6, "icon": "spa" } },
+        { "type": "box", "settings": { "name": "Gift set", "text": "3 picks in our signature gift box.", "slots": 3, "gift_default": true, "icon": "redeem" } },
+        { "type": "box", "settings": { "name": "Duo", "text": "A perfect pair to try.", "slots": 2, "icon": "favorite" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
