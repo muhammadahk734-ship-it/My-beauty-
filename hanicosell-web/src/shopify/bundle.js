@@ -189,7 +189,8 @@ export function initBundle(cartApi) {
       body: JSON.stringify(body),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.description || data.message || 'Something went wrong');
+    if (res.status === 429) throw new Error('The store is busy — please try again in a moment');
+    if (!res.ok) throw new Error(data.description || data.message || 'Could not add your set — please try again');
     return data;
   }
 
