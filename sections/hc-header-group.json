@@ -13,8 +13,8 @@
       "settings": {
         "brand": "Deromize",
         "search_placeholder": "Search serums, lip glaze...",
-        "cta_label": "Build a Bundle",
-        "cta_href": "/pages/build-a-bundle",
+        "cta_label": "The Atelier",
+        "cta_href": "/pages/atelier",
         "tagline": "The Glow"
       },
       "blocks": {
@@ -49,8 +49,8 @@
         "nav4": {
           "type": "link",
           "settings": {
-            "label": "Build a Bundle",
-            "href": "/pages/build-a-bundle"
+            "label": "The Atelier",
+            "href": "/pages/atelier"
           }
         },
         "nav5": {

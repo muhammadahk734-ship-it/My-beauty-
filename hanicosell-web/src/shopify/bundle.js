@@ -1,7 +1,7 @@
 import { $, $$, toast, reducedMotion } from '../js/ui.js';
 
 /*
- * Build-a-bundle page (sections/hc-bundle-builder.liquid).
+ * Deromize Atelier, the make-your-own set page (sections/hc-bundle-builder.liquid).
  * State: the chosen box, the variants in it ({ v: variantId, q: quantity }, in the order added) and gift options.
  * It is kept in localStorage so a shopper can come back to it, and can be shared as a #bundle= link.
  * "Add bundle to cart" adds every item with a shared "Bundle" line property, saves gift details as cart
@@ -31,8 +31,10 @@ export function initBundle(cartApi) {
     tpl: $('#bundle-item-template'),
     tierText: $('[data-tier-text]', root),
     tierBar: $('[data-tier-bar]', root),
-    tierFill: $('[data-tier-fill]', root),
-    tierMarks: $('[data-tier-marks]', root),
+    chart: $('[data-tier-chart]', root),
+    mood: $('[data-sum-mood]', root),
+    split: $('[data-sum-split]', root),
+    rings: $$('[data-ring]', root),
     add: $('[data-bundle-add]', root),
     addLabel: $('[data-bundle-add-label]', root),
     hint: $('[data-bundle-hint]', root),
@@ -108,6 +110,7 @@ export function initBundle(cartApi) {
     else if (current) state.items.find((it) => it.v === v).q = next;
     else state.items.push({ v, q: next });
     if (next > current && source) fly(source);
+    if (next > current) buzz();
     save();
     render();
     const rec = variants.get(v);
@@ -116,7 +119,7 @@ export function initBundle(cartApi) {
   const add = (v, source) => setQty(v, qtyOf(v) + 1, source);
 
   function full() {
-    toast(`Your ${box().name} is full — choose a bigger box or remove an item`);
+    toast(`${box().name} is complete — choose a larger set or swap a piece`);
     el.slots.classList.remove('bundle-shake');
     void el.slots.offsetWidth;
     el.slots.classList.add('bundle-shake');
@@ -133,7 +136,7 @@ export function initBundle(cartApi) {
     const removed = units() - kept.reduce((n, it) => n + it.q, 0);
     state.items = kept;
     if (b.gift && !state.gift.on) state.gift.on = true;
-    if (removed > 0) toast(`${b.name} holds ${b.slots} items — ${removed} removed`);
+    if (removed > 0) toast(`${b.name} holds ${b.slots} pieces — we kept your first ${b.slots}`);
     save();
     render();
   }
@@ -154,7 +157,7 @@ export function initBundle(cartApi) {
     }
     save();
     render();
-    toast('Box filled with our picks — swap anything you like');
+    toast('Curated by our team — swap any piece you like');
   }
 
   async function share() {
@@ -162,7 +165,7 @@ export function initBundle(cartApi) {
     const url = `${location.origin}${location.pathname}#bundle=${state.box}:${code}`;
     try {
       if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: document.title, url });
-      else { await navigator.clipboard.writeText(url); toast('Bundle link copied'); }
+      else { await navigator.clipboard.writeText(url); toast('Set link copied — share it with a friend'); }
     } catch (e) {
       if (e?.name !== 'AbortError') toast('Could not copy the link');
     }
@@ -174,7 +177,7 @@ export function initBundle(cartApi) {
     state.items = [];
     save();
     render();
-    toast('Box cleared');
+    toast('Set cleared — press Ctrl+Z to undo');
     lastUndo = undo;
   }
   let lastUndo = null;
@@ -228,15 +231,15 @@ export function initBundle(cartApi) {
       await cartApi?.refresh?.();
       cartApi?.openDrawer?.(el.add);
       closeSheet();
-      toast(applied ? `Bundle added — ${t.tier.pct}% off applied` : 'Bundle added to your cart');
+      toast(applied ? `Your atelier set is in the cart — ${t.tier.pct}% off applied` : 'Your atelier set is in the cart');
       state.items = [];
       state.gift = { on: !!box().gift, to: '', from: '', msg: '' };
       save();
       render();
     } catch (e) {
-      toast(e.message || 'Could not add the bundle');
+      toast(e.message || 'Could not add your set — please try again');
     } finally {
-      el.addLabel.textContent = 'Add bundle to cart';
+      el.addLabel.textContent = 'Add my set to cart';
       render();
     }
   }
@@ -271,10 +274,10 @@ export function initBundle(cartApi) {
       $('[data-bp-qty]', card).textContent = q;
       $('[data-bp-inc]', card).disabled = n >= c;
       addBtn.disabled = !available || n >= c;
-      $('[data-bp-add-label]', card).textContent = !available ? 'Sold out' : n >= c ? 'Box full' : 'Add to box';
+      $('[data-bp-add-label]', card).textContent = !available ? 'Sold out' : n >= c ? 'Set complete' : 'Add to set';
       const badge = $('[data-bp-badge]', card);
       badge.hidden = productQty === 0;
-      badge.textContent = `${productQty} in box`;
+      badge.textContent = `${productQty} in set`;
       card.classList.toggle('is-in', productQty > 0);
       if (rec) {
         $('[data-bp-price]', card).textContent = fmt(rec.v.price);
@@ -317,29 +320,53 @@ export function initBundle(cartApi) {
       return slot;
     }));
 
-    // Tier progress
+    // Tier progress: an emotional line, a smart nudge, the savings staircase and the ring gauge
     const reachable = tiers.filter((x) => x.qty <= c);
     const nt = nextTier(n);
-    if (!reachable.length) el.tierText.textContent = `${n} of ${c} items`;
-    else if (t.tier && !nt) el.tierText.textContent = `You’ve unlocked ${t.tier.pct}% off — the best price for this box`;
-    else if (nt) el.tierText.textContent = `Add ${nt.qty - n} more to unlock ${nt.pct}% off${t.tier ? ` (now ${t.tier.pct}%)` : ''}`;
-    else el.tierText.textContent = `${n} of ${c} items`;
+    const extra = nt ? extraSaving(nt, n, t) : 0;
+    if (!reachable.length) el.tierText.textContent = `${n} of ${c} pieces`;
+    else if (t.tier && !nt) el.tierText.textContent = `Best price unlocked — ${t.tier.pct}% off this set`;
+    else if (nt) el.tierText.textContent = `Add ${nt.qty - n} more for ${nt.pct}% off${extra > 0 ? ` — about ${fmt(extra)} more saved` : ''}`;
+    else el.tierText.textContent = `${n} of ${c} pieces`;
+    const feel = mood(n, c, t);
+    if (el.mood.textContent !== feel) {
+      el.mood.textContent = feel;
+      el.mood.classList.remove('bundle-mood');
+      void el.mood.offsetWidth;
+      el.mood.classList.add('bundle-mood');
+    }
     const pct = Math.min(100, Math.round((n / c) * 100));
-    el.tierFill.style.width = `${pct}%`;
     el.tierBar.setAttribute('aria-valuenow', pct);
-    el.tierMarks.replaceChildren(...reachable.map((x) => {
-      const m = document.createElement('span');
-      m.className = `bundle-mark${n >= x.qty ? ' is-on' : ''}`;
-      m.style.left = `${(x.qty / c) * 100}%`;
-      m.title = `${x.qty} items: ${x.pct}% off`;
-      return m;
+    el.tierBar.setAttribute('aria-valuetext', `${n} of ${c} pieces, ${t.tier?.pct || 0}% off`);
+    const maxPct = Math.max(1, ...reachable.map((x) => x.pct));
+    el.chart.replaceChildren(...Array.from({ length: c }, (_, i) => {
+      const k = i + 1;
+      const tierK = tierFor(k);
+      const pk = tierK && tierK.qty <= c ? tierK.pct : 0;
+      const col = document.createElement('span');
+      col.className = `bundle-col${k <= n ? ' is-on' : ''}${nt && k === nt.qty ? ' is-target' : ''}${k === n ? ' is-now' : ''}`;
+      col.style.setProperty('--h', `${pk ? 22 + (pk / maxPct) * 78 : 10}%`);
+      col.style.setProperty('--i', i);
+      const starts = reachable.some((x) => x.qty === k);
+      col.innerHTML = `<span class="bundle-col-bar">${starts ? `<em>${pk}%</em>` : ''}</span><span class="bundle-col-n">${k}</span>`;
+      col.title = pk ? `${k} pieces: ${pk}% off` : `${k} piece${k > 1 ? 's' : ''}: full price`;
+      return col;
     }));
     const nowPct = t.tier?.pct || 0;
+    el.rings.forEach((r) => {
+      $('[data-ring-fill]', r).style.strokeDashoffset = String(100 - (nowPct / maxPct) * 100);
+      $('[data-ring-pct]', r).textContent = `${nowPct}%`;
+      r.classList.toggle('is-max', nowPct > 0 && nowPct === maxPct);
+    });
     if (nowPct > lastTierPct && lastTierPct !== -1) {
       el.tierBar.classList.remove('is-celebrate');
       void el.tierBar.offsetWidth;
       el.tierBar.classList.add('is-celebrate');
-      if (rendered) toast(`Unlocked ${nowPct}% off your bundle`);
+      if (rendered) {
+        toast(nowPct === maxPct ? `Best price unlocked — ${nowPct}% off your set` : `${nowPct}% off unlocked — beautifully done`);
+        el.rings.forEach((r) => burst(r));
+        buzz([12, 40, 18]);
+      }
     }
     lastTierPct = nowPct;
 
@@ -373,20 +400,29 @@ export function initBundle(cartApi) {
     $('[data-sum-disc]', root).textContent = `−${fmt(t.disc)}`;
     $('[data-sum-gift-row]', root).hidden = !state.gift.on;
     $('[data-sum-gift]', root).textContent = cfg.gift.price ? fmt(cfg.gift.price) : 'Free';
-    $('[data-sum-total]', root).textContent = n ? fmt(t.total) : '—';
+    countTo($('[data-sum-total]', root), n ? t.total : null);
     const was = $('[data-sum-was]', root);
     was.hidden = !(n && t.saved > 0);
     was.textContent = fmt(t.compare + t.gift);
     const saveEl = $('[data-sum-save]', root);
     saveEl.hidden = !(n && t.saved > 0);
-    saveEl.textContent = `You save ${fmt(t.saved)} with this bundle`;
+    saveEl.textContent = `You save ${fmt(t.saved)} with your atelier set`;
+    const paid = Math.max(0, t.compare + t.gift - t.saved);
+    el.split.hidden = !(n && t.saved > 0);
+    if (n && t.saved > 0) {
+      const sp = Math.max(6, Math.round((t.saved / (paid + t.saved)) * 100));
+      $('[data-split-pay]', el.split).style.width = `${100 - sp}%`;
+      $('[data-split-save]', el.split).style.width = `${sp}%`;
+      $('[data-split-save]', el.split).textContent = `${sp}%`;
+    }
+    el.add.classList.toggle('is-shine', !!t.tier && !nt);
 
     // CTA
     const minQty = Math.min(tiers[0]?.qty || 1, c);
     el.add.disabled = n < minQty;
-    el.hint.textContent = n === 0 ? `Add at least ${minQty} item${minQty > 1 ? 's' : ''} to your ${b.name.toLowerCase()}`
-      : n < minQty ? `Add ${minQty - n} more to check out this bundle`
-      : n < c ? `${c - n} slot${c - n > 1 ? 's' : ''} left — keep going or check out now` : 'Your box is complete';
+    el.hint.textContent = n === 0 ? `Choose at least ${minQty} piece${minQty > 1 ? 's' : ''} to begin your ${b.name}`
+      : n < minQty ? `Add ${minQty - n} more to check out this set`
+      : n < c ? `${c - n} place${c - n > 1 ? 's' : ''} left — keep curating or check out now` : 'Your set is complete';
 
     // Gift
     el.giftToggle.checked = state.gift.on;
@@ -408,7 +444,8 @@ export function initBundle(cartApi) {
     // Phone bar
     $('[data-bar-count]', root).textContent = `${n}/${c}`;
     $('[data-bar-pct]', root).textContent = t.tier ? `· ${t.tier.pct}% off` : '';
-    $('[data-bar-total]', root).textContent = n ? fmt(t.total) : 'Start filling your box';
+    const barTotal = $('[data-bar-total]', root);
+    if (n) countTo(barTotal, t.total); else { barTotal.dataset.v = ''; barTotal.textContent = 'Begin your set'; }
     $('[data-bar-slots]', root).replaceChildren(...unitsList.slice(0, 4).map((v) => {
       const rec = variants.get(v);
       const s = document.createElement('span');
@@ -529,7 +566,7 @@ export function initBundle(cartApi) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeSheet();
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && lastUndo && !/input|textarea/i.test(document.activeElement?.tagName || '')) {
-      state.items = lastUndo; lastUndo = null; save(); render(); toast('Box restored');
+      state.items = lastUndo; lastUndo = null; save(); render(); toast('Set restored');
     }
   });
   root.addEventListener('change', (e) => {
@@ -564,6 +601,59 @@ export function initBundle(cartApi) {
     target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
   }));
 
+  /* ---------- feelings, numbers and small delights ---------- */
+  function mood(n, c, t) {
+    if (!n) return 'An empty set, full of possibility';
+    if (n >= c) return 'Complete. Your skin is going to love this.';
+    if (!t.tier) return n === 1 ? 'A beautiful first choice — one more and the savings begin' : 'A lovely start';
+    const best = tiers.filter((x) => x.qty <= c).pop();
+    if (best && t.tier.pct === best.pct) return 'Best price unlocked. Now it is all about you.';
+    return n / c >= 0.5 ? 'Taking shape beautifully — keep going' : 'Savings unlocked — this is getting good';
+  }
+  // How much more the shopper saves by reaching the next tier with the lowest-priced available piece.
+  function extraSaving(nt, n, t) {
+    const cheapest = Math.min(...cfg.products.flatMap((p) => p.variants.filter((v) => v.available).map((v) => v.price)));
+    if (!Number.isFinite(cheapest)) return 0;
+    const sub = t.sub + cheapest * (nt.qty - n);
+    return Math.round((sub * nt.pct) / 100) - t.disc;
+  }
+  // Rolls a money figure from its last value to the new one.
+  function countTo(node, cents) {
+    if (cents == null) { node.dataset.v = ''; node.textContent = '—'; return; }
+    const from = node.dataset.v === '' || node.dataset.v == null ? NaN : Number(node.dataset.v);
+    node.dataset.v = cents;
+    cancelAnimationFrame(node._raf);
+    if (!rendered || reducedMotion() || Number.isNaN(from) || from === cents) { node.textContent = fmt(cents); return; }
+    const start = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - start) / 450);
+      node.textContent = fmt(Math.round(from + (cents - from) * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) node._raf = requestAnimationFrame(step);
+    };
+    node._raf = requestAnimationFrame(step);
+  }
+  // A short sparkle burst around an element when a new tier unlocks.
+  function burst(anchor) {
+    if (reducedMotion() || !anchor.animate) return;
+    const r = anchor.getBoundingClientRect();
+    if (!r.width) return;
+    const colors = ['#6B5BD6', '#A78BFA', '#C4B5FD', '#EDE9FE'];
+    for (let i = 0; i < 14; i++) {
+      const dot = document.createElement('span');
+      const size = 4 + Math.random() * 5;
+      Object.assign(dot.style, { position: 'fixed', left: `${r.left + r.width / 2}px`, top: `${r.top + r.height / 2}px`, width: `${size}px`, height: `${size}px`, borderRadius: i % 3 ? '50%' : '2px', background: colors[i % colors.length], zIndex: 70, pointerEvents: 'none' });
+      document.body.append(dot);
+      const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
+      const dist = 34 + Math.random() * 30;
+      dot.animate([
+        { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist}px)) scale(.3) rotate(${Math.random() * 180}deg)`, opacity: 0 },
+      ], { duration: 700 + Math.random() * 300, easing: 'cubic-bezier(.15,.8,.3,1)' }).onfinish = () => dot.remove();
+    }
+  }
+  // A tiny haptic tap on phones that support it.
+  const buzz = (pattern = 10) => { try { if (!reducedMotion() && matchMedia('(pointer: coarse)').matches) navigator.vibrate?.(pattern); } catch { /* unsupported */ } };
+
   function shuffle(a) { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
 
   const from = load();
@@ -571,6 +661,6 @@ export function initBundle(cartApi) {
   render();
   lastTierPct = totals().tier?.pct || 0;
   applyFilters();
-  if (from === 'link') toast('Shared bundle loaded — make it yours');
-  else if (units() > 0) toast('Welcome back — your bundle is saved');
+  if (from === 'link') toast('A shared atelier set is loaded — make it yours');
+  else if (units() > 0) toast('Welcome back — your atelier set was saved');
 }

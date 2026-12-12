@@ -121,7 +121,7 @@
   @media (min-width: 1024px) { html { font-size: 14px; } }
 }
 
-/* ---------- Bundle builder ---------- */
+/* ---------- Atelier set builder ---------- */
 @layer components {
   .bundle-step[aria-current="step"] { @apply border-primary bg-surface-tint text-heading; }
   .bundle-step[aria-current="step"] .bundle-step-num { @apply bg-primary text-on-primary; }
@@ -148,8 +148,41 @@
   .bundle-slot .bundle-slot-x { @apply absolute top-1 right-1 w-6 h-6 rounded-full bg-white/90 text-heading shadow-soft flex items-center justify-center opacity-0 transition-opacity duration-200; }
   .bundle-slot:hover .bundle-slot-x, .bundle-slot .bundle-slot-x:focus-visible { opacity: 1; }
   @media (hover: none) { .bundle-slot .bundle-slot-x { opacity: 1; } }
-  .bundle-mark { @apply absolute top-1/2 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-outline transition-colors duration-300; }
-  .bundle-mark.is-on { @apply bg-primary; }
+  /* Savings staircase: one column per piece, height = discount at that count. */
+  .bundle-chart { @apply rounded-md bg-surface-soft px-gutter-sm pt-gutter-sm pb-1.5; }
+  .bundle-chart-cols { @apply flex items-end gap-1 h-[76px]; }
+  .bundle-col { @apply relative flex-1 h-full flex flex-col justify-end items-center gap-1 min-w-0; }
+  .bundle-col-bar { @apply relative w-full rounded-t-[6px] rounded-b-[3px] bg-[#DDD6FE]/70 flex justify-center; height: var(--h); transition: height .5s cubic-bezier(.2,.7,0,1), background-color .3s ease; }
+  .bundle-col-bar em { @apply absolute -top-[17px] not-italic font-label text-[10px] leading-[14px] font-semibold text-muted-text tabular-nums whitespace-nowrap; }
+  .bundle-col-n { @apply font-label text-[10px] leading-3 text-muted-text tabular-nums; }
+  .bundle-col.is-on .bundle-col-bar { @apply bg-gradient-to-t from-primary to-[#A78BFA]; animation: col-rise .5s cubic-bezier(.2,.7,0,1.3) both; animation-delay: calc(var(--i) * 30ms); }
+  .bundle-col.is-on .bundle-col-bar em { @apply text-primary; }
+  .bundle-col.is-now .bundle-col-n { @apply text-primary font-semibold; }
+  .bundle-col.is-target .bundle-col-bar { @apply bg-transparent border-2 border-dashed border-primary/60; animation: col-pulse 1.6s ease-in-out infinite; }
+  .bundle-col.is-target .bundle-col-bar em { @apply text-primary; }
+  .bundle-chart-axis { @apply mt-1.5 flex justify-between font-body text-[11px] leading-4 text-muted-text; }
+  /* Ring gauge: share of the best discount reached. */
+  .bundle-ring { @apply relative inline-flex items-center justify-center rounded-full; }
+  .bundle-ring svg { @apply absolute inset-0 w-full h-full -rotate-90; }
+  .bundle-ring-track { fill: none; stroke: #EDE9FE; stroke-width: 4; }
+  .bundle-ring-fill { fill: none; stroke: #6B5BD6; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .7s cubic-bezier(.2,.7,0,1), stroke .3s ease; }
+  .bundle-ring.is-max .bundle-ring-fill { stroke: #A78BFA; filter: drop-shadow(0 0 3px rgba(167,139,250,.7)); }
+  .bundle-ring-label { @apply relative flex flex-col items-center leading-none; }
+  .bundle-ring-label b { @apply font-headline text-[13px] leading-4 font-semibold text-heading tabular-nums; }
+  .bundle-ring-label small { @apply font-label text-[9px] leading-3 uppercase tracking-wider text-muted-text; }
+  .bundle-ring-sm .bundle-ring-label b { @apply text-[12px] leading-[14px]; }
+  .bundle-mood { animation: mood-in .4s ease both; }
+  /* You pay / you save split bar. */
+  .bundle-split-bar { @apply flex h-6 rounded-full overflow-hidden bg-surface-tint font-label text-[11px] leading-6 font-semibold text-on-primary; }
+  .bundle-split-bar > span { transition: width .6s cubic-bezier(.2,.7,0,1); }
+  .bundle-split-bar > span:first-child { @apply bg-heading; }
+  .bundle-split-bar > span:last-child { @apply bg-gradient-to-r from-primary to-[#A78BFA] text-center; }
+  .bundle-split-legend { @apply mt-1 flex justify-between font-body text-[11px] leading-4 text-muted-text; }
+  .bundle-split-legend span { @apply inline-flex items-center gap-1; }
+  .bundle-split-legend i { @apply inline-block w-2 h-2 rounded-full; }
+  /* CTA shine once the best price is reached. */
+  [data-bundle-add].is-shine { position: relative; overflow: hidden; }
+  [data-bundle-add].is-shine::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); transform: translateX(-100%); animation: cta-shine 2.6s ease-in-out infinite; pointer-events: none; }
   [data-tier-bar].is-celebrate { animation: tier-glow 1s ease; }
   .bundle-shake { animation: bundle-shake .45s ease; }
   /* Phone: the summary is a bottom sheet. */
@@ -160,6 +193,10 @@
 }
 @keyframes slot-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes tier-glow { 0%, 100% { box-shadow: none; } 40% { box-shadow: 0 0 0 6px rgba(107, 91, 214, .18); } }
+@keyframes col-rise { from { transform: scaleY(.2); transform-origin: bottom; opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes col-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes mood-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes cta-shine { 0% { transform: translateX(-100%); } 55%, 100% { transform: translateX(100%); } }
 @keyframes bundle-shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -168,7 +205,8 @@
   .hc-card:hover, .cat-tile:hover, .hc-btn:hover { transform: none; }
   .product-card:hover .pc-img, .banner-card:hover .banner-img { transform: none; }
   #site-header, #site-header .hc-head-row, #site-header .hc-tagline, #site-header .hc-collapse { transition: none; }
-  .bundle-slot.is-filled, [data-tier-bar].is-celebrate, .bundle-shake { animation: none; }
+  .bundle-slot.is-filled, [data-tier-bar].is-celebrate, .bundle-shake, .bundle-col-bar, .bundle-mood, [data-bundle-add].is-shine::after { animation: none !important; }
+  .bundle-ring-fill, .bundle-split-bar > span { transition: none; }
   .bundle-summary, .bundle-collapse, .bundle-box { transition: none; }
 }
 

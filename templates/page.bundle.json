@@ -7,9 +7,9 @@
         "own": {
           "type": "box",
           "settings": {
-            "name": "Build your own",
+            "name": "Atelier Six",
             "badge": "Best value",
-            "text": "Up to 6 favourites, biggest savings.",
+            "text": "Six pieces, your full routine at our best price.",
             "slots": 6,
             "icon": "spa"
           }
@@ -17,8 +17,8 @@
         "gift": {
           "type": "box",
           "settings": {
-            "name": "Gift set",
-            "text": "3 picks in our signature gift box.",
+            "name": "Atelier Gift",
+            "text": "Three pieces in our signature box, ready to give.",
             "slots": 3,
             "gift_default": true,
             "icon": "redeem"
@@ -27,8 +27,8 @@
         "duo": {
           "type": "box",
           "settings": {
-            "name": "Duo",
-            "text": "A perfect pair to try.",
+            "name": "Atelier Duo",
+            "text": "A considered pair to begin your ritual.",
             "slots": 2,
             "icon": "favorite"
           }
@@ -39,7 +39,11 @@
         "gift",
         "duo"
       ],
-      "settings": {}
+      "settings": {
+        "eyebrow": "Made to measure",
+        "title": "Deromize Atelier",
+        "text": "Compose your own set, piece by piece. The more you curate, the more you save, finished with a hand-written note if it is a gift."
+      }
     }
   },
   "order": [
