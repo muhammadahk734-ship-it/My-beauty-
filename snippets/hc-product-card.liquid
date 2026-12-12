@@ -1,4 +1,4 @@
-{%- comment -%} Product card. Params: block (home collection block) or prod (any product, e.g. recommendations) {%- endcomment -%}
+{%- comment -%} Product card. Params: block (home collection block) or prod (any product, e.g. recommendations); new_days (optional) shows a 'New' badge on products younger than that many days. {%- endcomment -%}
 {%- liquid
   assign b = block.settings
   assign p = b.product
@@ -14,6 +14,29 @@
   endif
   assign v = p.selected_or_first_available_variant
   assign filter = b.filter | handleize
+  # Category ids: the card's filter id plus the product's type and tags (handleized, with plural forms).
+  if p != blank
+    assign t = p.type | handleize
+    if t != blank
+      assign filter = filter | append: ' ' | append: t | append: ' ' | append: t | append: 's'
+    endif
+    for tag in p.tags
+      assign th = tag | handleize
+      assign filter = filter | append: ' ' | append: th | append: ' ' | append: th | append: 's'
+    endfor
+    assign filter = filter | strip
+  endif
+  assign subtitle = b.subtitle | default: p.metafields.custom.tagline.value
+  assign badge = b.badge
+  if badge == blank and p != blank and new_days > 0
+    assign now_s = 'now' | date: '%s' | times: 1
+    assign created_s = p.created_at | date: '%s' | times: 1
+    assign age_s = now_s | minus: created_s
+    assign max_s = new_days | times: 86400
+    if age_s < max_s
+      assign badge = 'New'
+    endif
+  endif
   if p != blank
     assign price = p.price
     assign compare = p.compare_at_price
@@ -28,7 +51,7 @@
     assign pct = compare | minus: price | times: 100 | divided_by: compare
   endif
   capture search_text
-    echo name | append: ' ' | append: short | append: ' ' | append: b.subtitle | append: ' ' | append: b.concern | append: ' ' | append: b.concern_short | append: ' ' | append: filter | downcase
+    echo name | append: ' ' | append: short | append: ' ' | append: subtitle | append: ' ' | append: p.type | append: ' ' | append: p.vendor | append: ' ' | append: b.concern | append: ' ' | append: b.concern_short | append: ' ' | append: filter | downcase
   endcapture
 -%}
 <article data-reveal data-product="{{ block.id | default: p.id }}" data-category="{{ filter }}" data-search-text="{{ search_text | escape }}" class="product-card hc-card group relative h-full flex flex-col justify-between p-gutter-sm lg:p-gutter-md" {% if block %}{{ block.shopify_attributes }}{% endif %}>
@@ -46,8 +69,8 @@
       {%- endif -%}
       <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-heading/15 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></span>
       <div class="absolute top-3 left-3 z-[2] flex flex-col items-start gap-gutter-xs">
-        {%- if b.badge != blank -%}
-          <span class="rounded-full bg-primary text-on-primary px-gutter-sm py-1 font-label text-[12px] leading-4 uppercase tracking-[0.08em] shadow-soft">{{ b.badge | escape }}</span>
+        {%- if badge != blank -%}
+          <span class="rounded-full bg-primary text-on-primary px-gutter-sm py-1 font-label text-[12px] leading-4 uppercase tracking-[0.08em] shadow-soft">{{ badge | escape }}</span>
         {%- endif -%}
         {%- if show_compare -%}
           <span class="rounded-full bg-surface text-heading px-gutter-sm py-1 font-label text-[12px] leading-4 tabular-nums shadow-soft">{{ pct }}% off</span>
@@ -63,7 +86,7 @@
         <span class="lg:hidden">{{ short | escape }}</span><span class="hidden lg:inline">{{ name | escape }}</span>
         {%- if p != blank -%}</a>{%- endif -%}
       </h3>
-      {%- if b.subtitle != blank -%}<p class="hidden lg:block mt-1 font-body text-body-md text-muted-text">{{ b.subtitle | escape }}</p>{%- endif -%}
+      {%- if subtitle != blank -%}<p class="hidden lg:block mt-1 font-body text-body-md text-muted-text">{{ subtitle | escape }}</p>{%- endif -%}
     </header>
     <div class="flex flex-wrap items-baseline gap-x-gutter-sm gap-y-1 mb-gutter-md">
       <span class="font-headline text-[17px] leading-[24px] lg:text-[19px] text-heading tabular-nums">{{ price | money }}</span>

@@ -1,4 +1,80 @@
-{%- assign s = section.settings -%}
+{%- comment -%}
+  Signature collection. In "auto" mode it lists real products from a collection (or the whole store), newest first,
+  so products added by hand or pushed by an app such as Selfnamed appear on their own. Product-card blocks with a
+  product picked are pinned to the front; demo cards without a product are only shown in "manual" mode.
+  Category chips: chip blocks whose id matches a product's type or tag, plus one chip per product type that no chip
+  block covers. A product's category ids are its type and tags, handleized (plural forms also match: serum → serums).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign auto = true
+  if s.mode == 'manual'
+    assign auto = false
+  endif
+  if s.collection != blank
+    assign source = s.collection.products
+  else
+    assign source = collections.all.products
+  endif
+  if s.sort == 'newest'
+    assign source = source | sort: 'created_at' | reverse
+  endif
+  assign pinned = ','
+  for block in section.blocks
+    if block.type == 'product' and block.settings.product != blank
+      assign pinned = pinned | append: block.settings.product.id | append: ','
+    endif
+  endfor
+  # Category ids of every product that will be shown, for the chips.
+  assign all_tokens = ','
+  assign auto_types = ''
+  assign shown = 0
+  for block in section.blocks
+    if block.type == 'product' and block.settings.product != blank
+      assign p = block.settings.product
+      assign all_tokens = all_tokens | append: block.settings.filter | handleize | append: ','
+      assign t = p.type | handleize
+      if t != blank
+        assign all_tokens = all_tokens | append: t | append: ',' | append: t | append: 's,'
+      endif
+      for tag in p.tags
+        assign th = tag | handleize
+        assign all_tokens = all_tokens | append: th | append: ',' | append: th | append: 's,'
+      endfor
+    endif
+  endfor
+  if auto
+    for p in source
+      assign key = ',' | append: p.id | append: ','
+      if pinned contains key
+        continue
+      endif
+      if shown >= s.limit
+        break
+      endif
+      assign shown = shown | plus: 1
+      assign t = p.type | handleize
+      if t != blank
+        assign all_tokens = all_tokens | append: t | append: ',' | append: t | append: 's,'
+        assign tkey = '|' | append: p.type | append: '|'
+        assign probe = '|' | append: auto_types
+        unless probe contains tkey
+          assign auto_types = auto_types | append: p.type | append: '|'
+        endunless
+      endif
+      for tag in p.tags
+        assign th = tag | handleize
+        assign all_tokens = all_tokens | append: th | append: ',' | append: th | append: 's,'
+      endfor
+    endfor
+  endif
+  assign chip_ids = ','
+  for block in section.blocks
+    if block.type == 'filter'
+      assign chip_ids = chip_ids | append: block.settings.id | handleize | append: ','
+    endif
+  endfor
+-%}
 <section id="collection" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg scroll-mt-header">
   <div class="flex flex-col lg:flex-row lg:flex-wrap lg:items-end lg:justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-lg lg:mb-[37px]" data-reveal>
     <div>
@@ -10,21 +86,53 @@
         <span class="lg:hidden">{{ s.all_chip_mobile | default: s.all_chip | escape }}</span><span class="hidden lg:inline">{{ s.all_chip | escape }}</span>
       </button>
       {%- for block in section.blocks -%}
-        {%- if block.type == 'filter' -%}
+        {%- assign cid = block.settings.id | handleize -%}
+        {%- assign ckey = ',' | append: cid | append: ',' -%}
+        {%- if block.type == 'filter' and auto and s.hide_empty_chips and all_tokens contains ckey -%}
+          {%- assign show_chip = true -%}
+        {%- elsif block.type == 'filter' and auto and s.hide_empty_chips -%}
+          {%- assign show_chip = false -%}
+        {%- else -%}
+          {%- assign show_chip = true -%}
+        {%- endif -%}
+        {%- if block.type == 'filter' and show_chip -%}
           <button type="button" data-filter="{{ block.settings.id | handleize }}" aria-pressed="false" class="filter-chip shrink-0 inline-flex items-center justify-center rounded-full min-h-[44px] px-gutter-lg font-label text-label-lg" {{ block.shopify_attributes }}>
             <span class="lg:hidden">{{ block.settings.label_mobile | default: block.settings.label | escape }}</span><span class="hidden lg:inline">{{ block.settings.label | escape }}</span>
           </button>
         {%- endif -%}
       {%- endfor -%}
+      {%- if auto and s.auto_chips -%}
+        {%- assign types = auto_types | split: '|' -%}
+        {%- for type in types -%}
+          {%- assign tid = type | handleize -%}
+          {%- assign k1 = ',' | append: tid | append: ',' -%}
+          {%- assign k2 = ',' | append: tid | append: 's,' -%}
+          {%- unless chip_ids contains k1 or chip_ids contains k2 -%}
+            <button type="button" data-filter="{{ tid }}" aria-pressed="false" class="filter-chip shrink-0 inline-flex items-center justify-center rounded-full min-h-[44px] px-gutter-lg font-label text-label-lg">{{ type | capitalize | escape }}</button>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
     </div>
   </div>
   <p data-results-status class="sr-only" aria-live="polite"></p>
   <div data-product-grid class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch" data-reveal-stagger>
     {%- for block in section.blocks -%}
       {%- if block.type == 'product' -%}
-        {% render 'hc-product-card', block: block %}
+        {%- if auto == false or block.settings.product != blank -%}
+          {% render 'hc-product-card', block: block, new_days: s.new_days %}
+        {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
+    {%- if auto -%}
+      {%- assign count = 0 -%}
+      {%- for p in source -%}
+        {%- assign key = ',' | append: p.id | append: ',' -%}
+        {%- if pinned contains key -%}{%- continue -%}{%- endif -%}
+        {%- if count >= s.limit -%}{%- break -%}{%- endif -%}
+        {%- assign count = count | plus: 1 -%}
+        {% render 'hc-product-card', prod: p, new_days: s.new_days %}
+      {%- endfor -%}
+    {%- endif -%}
   </div>
   <div data-empty hidden class="rounded-lg bg-product-card border border-card-border p-gutter-xl lg:p-[44px] text-center">
     <span class="mx-auto mb-gutter-md w-16 h-16 rounded-full bg-surface-tint text-lid-accent flex items-center justify-center">{% render 'hc-icon', name: 'search', class: 'w-8 h-8' %}</span>
@@ -39,6 +147,20 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Most Loved" },
     { "type": "text", "id": "title", "label": "Heading", "default": "Signature Collection" },
+    { "type": "header", "content": "Products" },
+    { "type": "select", "id": "mode", "label": "Products to show", "default": "auto", "options": [
+      { "value": "auto", "label": "Automatic (new products appear on their own)" },
+      { "value": "manual", "label": "Manual (only the product cards below)" } ] },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Automatic mode. Empty = all products in the store." },
+    { "type": "select", "id": "sort", "label": "Order", "default": "newest", "options": [
+      { "value": "newest", "label": "Newest first" },
+      { "value": "collection", "label": "Collection's own order" } ] },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 4, "max": 24, "step": 1, "default": 8 },
+    { "type": "range", "id": "new_days", "label": "Show a 'New' badge for (days)", "min": 0, "max": 90, "step": 1, "unit": "d", "default": 30, "info": "0 turns the badge off." },
+    { "type": "paragraph", "content": "Product cards with a product picked are pinned to the front. Cards without a product are demo cards and only show in manual mode." },
+    { "type": "header", "content": "Filter chips" },
+    { "type": "checkbox", "id": "auto_chips", "label": "Add a chip for each product type", "default": true, "info": "Automatic mode. Uses the Product type field, e.g. Serum." },
+    { "type": "checkbox", "id": "hide_empty_chips", "label": "Hide chips with no products", "default": true },
     { "type": "text", "id": "all_chip", "label": "'All' filter label", "default": "All Rituals" },
     { "type": "text", "id": "all_chip_mobile", "label": "'All' filter label (phone)", "default": "All" },
     { "type": "text", "id": "empty_text", "label": "No results heading", "default": "No products found" },

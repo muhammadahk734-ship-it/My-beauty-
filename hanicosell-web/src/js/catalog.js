@@ -19,7 +19,8 @@ export function initCatalog(headerHeight) {
     const words = norm(query).split(/\s+/).filter(Boolean);
     let shown = 0;
     cards.forEach((c) => {
-      const okCat = category === 'all' || c.dataset.category === category;
+      // A card can belong to several categories (its filter id, product type and tags), space-separated.
+      const okCat = category === 'all' || c.dataset.category.split(' ').includes(category);
       const okSearch = words.every((w) => c.dataset.searchText.includes(w));
       const show = okCat && okSearch;
       c.hidden = !show;
