@@ -13,7 +13,7 @@
   {% render 'hc-icon', name: 'search', class: 'w-5 h-5 text-muted-text absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-state-change group-focus-within:text-primary' %}
   <input id="IDX" data-search type="search" autocomplete="off" placeholder="{{ section.settings.search_placeholder | escape }}" class="w-full h-12 rounded-full bg-product-card border border-card-border pl-12 pr-gutter-md font-body text-body-md text-body-text placeholder:text-muted-text transition-[box-shadow,border-color] duration-300 focus:border-primary focus:ring-0 focus:shadow-ring">
 {%- endcapture -%}
-<header id="site-header" class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-card-border">
+<header id="site-header" class="relative z-40 bg-surface/80 backdrop-blur-md border-b border-card-border">
   <div class="hidden lg:block">
     <div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-md grid grid-cols-12 items-center gap-gutter-md">
       <div class="col-span-4">

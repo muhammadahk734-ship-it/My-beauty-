@@ -115,6 +115,3 @@
   .product-card:hover .pc-img, .banner-card:hover .banner-img { transform: none; }
 }
 
-/* Outside @layer so Tailwind keeps it (Shopify adds this wrapper class, not our templates).
-   The header's own `sticky` only spans its section wrapper, so the wrapper is what sticks. */
-.shopify-section:has(> #site-header) { position: sticky; top: 0; z-index: 40; }
