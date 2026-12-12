@@ -4,7 +4,218 @@
   assign media_count = product.media.size
   assign tagline = product.metafields.custom.tagline.value
   assign short_desc = product.metafields.custom.short_description.value
-  assign eyebrow = product.type | default: product.vendor
+  # ---------- Product facts ----------
+  # Tags: Selfnamed style "Value (Group)" (Skin type, Concern, Active ingredients, Claims, Type; Business type and
+  # Salon Types are supplier-only and hidden), "skin-type:dry" tags, "chip:Text" highlight tags, and plain
+  # capitalised tags such as "Smooths" (highlights). Lists are kept as "|a|b|" strings.
+  assign f_skin = '|'
+  assign f_concern = '|'
+  assign f_active = '|'
+  assign f_claims = '|'
+  assign f_high = '|'
+  assign f_type = ''
+  for tag in product.tags
+    assign tl = tag | downcase
+    assign val = ''
+    assign grp = ''
+    if tag contains '(' and tag contains ')'
+      assign grp = tag | split: '(' | last | remove: ')' | strip | downcase
+      assign val = tag | split: '(' | first | strip
+    elsif tl contains 'skin-type:'
+      assign grp = 'skin type'
+      assign val = tag | split: ':' | last | replace: '-', ' ' | strip | capitalize
+    elsif tl contains 'chip:'
+      assign grp = 'highlight'
+      assign val = tag | remove_first: 'chip:' | remove_first: 'Chip:' | strip
+    elsif tag contains ':' or tl == 'hc-launch' or tl == 'no-new-badge'
+      assign grp = ''
+    else
+      assign first = tag | slice: 0
+      assign first_up = first | upcase
+      assign first_low = first | downcase
+      if first == first_up and first_up != first_low
+        assign grp = 'highlight'
+        assign val = tag | strip
+      endif
+    endif
+    if val == blank
+      continue
+    endif
+    assign key = '|' | append: val | append: '|'
+    case grp
+      when 'skin type'
+        unless f_skin contains key
+          assign f_skin = f_skin | append: val | append: '|'
+        endunless
+      when 'concern'
+        unless f_concern contains key
+          assign f_concern = f_concern | append: val | append: '|'
+        endunless
+      when 'active ingredients', 'active ingredient', 'actives'
+        unless f_active contains key
+          assign f_active = f_active | append: val | append: '|'
+        endunless
+      when 'claims', 'claim'
+        unless f_claims contains key
+          assign f_claims = f_claims | append: val | append: '|'
+        endunless
+      when 'type'
+        if f_type == blank
+          assign f_type = val
+        endif
+      when 'highlight'
+        unless f_high contains key
+          assign f_high = f_high | append: val | append: '|'
+        endunless
+    endcase
+  endfor
+  # Shopify's own category fields (Products > Category metafields), when filled.
+  for group in (1..3)
+    case group
+      when 1
+        assign refs = product.metafields.shopify['suitable-for-skin-type'].value
+      when 2
+        assign refs = product.metafields.shopify['active-ingredient'].value
+      when 3
+        assign refs = product.metafields.shopify['skin-care-features'].value
+    endcase
+    for r in refs
+      assign val = r.label | default: r.name
+      if val == blank
+        continue
+      endif
+      assign key = '|' | append: val | append: '|'
+      case group
+        when 1
+          unless f_skin contains key
+            assign f_skin = f_skin | append: val | append: '|'
+          endunless
+        when 2
+          unless f_active contains key
+            assign f_active = f_active | append: val | append: '|'
+          endunless
+        when 3
+          unless f_high contains key
+            assign f_high = f_high | append: val | append: '|'
+          endunless
+      endcase
+    endfor
+  endfor
+  for t in product.metafields.custom.skin_type.value
+    assign key = '|' | append: t | append: '|'
+    unless f_skin contains key
+      assign f_skin = f_skin | append: t | append: '|'
+    endunless
+  endfor
+  assign skin_list = f_skin | remove_first: '|' | split: '|'
+  assign concern_list = f_concern | remove_first: '|' | split: '|'
+  assign active_list = f_active | remove_first: '|' | split: '|'
+  assign claims_list = f_claims | remove_first: '|' | split: '|'
+  assign high_list = f_high | remove_first: '|' | split: '|'
+
+  # Eyebrow: product type, else the Selfnamed "(Type)" tag, else the vendor (never the supplier's name).
+  assign vendor_l = product.vendor | downcase
+  assign eyebrow = product.type | default: f_type
+  if eyebrow == blank and vendor_l != 'selfnamed' and vendor_l != 'hanicosell'
+    assign eyebrow = product.vendor
+  endif
+
+  # ---------- Description ----------
+  # HTML descriptions are split at their headings (h2/h3): the text before the first heading is the description,
+  # each heading becomes its own accordion row. Plain-text descriptions from Selfnamed are split into the product
+  # description (after "Description:", skipping the supplier's sales intro), key ingredients and the INCI list.
+  assign d = product.description
+  assign d_html = false
+  if d contains '<p' or d contains '<h' or d contains '<ul' or d contains '<div' or d contains '<br'
+    assign d_html = true
+  endif
+  assign desc_main = ''
+  assign desc_sections = ''
+  assign d_keys = '|'
+  assign d_inci = ''
+  assign d_notes = ''
+  if d_html
+    assign d2 = d | replace: '<h2', '<h3' | replace: '</h2>', '</h3>'
+    assign desc_sections = d2 | split: '<h3'
+    assign desc_main = desc_sections.first
+  elsif d != blank
+    assign lines = d | newline_to_br | split: '<br />'
+    assign has_label = false
+    if d contains 'escription:'
+      assign has_label = true
+    endif
+    assign phase = 'pre'
+    assign capturing = false
+    assign paras = ''
+    assign post = ''
+    for line in lines
+      assign l = line | strip
+      if l == blank
+        continue
+      endif
+      if phase == 'pre'
+        if l contains '(Skin type)' or l contains '(Concern)' or l contains '(Business type)' or l contains '(Claims)' or l contains '(Type)'
+          assign phase = 'post'
+          continue
+        endif
+        if has_label
+          if l contains 'escription:'
+            assign capturing = true
+            assign l_split = l | split: 'escription:'
+            assign rest = ''
+            if l_split.size > 1
+              assign rest = l_split[1] | strip
+            endif
+            if rest != blank
+              assign paras = paras | append: rest | append: '¦'
+            endif
+            continue
+          endif
+          if capturing
+            assign paras = paras | append: l | append: '¦'
+          endif
+        else
+          assign paras = paras | append: l | append: '¦'
+        endif
+      else
+        assign first = l | slice: 0
+        if first == '➀' or first == '➁' or first == '➂' or first == '➃' or first == '①' or first == '②' or first == '③' or first == '*'
+          assign d_notes = d_notes | append: l | append: '¦'
+        else
+          assign post = post | append: l | append: '¦'
+        endif
+      endif
+    endfor
+    assign para_list = paras | split: '¦'
+    for para in para_list
+      assign desc_main = desc_main | append: '<p>' | append: para | append: '</p>'
+    endfor
+    # INCI = the last comma list after the tag line; the other lines are key ingredients.
+    assign post_lines = post | split: '¦'
+    for l in post_lines reversed
+      assign n = l | split: ',' | size
+      if n > 4
+        assign d_inci = l
+        break
+      endif
+    endfor
+    for l in post_lines
+      if l == d_inci
+        continue
+      endif
+      assign l_parts = l | split: ','
+      for k in l_parts
+        assign kk = k | strip
+        assign key = '|' | append: kk | append: '|'
+        if kk != blank
+          unless d_keys contains key
+            assign d_keys = d_keys | append: kk | append: '|'
+          endunless
+        endif
+      endfor
+    endfor
+  endif
+  assign key_list = d_keys | remove_first: '|' | split: '|'
   assign show_compare = false
   if current.compare_at_price > current.price
     assign show_compare = true
@@ -95,6 +306,13 @@
         <h1 class="font-display text-display-lg-mobile lg:text-[38px] lg:leading-[48px] text-heading text-balance">{{ product.title | escape }}</h1>
         {%- if tagline != blank -%}<p class="mt-gutter-sm font-headline font-medium text-[18px] leading-[24px] text-primary">{{ tagline | escape }}</p>{%- endif -%}
         {%- if product.metafields.judgeme.badge != blank -%}<div class="mt-gutter-sm text-star-rating">{{ product.metafields.judgeme.badge }}</div>{%- endif -%}
+        {%- if claims_list.size > 0 -%}
+          <ul class="mt-gutter-sm flex flex-wrap gap-gutter-xs" aria-label="Product claims">
+            {%- for c in claims_list -%}
+              <li class="inline-flex items-center gap-1 rounded-full bg-surface-tint px-gutter-sm py-1 font-label text-label-sm text-primary">{% render 'hc-icon', name: 'eco', class: 'w-4 h-4' %}{{ c | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
       </div>
 
       <div class="hero-in flex flex-wrap items-center gap-gutter-sm" style="--d:2" data-price-wrap aria-live="polite">
@@ -163,11 +381,23 @@
         {%- endif -%}
       </ul>
 
-      {%- if product.metafields.custom.skin_type.value != blank -%}
-        <div class="flex flex-wrap items-center gap-gutter-xs">
-          <span class="font-label text-label-sm uppercase text-muted-text mr-gutter-xs">Skin type</span>
-          {%- for t in product.metafields.custom.skin_type.value -%}
-            <span class="rounded-full bg-surface border border-outline/50 px-gutter-md py-1 font-label text-label-sm text-heading">{{ t | escape }}</span>
+      {%- if skin_list.size > 0 or concern_list.size > 0 or active_list.size > 0 or high_list.size > 0 -%}
+        <div class="pdp-profile rounded-lg border border-card-border bg-surface p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+          {%- for row in (1..4) -%}
+            {%- case row -%}
+              {%- when 1 -%}{%- assign items = skin_list -%}{%- assign label = 'Skin type' -%}{%- assign icon = 'face' -%}
+              {%- when 2 -%}{%- assign items = concern_list -%}{%- assign label = 'Targets' -%}{%- assign icon = 'self_care' -%}
+              {%- when 3 -%}{%- assign items = active_list -%}{%- assign label = 'Key actives' -%}{%- assign icon = 'science' -%}
+              {%- when 4 -%}{%- assign items = high_list -%}{%- assign label = 'Highlights' -%}{%- assign icon = 'sparkle' -%}
+            {%- endcase -%}
+            {%- if items.size > 0 -%}
+              <div class="flex flex-col sm:flex-row sm:items-start gap-gutter-xs sm:gap-gutter-md">
+                <span class="sm:w-[118px] shrink-0 inline-flex items-center gap-gutter-xs pt-1 font-label text-label-sm uppercase tracking-[0.1em] text-muted-text">{% render 'hc-icon', name: icon, class: 'w-4 h-4 text-primary' %}{{ label }}</span>
+                <ul class="flex flex-wrap gap-gutter-xs" aria-label="{{ label }}">
+                  {%- for t in items -%}<li class="rounded-full bg-surface-soft border border-card-border px-gutter-md py-1 font-label text-label-sm text-heading">{{ t | escape }}</li>{%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
           {%- endfor -%}
         </div>
       {%- endif -%}
@@ -179,9 +409,44 @@
             assign body = ''
             case b.source
               when 'description'
-                assign body = product.description
+                assign body = desc_main
+                if body == blank and d_html == false
+                  assign body = d
+                endif
+              when 'desc_sections'
+                assign body = ''
               when 'custom'
                 assign body = b.content
+              when 'key_ingredients'
+                assign mf = product.metafields.custom.key_ingredients.value
+                if mf != blank
+                  assign body = mf | escape | newline_to_br
+                elsif key_list.size > 0
+                  capture body
+                    echo '<ul class="pdp-chips">'
+                    for k in key_list
+                      echo '<li>' | append: k | append: '</li>'
+                    endfor
+                    echo '</ul>'
+                  endcapture
+                endif
+              when 'ingredients_full'
+                assign mf = product.metafields.custom.ingredients_full.value
+                if mf != blank
+                  assign body = mf | escape | newline_to_br
+                elsif d_inci != blank
+                  capture body
+                    echo '<p class="pdp-inci">' | append: d_inci | append: '</p>'
+                    if d_notes != blank
+                      echo '<ul class="pdp-notes">'
+                      assign note_list = d_notes | split: '¦'
+                      for n in note_list
+                        echo '<li>' | append: n | append: '</li>'
+                      endfor
+                      echo '</ul>'
+                    endif
+                  endcapture
+                endif
               else
                 assign mf = product.metafields.custom[b.source].value
                 if mf != blank
@@ -189,7 +454,42 @@
                 endif
             endcase
           -%}
-          {%- if body != blank -%}
+          {%- if b.source == 'desc_sections' -%}
+            {%- for part in desc_sections offset: 1 -%}
+              {%- assign head = part | split: '</h3>' | first | split: '>' | last | strip_html | strip -%}
+              {%- assign sec_body = part | split: '</h3>' | last -%}
+              {%- liquid
+                assign head_l = head | downcase
+                assign covered = false
+                if head_l contains 'benefit' and product.metafields.custom.benefits.value != blank
+                  assign covered = true
+                elsif head_l contains 'specification' and product.metafields.custom.specs.value != blank
+                  assign covered = true
+                elsif head_l contains 'feature' and product.metafields.custom.features.value != blank
+                  assign covered = true
+                elsif head_l contains 'how to use' and product.metafields.custom.how_to_use.value != blank
+                  assign covered = true
+                elsif head_l contains 'in the box' or head_l contains 'package contents' or head_l contains 'what you get'
+                  if product.metafields.custom.in_the_box.value != blank
+                    assign covered = true
+                  endif
+                elsif head_l contains 'ingredient' and product.metafields.custom.ingredients_full.value != blank
+                  unless head_l contains 'key'
+                    assign covered = true
+                  endunless
+                endif
+              -%}
+              {%- if head != blank and sec_body != blank and covered == false -%}
+                <details class="hc-acc group border-b border-card-border">
+                  <summary class="flex items-center justify-between gap-gutter-md min-h-[55px] cursor-pointer list-none [&::-webkit-details-marker]:hidden font-headline text-[17px] leading-[26px] text-heading transition-colors duration-state-change hover:text-primary">
+                    {{ head | escape }}
+                    <span class="w-10 h-10 shrink-0 rounded-full bg-surface-soft flex items-center justify-center transition-all duration-300 group-open:rotate-45 group-open:bg-primary group-open:text-on-primary">{% render 'hc-icon', name: 'add', class: 'w-5 h-5' %}</span>
+                  </summary>
+                  <div class="hc-rte break-words pb-gutter-lg font-body text-body-lg text-body-text">{{ sec_body }}</div>
+                </details>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- elsif body != blank -%}
             <details class="hc-acc group border-b border-card-border" {% if b.open %}open{% endif %} {{ block.shopify_attributes }}>
               <summary class="flex items-center justify-between gap-gutter-md min-h-[55px] cursor-pointer list-none [&::-webkit-details-marker]:hidden font-headline text-[17px] leading-[26px] text-heading transition-colors duration-state-change hover:text-primary">
                 {{ b.title | escape }}
@@ -244,10 +544,12 @@
         { "type": "text", "id": "title", "label": "Heading", "default": "Description" },
         { "type": "select", "id": "source", "label": "Content", "default": "description", "options": [
           { "value": "description", "label": "Product description" },
+          { "value": "desc_sections", "label": "Description headings (one row each)" },
+          { "value": "key_ingredients", "label": "Key ingredients (auto)" },
           { "value": "benefits", "label": "Metafield: custom.benefits" },
           { "value": "features", "label": "Metafield: custom.features" },
           { "value": "how_to_use", "label": "Metafield: custom.how_to_use" },
-          { "value": "ingredients_full", "label": "Metafield: custom.ingredients_full" },
+          { "value": "ingredients_full", "label": "Full ingredients / INCI (auto)" },
           { "value": "specs", "label": "Metafield: custom.specs" },
           { "value": "in_the_box", "label": "Metafield: custom.in_the_box" },
           { "value": "custom", "label": "Custom text below" } ] },

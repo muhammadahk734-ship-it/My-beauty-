@@ -121,6 +121,15 @@
   @media (min-width: 1024px) { html { font-size: 14px; } }
 }
 
+/* ---------- Product details: key ingredient chips and INCI footnotes ---------- */
+@layer components {
+  .hc-rte .pdp-chips { @apply flex flex-wrap gap-gutter-xs list-none p-0 m-0; }
+  .hc-rte .pdp-chips li { @apply m-0 rounded-full bg-surface-soft border border-card-border px-gutter-md py-1 font-label text-label-sm text-heading; }
+  .hc-rte .pdp-notes { @apply mt-gutter-sm list-none p-0 font-body text-[13px] leading-[19px] text-muted-text; }
+  .hc-rte .pdp-notes li { @apply m-0; }
+  .hc-rte .pdp-inci { @apply text-[15px] leading-[25px]; }
+}
+
 /* ---------- Atelier set builder ---------- */
 @layer components {
   .bundle-step[aria-current="step"] { @apply border-primary bg-surface-tint text-heading; }

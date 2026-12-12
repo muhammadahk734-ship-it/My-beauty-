@@ -40,7 +40,7 @@
         "ingr": {
           "type": "accordion",
           "settings": {
-            "title": "Ingredients",
+            "title": "Full ingredients (INCI)",
             "source": "ingredients_full",
             "open": false
           }
@@ -60,14 +60,32 @@
             "source": "in_the_box",
             "open": false
           }
+        },
+        "sections": {
+          "type": "accordion",
+          "settings": {
+            "title": "Details",
+            "source": "desc_sections",
+            "open": false
+          }
+        },
+        "keys": {
+          "type": "accordion",
+          "settings": {
+            "title": "Key ingredients",
+            "source": "key_ingredients",
+            "open": false
+          }
         }
       },
       "block_order": [
         "desc",
+        "sections",
+        "keys",
         "benefits",
-        "features",
         "how",
         "ingr",
+        "features",
         "specs",
         "box"
       ]
