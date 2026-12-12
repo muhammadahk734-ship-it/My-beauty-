@@ -83,6 +83,8 @@ function initVariants(section, formatMoney, gallery) {
     }
     idInput.value = variant.id;
     atc.disabled = !variant.available;
+    const delivery = $('[data-delivery]', section);
+    if (delivery) delivery.hidden = !variant.available;
     atcLabel.textContent = variant.available ? 'Add to Cart' : 'Sold out';
     if (stickyBtn) { stickyBtn.disabled = !variant.available; stickyBtn.textContent = atcLabel.textContent; }
     $('[data-price]', section).textContent = formatMoney(variant.price);

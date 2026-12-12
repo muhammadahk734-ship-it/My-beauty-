@@ -130,6 +130,21 @@
   .hc-rte .pdp-inci { @apply text-[15px] leading-[25px]; }
 }
 
+/* ---------- Estimated delivery box (product page) ---------- */
+@layer components {
+  .pdp-delivery { @apply relative rounded-lg border border-card-border bg-white p-gutter-md lg:p-gutter-lg shadow-soft; }
+  .pdp-delivery-icon { @apply w-11 h-11 shrink-0 rounded-full bg-surface-tint text-primary flex items-center justify-center; }
+  .pdp-delivery-steps { @apply relative mt-gutter-md grid grid-cols-3 text-center; }
+  .pdp-delivery-steps::before { content: ''; @apply absolute top-4 left-[16.66%] right-[16.66%] h-0.5 rounded-full bg-gradient-to-r from-primary via-[#A78BFA] to-[#DDD6FE]; }
+  .pdp-delivery-steps li { @apply relative flex flex-col items-center gap-1 min-w-0; }
+  .pdp-delivery-dot { @apply relative w-8 h-8 rounded-full bg-white border-2 border-primary text-primary flex items-center justify-center; }
+  .pdp-delivery-steps li:first-child .pdp-delivery-dot { @apply bg-primary text-on-primary; }
+  .pdp-delivery-label { @apply font-label text-label-sm text-heading; }
+  .pdp-delivery-date { @apply font-body text-[12px] leading-4 text-muted-text tabular-nums; }
+  .pdp-delivery [data-delivery-range] { transition: opacity .3s ease; }
+  .pdp-delivery:not(.is-ready) [data-delivery-range] { opacity: .6; }
+}
+
 /* ---------- Atelier set builder ---------- */
 @layer components {
   .bundle-step[aria-current="step"] { @apply border-primary bg-surface-tint text-heading; }

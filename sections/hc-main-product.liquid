@@ -363,6 +363,67 @@
         <p data-form-error class="font-body text-body-md text-error" role="alert" hidden></p>
       {%- endform -%}
 
+      {%- comment -%} Estimated delivery: dates are worked out in src/shopify/delivery.js; the text below is the no-script fallback. {%- endcomment -%}
+      {%- if s.show_delivery -%}
+        {%- liquid
+          assign dmin = s.delivery_min
+          assign dmax = s.delivery_max
+          # Per-product override from the "delivery estimate" field, e.g. "5 To 7", "5-7" or "6 days".
+          assign est = product.metafields.custom.delivery_estimate.value | downcase
+          if est != blank
+            assign nums = est | replace: 'to', ' ' | replace: '-', ' ' | replace: '–', ' ' | replace: 'business', ' ' | replace: 'days', ' ' | replace: 'day', ' ' | split: ' '
+            assign found = ''
+            for n in nums
+              assign v = n | strip | plus: 0
+              assign vs = v | append: ''
+              if vs == n and v > 0
+                assign found = found | append: v | append: ','
+              endif
+            endfor
+            assign found = found | split: ','
+            if found.size > 0
+              assign dmin = found.first | plus: 0
+              assign dmax = found.last | plus: 0
+            endif
+          endif
+          if dmax < dmin
+            assign dmax = dmin
+          endif
+          assign z = 'now' | date: '%z'
+          assign zs = z | slice: 0
+          assign zh = z | slice: 1, 2 | plus: 0
+          assign zm = z | slice: 3, 2 | plus: 0
+          assign offset = zh | times: 60 | plus: zm
+          if zs == '-'
+            assign offset = 0 | minus: offset
+          endif
+          capture cutoff
+            if s.delivery_countdown
+              echo s.delivery_cutoff
+            endif
+          endcapture
+        -%}
+        <div data-delivery class="pdp-delivery hero-in" style="--d:4"
+          data-min="{{ dmin }}" data-max="{{ dmax }}" data-processing="{{ s.delivery_processing }}"
+          data-cutoff="{{ cutoff | strip }}" data-offset="{{ offset }}" data-skip="{{ s.delivery_skip }}"
+          data-holidays="{{ s.delivery_holidays | escape }}"{% unless current.available %} hidden{% endunless %}>
+          <div class="flex items-start gap-gutter-md">
+            <span class="pdp-delivery-icon">{% render 'hc-icon', name: 'local_shipping', class: 'w-5 h-5' %}</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-label text-label-sm uppercase tracking-[0.12em] text-muted-text">{{ s.delivery_title | escape }}</p>
+              <p class="mt-0.5 font-headline text-[18px] leading-[26px] font-semibold text-heading" aria-live="polite"><span data-delivery-range>{{ dmin }}–{{ dmax }} business days</span></p>
+              <p data-delivery-timer hidden class="mt-1 font-body text-body-md text-body-text">Order within <b data-delivery-left class="text-primary tabular-nums"></b> to get it by <b data-delivery-by></b></p>
+            </div>
+          </div>
+          <ol class="pdp-delivery-steps" aria-label="Delivery timeline">
+            <li><span class="pdp-delivery-dot">{% render 'hc-icon', name: 'shopping_bag', class: 'w-4 h-4' %}</span><span class="pdp-delivery-label">Ordered</span><span data-delivery-step="ordered" class="pdp-delivery-date">Today</span></li>
+            <li><span class="pdp-delivery-dot">{% render 'hc-icon', name: 'redeem', class: 'w-4 h-4' %}</span><span class="pdp-delivery-label">Ships</span><span data-delivery-step="ships" class="pdp-delivery-date">{% if s.delivery_processing == 0 %}Today{% else %}In {{ s.delivery_processing }} day{% if s.delivery_processing > 1 %}s{% endif %}{% endif %}</span></li>
+            <li><span class="pdp-delivery-dot">{% render 'hc-icon', name: 'verified', class: 'w-4 h-4' %}</span><span class="pdp-delivery-label">Delivered</span><span data-delivery-step="arrives" class="pdp-delivery-date">{{ dmin }}–{{ dmax }} days</span></li>
+          </ol>
+          {%- if s.delivery_note != blank -%}<p class="mt-gutter-sm font-body text-[13px] leading-[18px] text-muted-text">{{ s.delivery_note | escape }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
+
       {%- assign threshold = settings.hc_free_shipping_threshold | default: 0 -%}
       <ul class="hero-in flex flex-col gap-gutter-md rounded-lg bg-gradient-to-br from-surface-soft to-offer-banner/60 border border-card-border p-gutter-lg" style="--d:4">
         {%- if threshold > 0 -%}
@@ -534,6 +595,21 @@
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "default": true },
     { "type": "text", "id": "shipping_note", "label": "Shipping note", "info": "{threshold} = free-shipping amount from theme settings.", "default": "Free express shipping on orders over {threshold}" },
     { "type": "text", "id": "code_note", "label": "Discount note", "info": "{percent} and {code} come from theme settings.", "default": "{percent}% off your first order with" },
+    { "type": "header", "content": "Estimated delivery" },
+    { "type": "checkbox", "id": "show_delivery", "label": "Show estimated delivery", "default": true },
+    { "type": "text", "id": "delivery_title", "label": "Heading", "default": "Estimated delivery" },
+    { "type": "range", "id": "delivery_min", "label": "Delivery from (business days)", "min": 0, "max": 30, "step": 1, "default": 5 },
+    { "type": "range", "id": "delivery_max", "label": "Delivery up to (business days)", "min": 0, "max": 45, "step": 1, "default": 7, "info": "Counted from the order. A product's own delivery estimate field (e.g. 5 To 7) overrides these." },
+    { "type": "range", "id": "delivery_processing", "label": "Ships within (business days)", "min": 0, "max": 10, "step": 1, "default": 1 },
+    { "type": "checkbox", "id": "delivery_countdown", "label": "Show order cut-off countdown", "default": true },
+    { "type": "range", "id": "delivery_cutoff", "label": "Daily order cut-off (store time, hour)", "min": 0, "max": 23, "step": 1, "default": 14, "info": "Orders after this hour count from the next business day. 14 = 2 pm." },
+    { "type": "select", "id": "delivery_skip", "label": "Days with no shipping", "default": "0,6", "options": [
+      { "value": "0,6", "label": "Saturday and Sunday" },
+      { "value": "0", "label": "Sunday" },
+      { "value": "5,6", "label": "Friday and Saturday" },
+      { "value": "", "label": "None" } ] },
+    { "type": "text", "id": "delivery_holidays", "label": "Holidays (no shipping)", "info": "Dates as YYYY-MM-DD, separated by commas, e.g. 2026-12-25, 2027-01-01" },
+    { "type": "text", "id": "delivery_note", "label": "Small print", "default": "Business days. Times can vary by location and carrier." },
     { "type": "text", "id": "returns_note", "label": "Returns note", "default": "Shipping & returns information" },
     { "type": "text", "id": "returns_link", "label": "Returns link", "default": "/pages/shipping-and-returns" }
   ],

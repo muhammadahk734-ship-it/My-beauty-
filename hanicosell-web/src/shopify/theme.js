@@ -7,6 +7,7 @@ import { initVideoCards } from './videos.js';
 import { initProduct } from './product.js';
 import { initEffects } from './effects.js';
 import { initBundle } from './bundle.js';
+import { initDelivery } from './delivery.js';
 
 function init() {
   const settings = readSettings();
@@ -20,6 +21,7 @@ function init() {
   initVideoCards();
   if (cart.addToCart) initProduct(cart);
   initBundle(cart);
+  initDelivery();
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-menu-open]');
     if (btn) open($('#mobile-menu'), btn);
