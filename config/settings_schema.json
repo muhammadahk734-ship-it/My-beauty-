@@ -268,7 +268,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Add a badge with a product tag: badge:Acne control. Pick its color in the tag: badge:Acne control:green (purple, lavender, green, mint, pink, rose, gold, peach, blue, sky, red, black, white) or a hex color: badge:Bestseller:#0EA5E9. Tag no-new-badge hides the automatic New badge."
+        "content": "Add badges with product tags: badge:Acne control. Add a color: badge:Acne control:green (purple, lavender, green, mint, pink, rose, gold, peach, blue, sky, red, black, white) or a hex color: badge:Bestseller:#0EA5E9. A product can have several badge tags; they show in tag order. Tag no-new-badge hides the automatic New badge."
       },
       {
         "type": "select",
@@ -389,6 +389,91 @@
             "label": "White"
           }
         ]
+      },
+      {
+        "type": "text",
+        "id": "hc_badge_new_text",
+        "label": "'New' badge text",
+        "default": "New",
+        "info": "e.g. New, Just in, New arrival."
+      },
+      {
+        "type": "header",
+        "content": "Badge design"
+      },
+      {
+        "type": "select",
+        "id": "hc_badge_shape",
+        "label": "Shape",
+        "default": "pill",
+        "options": [
+          {
+            "value": "pill",
+            "label": "Pill"
+          },
+          {
+            "value": "rounded",
+            "label": "Rounded"
+          },
+          {
+            "value": "square",
+            "label": "Square"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "hc_badge_size",
+        "label": "Size",
+        "default": "small",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "hc_badge_case",
+        "label": "Text",
+        "default": "upper",
+        "options": [
+          {
+            "value": "upper",
+            "label": "UPPERCASE"
+          },
+          {
+            "value": "normal",
+            "label": "Normal case"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "hc_badge_layout",
+        "label": "On product cards",
+        "default": "stack",
+        "options": [
+          {
+            "value": "stack",
+            "label": "Stacked (one under another)"
+          },
+          {
+            "value": "row",
+            "label": "In a row"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "hc_badge_shadow",
+        "label": "Soft shadow",
+        "default": true
       },
       {
         "type": "range",

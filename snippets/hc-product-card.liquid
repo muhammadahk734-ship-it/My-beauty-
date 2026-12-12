@@ -60,7 +60,8 @@
       <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-heading/15 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></span>
       <div class="absolute top-3 left-3 z-[2] flex flex-col items-start gap-gutter-xs">
         {%- if p != blank -%}
-          {%- render 'hc-badges', product: p, extra: b.badge, new_days: new_days, class: 'flex flex-col items-start gap-gutter-xs' -%}
+          {%- if settings.hc_badge_layout == 'row' -%}{%- assign badge_cls = 'gap-gutter-xs flex-wrap max-w-[calc(100%-24px)]' -%}{%- else -%}{%- assign badge_cls = 'gap-gutter-xs hc-badges--card' -%}{%- endif -%}
+          {%- render 'hc-badges', product: p, extra: b.badge, new_days: new_days, class: badge_cls -%}
         {%- elsif b.badge != blank -%}
           <span class="hc-badges"><span class="hc-badge hc-badge--{{ settings.hc_badge_default | default: 'purple' }}">{{ b.badge | escape }}</span></span>
         {%- endif -%}

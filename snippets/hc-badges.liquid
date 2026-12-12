@@ -53,13 +53,24 @@
     assign max_s = new_days | times: 86400
     if age_s < max_s
       assign new_color = settings.hc_badge_new | default: default_color
-      assign list = list | append: 'New~' | append: new_color | append: '¦'
+      assign new_text = settings.hc_badge_new_text | default: 'New'
+      assign list = list | append: new_text | append: '~' | append: new_color | append: '¦'
     endif
   endif
   assign items = list | split: '¦'
+  capture design
+    echo 'hc-badges--' | append: settings.hc_badge_shape | default: 'pill'
+    echo ' hc-badges--' | append: settings.hc_badge_size | default: 'small'
+    if settings.hc_badge_case == 'normal'
+      echo ' hc-badges--normal'
+    endif
+    if settings.hc_badge_shadow == false
+      echo ' hc-badges--flat'
+    endif
+  endcapture
 -%}
 {%- if items.size > 0 -%}
-  <span class="hc-badges {{ class }}">
+  <span class="hc-badges {{ design | strip }} {{ class }}">
     {%- for item in items -%}
       {%- assign text = item | split: '~' | first -%}
       {%- assign color = item | split: '~' | last -%}

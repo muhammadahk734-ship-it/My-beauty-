@@ -245,3 +245,11 @@
 .hc-badge--red { background: #DC2626; color: #fff; }
 .hc-badge--black { background: #1F1F2F; color: #fff; }
 .hc-badge--white { background: #fff; color: #1F1F2F; box-shadow: inset 0 0 0 1px #E4E0F5; }
+/* Badge design settings (theme settings > Badges). */
+.hc-badges--card { flex-direction: column; align-items: flex-start; }
+.hc-badges--rounded .hc-badge { border-radius: 6px; }
+.hc-badges--square .hc-badge { border-radius: 0; }
+.hc-badges--medium .hc-badge { padding: 6px 12px; font-size: 12.5px; line-height: 18px; }
+.hc-badges--normal .hc-badge { text-transform: none; letter-spacing: .01em; }
+.hc-badges--flat .hc-badge { box-shadow: none; }
+.hc-badges--flat .hc-badge--white { box-shadow: inset 0 0 0 1px #E4E0F5; }
