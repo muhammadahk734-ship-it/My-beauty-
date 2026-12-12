@@ -27,8 +27,22 @@
     assign filter = filter | strip
   endif
   assign subtitle = b.subtitle | default: p.metafields.custom.tagline.value
+  # Badge priority: the card's own badge, then a product tag "badge:Text" (e.g. badge:Bestseller), then "New".
+  # A product tagged "no-new-badge" never gets the automatic New badge.
   assign badge = b.badge
-  if badge == blank and p != blank and new_days > 0
+  assign no_new = false
+  if p != blank
+    for tag in p.tags
+      assign tl = tag | downcase
+      if tl == 'no-new-badge'
+        assign no_new = true
+      elsif badge == blank and tl contains 'badge:'
+        assign parts = tag | split: ':'
+        assign badge = tag | remove_first: parts[0] | remove_first: ':' | strip
+      endif
+    endfor
+  endif
+  if badge == blank and p != blank and new_days > 0 and no_new == false
     assign now_s = 'now' | date: '%s' | times: 1
     assign created_s = p.created_at | date: '%s' | times: 1
     assign age_s = now_s | minus: created_s
