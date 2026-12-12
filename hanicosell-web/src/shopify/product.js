@@ -82,6 +82,7 @@ function initVariants(section, formatMoney, gallery) {
       return;
     }
     idInput.value = variant.id;
+    section.dispatchEvent(new CustomEvent('hc:variant', { detail: variant, bubbles: true }));
     atc.disabled = !variant.available;
     const delivery = $('[data-delivery]', section);
     if (delivery) delivery.hidden = !variant.available;

@@ -130,6 +130,33 @@
   .hc-rte .pdp-inci { @apply text-[15px] leading-[25px]; }
 }
 
+/* ---------- Pack box (product page) ---------- */
+@layer components {
+  .pdp-pack { @apply rounded-lg border border-card-border bg-gradient-to-b from-surface-soft to-white p-gutter-md lg:p-gutter-lg shadow-soft; }
+  .pdp-pack-badge { @apply shrink-0 rounded-full bg-[#15803D] px-3 py-1 font-label text-label-sm text-white; animation: pack-pop .35s ease; }
+  .pdp-pack-strip { @apply mt-gutter-md flex items-center gap-2 overflow-x-auto pb-1; }
+  .pdp-pack-thumb { @apply w-16 h-16 lg:w-[72px] lg:h-[72px] shrink-0 overflow-hidden rounded-md border border-card-border bg-white transition duration-300; }
+  .pdp-pack-thumb img { @apply w-full h-full object-cover; }
+  .pdp-pack-thumb.is-off { @apply opacity-35 grayscale scale-90; }
+  .pdp-pack-plus { @apply shrink-0 font-headline text-[18px] text-primary; }
+  .pdp-pack-list { @apply mt-gutter-md flex flex-col divide-y divide-card-border border-y border-card-border; }
+  .pdp-pack-item { @apply flex items-center gap-gutter-sm py-gutter-sm transition-opacity; }
+  .pdp-pack-item:not(.is-on) { @apply opacity-60; }
+  .pdp-pack-item.is-sold { @apply opacity-50; }
+  .pdp-pack-input { @apply sr-only; }
+  .pdp-pack-check { @apply w-6 h-6 shrink-0 rounded-md border-2 border-primary/50 bg-white text-transparent flex items-center justify-center cursor-pointer transition; }
+  .pdp-pack-input:checked + .pdp-pack-check, .pdp-pack-check.is-locked { @apply bg-primary border-primary text-white; }
+  .pdp-pack-check.is-locked { @apply cursor-default opacity-80; }
+  .pdp-pack-input:focus-visible + .pdp-pack-check { @apply ring-2 ring-primary ring-offset-2; }
+  .pdp-pack-input:disabled + .pdp-pack-check { @apply border-card-border cursor-not-allowed; }
+  .pdp-pack-price { @apply shrink-0 font-body text-body-md font-semibold text-heading tabular-nums; }
+  .pdp-pack-select { @apply mt-1 max-w-full rounded-md border border-card-border bg-white px-2 py-1 font-body text-[13px] text-body-text; }
+  .pdp-pack-foot { @apply mt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm; }
+  .pdp-pack-foot .hc-btn { @apply gap-2; }
+  @media (max-width: 480px) { .pdp-pack-foot .hc-btn { @apply w-full; } }
+}
+@keyframes pack-pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
 /* ---------- Estimated delivery box (product page) ---------- */
 @layer components {
   .pdp-delivery { @apply relative rounded-lg border border-card-border bg-white p-gutter-md lg:p-gutter-lg shadow-soft; }

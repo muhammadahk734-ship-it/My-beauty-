@@ -424,6 +424,98 @@
         </div>
       {%- endif -%}
 
+      {%- comment -%} Pack box: the product's own "Pack products" field, else the section's default list. Logic in src/shopify/pack.js. {%- endcomment -%}
+      {%- liquid
+        assign pack_src = product.metafields.custom.pack_products.value
+        if pack_src == blank
+          assign pack_src = s.pack_products
+        endif
+        assign pack_n = 0
+        for p in pack_src
+          if p.id != product.id
+            assign pack_n = pack_n | plus: 1
+          endif
+        endfor
+        case s.pack_discount
+          when 'atelier'
+            assign pack_tiers = '[{"qty":2,"pct":10,"code":"BUNDLE10"},{"qty":3,"pct":15,"code":"BUNDLE15"},{"qty":4,"pct":20,"code":"BUNDLE20"}]'
+          when 'code'
+            assign pack_code = s.pack_code | strip | escape
+            if pack_code != blank and s.pack_percent > 0
+              assign pack_tiers = '[{"qty":2,"pct":' | append: s.pack_percent | append: ',"code":"' | append: pack_code | append: '"}]'
+            else
+              assign pack_tiers = '[]'
+            endif
+          else
+            assign pack_tiers = '[]'
+        endcase
+      -%}
+      {%- if s.show_pack and pack_n > 0 -%}
+        <section data-pack class="pdp-pack hero-in" style="--d:4" data-tiers='{{ pack_tiers }}' aria-labelledby="pdp-pack-title"{% unless current.available %} hidden{% endunless %}>
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p class="font-label text-label-sm uppercase tracking-[0.12em] text-primary">{{ s.pack_eyebrow | escape }}</p>
+              <h2 id="pdp-pack-title" class="mt-0.5 font-headline text-[20px] leading-[28px] font-semibold text-heading">{{ s.pack_title | escape }}</h2>
+              {%- if s.pack_text != blank -%}<p class="mt-0.5 font-body text-body-md text-muted-text">{{ s.pack_text | escape }}</p>{%- endif -%}
+            </div>
+            <span data-pack-badge class="pdp-pack-badge" hidden></span>
+          </div>
+
+          <div class="pdp-pack-strip" aria-hidden="true">
+            {%- assign img = current.featured_image | default: product.featured_image -%}
+            <span class="pdp-pack-thumb" data-pack-thumb="0">{%- if img -%}{{ img | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 100, height: 100 }}{%- endif -%}</span>
+            {%- assign ti = 0 -%}
+            {%- for p in pack_src -%}
+              {%- if p.id == product.id -%}{%- continue -%}{%- endif -%}
+              {%- assign ti = ti | plus: 1 -%}
+              <span class="pdp-pack-plus">+</span>
+              <span class="pdp-pack-thumb" data-pack-thumb="{{ ti }}">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 100, height: 100 }}{%- endif -%}</span>
+            {%- endfor -%}
+          </div>
+
+          <ul class="pdp-pack-list">
+            <li data-pack-item data-current class="pdp-pack-item is-on" data-variant="{{ current.id }}" data-price="{{ current.price }}">
+              <span class="pdp-pack-check is-locked" aria-hidden="true">{% render 'hc-icon', name: 'check', class: 'w-3.5 h-3.5' %}</span>
+              <span class="min-w-0 flex-1">
+                <span class="block font-body text-body-md font-semibold text-heading line-clamp-2"><span class="text-primary">This item:</span> {{ product.title | escape }}</span>
+                {%- unless product.has_only_default_variant -%}<span class="block font-body text-[13px] text-muted-text">{{ current.title | escape }}</span>{%- endunless -%}
+              </span>
+              <span data-pack-price class="pdp-pack-price">{{ current.price | money }}</span>
+            </li>
+            {%- for p in pack_src -%}
+              {%- if p.id == product.id -%}{%- continue -%}{%- endif -%}
+              {%- assign v = p.selected_or_first_available_variant -%}
+              <li data-pack-item class="pdp-pack-item{% unless p.available %} is-sold{% endunless %}" data-variant="{{ v.id }}" data-price="{{ v.price }}">
+                <input type="checkbox" id="pack-{{ p.id }}" data-pack-check class="pdp-pack-input"{% if p.available %} checked{% else %} disabled{% endif %}>
+                <label for="pack-{{ p.id }}" class="pdp-pack-check">{% render 'hc-icon', name: 'check', class: 'w-3.5 h-3.5' %}<span class="sr-only">Add {{ p.title | escape }} to the pack</span></label>
+                <span class="min-w-0 flex-1">
+                  <a href="{{ p.url }}" class="block font-body text-body-md font-semibold text-heading line-clamp-2 hover:text-primary">{{ p.title | escape }}</a>
+                  {%- if p.available == false -%}
+                    <span class="block font-body text-[13px] text-muted-text">Sold out</span>
+                  {%- elsif p.has_only_default_variant == false -%}
+                    <select data-pack-variant class="pdp-pack-select" aria-label="{{ p.title | escape }} option">
+                      {%- for pv in p.variants -%}{%- if pv.available -%}<option value="{{ pv.id }}" data-price="{{ pv.price }}"{% if pv.id == v.id %} selected{% endif %}>{{ pv.title | escape }}</option>{%- endif -%}{%- endfor -%}
+                    </select>
+                  {%- endif -%}
+                </span>
+                <span data-pack-price class="pdp-pack-price">{{ v.price | money }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          <div class="pdp-pack-foot">
+            <div class="min-w-0">
+              <p class="font-body text-[13px] text-muted-text">Pack total · <span data-pack-count>{{ pack_n | plus: 1 }}</span> items</p>
+              <p class="flex items-baseline gap-2 flex-wrap"><strong data-pack-total class="font-headline text-[22px] leading-[30px] font-semibold text-heading"></strong><s data-pack-was class="font-body text-body-md text-muted-text" hidden></s></p>
+              <p data-pack-save class="font-label text-label-sm text-[#15803D]" hidden></p>
+            </div>
+            <button type="button" data-pack-add class="hc-btn hc-btn-primary min-h-[48px] shrink-0 disabled:bg-primary/50 disabled:shadow-none disabled:cursor-not-allowed disabled:transform-none">
+              {% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}<span data-pack-add-label>Add pack to cart</span>
+            </button>
+          </div>
+        </section>
+      {%- endif -%}
+
       {%- assign threshold = settings.hc_free_shipping_threshold | default: 0 -%}
       <ul class="hero-in flex flex-col gap-gutter-md rounded-lg bg-gradient-to-br from-surface-soft to-offer-banner/60 border border-card-border p-gutter-lg" style="--d:4">
         {%- if threshold > 0 -%}
@@ -595,6 +687,19 @@
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "default": true },
     { "type": "text", "id": "shipping_note", "label": "Shipping note", "info": "{threshold} = free-shipping amount from theme settings.", "default": "Free express shipping on orders over {threshold}" },
     { "type": "text", "id": "code_note", "label": "Discount note", "info": "{percent} and {code} come from theme settings.", "default": "{percent}% off your first order with" },
+    { "type": "header", "content": "Pack box" },
+    { "type": "paragraph", "content": "Shows products bought together, added to the cart in one click. Pick each product's pack in its Pack products field (Products > the product > Metafields). Products without one use the list below." },
+    { "type": "checkbox", "id": "show_pack", "label": "Show pack box", "default": true },
+    { "type": "text", "id": "pack_eyebrow", "label": "Small heading", "default": "Bundle & save" },
+    { "type": "text", "id": "pack_title", "label": "Heading", "default": "Complete your pack" },
+    { "type": "text", "id": "pack_text", "label": "Text", "default": "Made to work together. Tick what you want." },
+    { "type": "product_list", "id": "pack_products", "label": "Default pack products", "limit": 4 },
+    { "type": "select", "id": "pack_discount", "label": "Pack saving", "default": "atelier", "options": [
+      { "value": "atelier", "label": "Atelier codes: 10% / 15% / 20% for 2 / 3 / 4+" },
+      { "value": "code", "label": "My own code (below)" },
+      { "value": "none", "label": "No saving" } ] },
+    { "type": "text", "id": "pack_code", "label": "Own discount code", "info": "Create it first in Discounts. Applied when 2+ items are in the pack." },
+    { "type": "range", "id": "pack_percent", "label": "Own code saving (%)", "min": 0, "max": 50, "step": 1, "default": 10, "info": "Must match the code's real discount." },
     { "type": "header", "content": "Estimated delivery" },
     { "type": "checkbox", "id": "show_delivery", "label": "Show estimated delivery", "default": true },
     { "type": "text", "id": "delivery_title", "label": "Heading", "default": "Estimated delivery" },
