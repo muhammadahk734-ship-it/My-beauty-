@@ -130,6 +130,32 @@
   .hc-rte .pdp-inci { @apply text-[15px] leading-[25px]; }
 }
 
+/* ---------- Quantity offer: Buy more, save more (product page) ---------- */
+@layer components {
+  .pdp-offer { @apply flex flex-col gap-gutter-sm; }
+  .pdp-offer-head { @apply flex items-center gap-gutter-sm font-label text-label-sm uppercase tracking-[0.12em] text-heading; }
+  .pdp-offer-head::before, .pdp-offer-head::after { content: ''; @apply h-px flex-1 bg-card-border; }
+  .pdp-offer-list { @apply flex flex-col gap-gutter-sm; }
+  .pdp-offer-tier { @apply relative flex items-center gap-gutter-sm rounded-lg border-2 border-card-border bg-white px-gutter-sm py-3 lg:px-gutter-md cursor-pointer transition duration-200 hover:border-primary/50; }
+  .pdp-offer-tier.has-badge { @apply mt-2; }
+  .pdp-offer-tier.is-active { @apply border-primary bg-surface-soft shadow-soft; }
+  .pdp-offer-tier:has(input:focus-visible) { @apply ring-2 ring-primary ring-offset-2; }
+  .pdp-offer-badge { @apply absolute -top-3 right-gutter-md rounded-full bg-primary px-2.5 py-0.5 font-label text-[11px] uppercase tracking-[0.08em] text-on-primary shadow-soft; }
+  .pdp-offer-radio { @apply w-5 h-5 shrink-0 rounded-full border-2 border-outline/70 bg-white transition; }
+  .pdp-offer-tier.is-active .pdp-offer-radio { @apply border-primary; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 10px theme('colors.primary'); }
+  .pdp-offer-imgs { @apply flex shrink-0 items-center; }
+  .pdp-offer-img { @apply w-11 h-11 lg:w-12 lg:h-12 overflow-hidden rounded-md border-2 border-white bg-surface-soft shadow-sm; }
+  .pdp-offer-img + .pdp-offer-img { @apply -ml-5; }
+  .pdp-offer-img img { @apply w-full h-full object-cover; }
+  .pdp-offer-more { @apply -ml-3 z-10 rounded-full bg-heading px-1.5 py-0.5 font-label text-[11px] text-white; }
+  .pdp-offer-save { @apply rounded-full bg-[#DCFCE7] px-2 py-0.5 font-label text-[11px] text-[#15803D]; }
+  .pdp-offer-ship { @apply mt-0.5 inline-flex items-center gap-1 font-label text-[12px] text-[#15803D]; }
+  .pdp-offer-ship[hidden] { display: none; }
+  .pdp-offer-trust { @apply grid grid-cols-3 gap-2 rounded-lg bg-surface-soft px-gutter-sm py-gutter-sm; }
+  .pdp-offer-trust li { @apply flex flex-col items-center gap-1 text-center font-label text-[12px] leading-4 text-heading; }
+  .pdp-offer-trust svg { @apply text-primary; }
+}
+
 /* ---------- Pack box (product page) ---------- */
 @layer components {
   .pdp-pack { @apply rounded-lg border border-card-border bg-gradient-to-b from-surface-soft to-white p-gutter-md lg:p-gutter-lg shadow-soft; }

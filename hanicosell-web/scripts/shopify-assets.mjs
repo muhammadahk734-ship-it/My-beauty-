@@ -12,7 +12,7 @@ const THEME = resolve(ROOT, '..');
 const ICONS = resolve(ROOT, 'node_modules/@material-symbols/svg-400/outlined');
 
 const names = ['search', 'shopping_bag', 'menu', 'star', 'verified', 'groups', 'spa', 'redeem', 'water_drop', 'flare', 'brush',
-  'visibility', 'image', 'content_copy', 'close', 'chevron_right', 'chevron_left', 'remove', 'add', 'delete', 'face', 'eco', 'local_shipping',
+  'visibility', 'image', 'content_copy', 'close', 'chevron_right', 'chevron_left', 'remove', 'add', 'delete', 'face', 'eco', 'local_shipping', 'check', 'lock', 'undo',
   'favorite', 'science', 'dermatology', 'play_arrow', 'pause', 'play_circle', 'sanitizer', 'wb_sunny', 'self_care', 'health_and_beauty', 'colors'];
 const paths = (file) => readFileSync(file, 'utf8').match(/<path[^>]*\/>/g).join('');
 let out = `{%- comment -%}

@@ -131,7 +131,9 @@ function initForm(section, addToCart) {
     atc.disabled = true;
     label.textContent = 'Adding…';
     try {
-      await addToCart(Number(form.querySelector('[data-variant-id]').value), Number(form.querySelector('[data-qty]').value) || 1, atc.dataset.name, atc);
+      const qty = Number(form.querySelector('[data-qty]').value) || 1;
+      await addToCart(Number(form.querySelector('[data-variant-id]').value), qty, atc.dataset.name, atc);
+      form.dispatchEvent(new CustomEvent('hc:added', { bubbles: true, detail: { qty } }));
       label.textContent = 'Added ✓';
       await new Promise((r) => setTimeout(r, 1400));
     } catch (ex) {

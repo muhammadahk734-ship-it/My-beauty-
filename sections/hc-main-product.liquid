@@ -346,6 +346,76 @@
           {%- endfor -%}
         {%- endunless -%}
 
+        {%- comment -%} Quantity offer ("Buy more, save more"): logic in src/shopify/offer.js. Hidden per product with the tag no-qty-offer. {%- endcomment -%}
+        {%- liquid
+          assign offer_on = settings.hc_offer_show
+          if product.tags contains 'no-qty-offer'
+            assign offer_on = false
+          endif
+          assign ship_min = settings.hc_free_shipping_threshold | default: 0 | times: 100
+          assign ship_txt = ship_min | money_without_trailing_zeros
+          assign offer_img = current.featured_image | default: product.featured_image
+          assign trust1 = settings.hc_offer_trust1 | replace: '{threshold}', ship_txt
+        -%}
+        {%- if offer_on -%}
+          <div data-offer class="pdp-offer" data-price="{{ current.price }}" data-ship="{{ ship_min }}"{% unless current.available %} hidden{% endunless %}>
+            <p class="pdp-offer-head"><span>{{ settings.hc_offer_title | escape }}</span></p>
+            <div class="pdp-offer-list" role="radiogroup" aria-label="{{ settings.hc_offer_title | escape }}">
+              {%- for i in (1..3) -%}
+                {%- liquid
+                  assign k = 'hc_offer_q' | append: i
+                  assign q = settings[k]
+                  assign k = 'hc_offer_pct' | append: i
+                  assign pct = settings[k]
+                  assign k = 'hc_offer_title' | append: i
+                  assign ttl = settings[k]
+                  assign k = 'hc_offer_badge' | append: i
+                  assign badge = settings[k]
+                  assign k = 'hc_offer_code' | append: i
+                  assign code = settings[k] | strip
+                  if code == blank
+                    assign pct = 0
+                  endif
+                  assign full = current.price | times: q
+                  assign keep_pct = 100 | minus: pct
+                  assign i_s = i | append: ''
+                  assign ttl = ttl | replace: '{qty}', q
+                  assign pay = full | times: keep_pct | divided_by: 100
+                -%}
+                {%- if q > 0 -%}
+                  <label class="pdp-offer-tier{% if badge != blank %} has-badge{% endif %}">
+                    <input type="radio" name="hc-offer" form="hc-offer-none" class="sr-only" data-offer-tier data-offer-qty="{{ q }}" data-pct="{{ pct }}" data-code="{{ code | escape }}"{% if settings.hc_offer_default == i_s %} checked{% endif %}>
+                    {%- if badge != blank -%}<span class="pdp-offer-badge">{{ badge | escape }}</span>{%- endif -%}
+                    <span class="pdp-offer-radio" aria-hidden="true"></span>
+                    <span class="pdp-offer-imgs" aria-hidden="true">
+                      {%- assign shown = q | at_most: 3 -%}
+                      {%- for n in (1..shown) -%}<span class="pdp-offer-img">{%- if offer_img -%}{{ offer_img | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 60, height: 60 }}{%- endif -%}</span>{%- endfor -%}
+                      {%- if q > 3 -%}<span class="pdp-offer-more">+{{ q | minus: 3 }}</span>{%- endif -%}
+                    </span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex items-center gap-2 flex-wrap">
+                        <span class="font-body text-body-md font-semibold text-heading">{{ ttl | escape }}</span>
+                        {%- if pct > 0 -%}<span class="pdp-offer-save">Save {{ pct }}%</span>{%- endif -%}
+                      </span>
+                      <span data-offer-each class="block font-body text-[13px] text-muted-text">{% if q > 1 %}{{ pay | divided_by: q | money }} each{% else %}Standard price{% endif %}</span>
+                      <span data-offer-ship class="pdp-offer-ship"{% unless ship_min > 0 and pay >= ship_min %} hidden{% endunless %}>{% render 'hc-icon', name: 'local_shipping', class: 'w-3.5 h-3.5' %}Free shipping</span>
+                    </span>
+                    <span class="shrink-0 text-right">
+                      <strong data-offer-total class="block font-headline text-[17px] leading-6 font-semibold text-heading tabular-nums">{{ pay | money }}</strong>
+                      <s data-offer-was class="block font-body text-[13px] text-muted-text tabular-nums"{% unless pct > 0 %} hidden{% endunless %}>{{ full | money }}</s>
+                    </span>
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            <ul class="pdp-offer-trust">
+              {%- if settings.hc_offer_trust1 != blank -%}<li>{% render 'hc-icon', name: 'local_shipping', class: 'w-5 h-5' %}<span>{{ trust1 | escape }}</span></li>{%- endif -%}
+              {%- if settings.hc_offer_trust2 != blank -%}<li>{% render 'hc-icon', name: 'lock', class: 'w-5 h-5' %}<span>{{ settings.hc_offer_trust2 | escape }}</span></li>{%- endif -%}
+              {%- if settings.hc_offer_trust3 != blank -%}<li>{% render 'hc-icon', name: 'undo', class: 'w-5 h-5' %}<span>{{ settings.hc_offer_trust3 | escape }}</span></li>{%- endif -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
         <div class="flex items-stretch gap-gutter-sm">
           <div class="inline-flex items-center rounded-full border border-outline/70 bg-surface">
             <button type="button" data-qty-dec class="w-12 h-14 inline-flex items-center justify-center text-heading rounded-full transition-colors hover:text-primary">{% render 'hc-icon', name: 'remove', class: 'w-5 h-5' %}<span class="sr-only">Decrease quantity</span></button>
@@ -689,7 +759,7 @@
     { "type": "text", "id": "code_note", "label": "Discount note", "info": "{percent} and {code} come from theme settings.", "default": "{percent}% off your first order with" },
     { "type": "header", "content": "Pack box" },
     { "type": "paragraph", "content": "Shows products bought together, added to the cart in one click. Pick each product's pack in its Pack products field (Products > the product > Metafields). Products without one use the list below." },
-    { "type": "checkbox", "id": "show_pack", "label": "Show pack box", "default": true },
+    { "type": "checkbox", "id": "show_pack", "label": "Show pack box", "default": false },
     { "type": "text", "id": "pack_eyebrow", "label": "Small heading", "default": "Bundle & save" },
     { "type": "text", "id": "pack_title", "label": "Heading", "default": "Complete your pack" },
     { "type": "text", "id": "pack_text", "label": "Text", "default": "Made to work together. Tick what you want." },

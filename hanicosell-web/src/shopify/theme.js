@@ -9,6 +9,7 @@ import { initEffects } from './effects.js';
 import { initBundle } from './bundle.js';
 import { initDelivery } from './delivery.js';
 import { initPack } from './pack.js';
+import { initOffer } from './offer.js';
 
 function init() {
   const settings = readSettings();
@@ -23,7 +24,7 @@ function init() {
   if (cart.addToCart) initProduct(cart);
   initBundle(cart);
   initDelivery();
-  if (cart.formatMoney) initPack(cart);
+  if (cart.formatMoney) { initPack(cart); initOffer(cart); }
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-menu-open]');
     if (btn) open($('#mobile-menu'), btn);

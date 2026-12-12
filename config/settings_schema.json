@@ -517,5 +517,172 @@
         "info": "0 hides it. The home page grid has its own setting."
       }
     ]
+  },
+  {
+    "name": "Quantity offers",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Quantity offers above Add to Cart. Each saving needs a real discount code (Discounts) with that % and a minimum of that many items. Hide on one product with the tag no-qty-offer."
+      },
+      {
+        "type": "checkbox",
+        "id": "hc_offer_show",
+        "label": "Show quantity offers",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_title",
+        "label": "Heading",
+        "default": "Buy more, save more"
+      },
+      {
+        "type": "select",
+        "id": "hc_offer_default",
+        "label": "Selected at start",
+        "default": "1",
+        "options": [
+          {
+            "value": "1",
+            "label": "Offer 1"
+          },
+          {
+            "value": "2",
+            "label": "Offer 2"
+          },
+          {
+            "value": "3",
+            "label": "Offer 3"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "hc_offer_q1",
+        "label": "Offer 1: quantity (0 hides)",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "default": 1
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_title1",
+        "label": "Offer 1: title",
+        "default": "Buy 1",
+        "info": "{qty} = the quantity"
+      },
+      {
+        "type": "range",
+        "id": "hc_offer_pct1",
+        "label": "Offer 1: saving (%)",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_code1",
+        "label": "Offer 1: discount code"
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_badge1",
+        "label": "Offer 1: badge"
+      },
+      {
+        "type": "range",
+        "id": "hc_offer_q2",
+        "label": "Offer 2: quantity (0 hides)",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_title2",
+        "label": "Offer 2: title",
+        "default": "Buy 2"
+      },
+      {
+        "type": "range",
+        "id": "hc_offer_pct2",
+        "label": "Offer 2: saving (%)",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "default": 10
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_code2",
+        "label": "Offer 2: discount code",
+        "default": "BUNDLE10"
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_badge2",
+        "label": "Offer 2: badge",
+        "default": "Most popular"
+      },
+      {
+        "type": "range",
+        "id": "hc_offer_q3",
+        "label": "Offer 3: quantity (0 hides)",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_title3",
+        "label": "Offer 3: title",
+        "default": "Buy 3"
+      },
+      {
+        "type": "range",
+        "id": "hc_offer_pct3",
+        "label": "Offer 3: saving (%)",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "default": 15
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_code3",
+        "label": "Offer 3: discount code",
+        "default": "BUNDLE15"
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_badge3",
+        "label": "Offer 3: badge",
+        "default": "Best value"
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_trust1",
+        "label": "Trust line 1 (truck icon)",
+        "default": "Free shipping over {threshold}",
+        "info": "{threshold} = free-shipping amount from theme settings."
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_trust2",
+        "label": "Trust line 2 (lock icon)",
+        "default": "Secure checkout"
+      },
+      {
+        "type": "text",
+        "id": "hc_offer_trust3",
+        "label": "Trust line 3 (return icon)",
+        "default": "Easy returns"
+      }
+    ]
   }
 ]

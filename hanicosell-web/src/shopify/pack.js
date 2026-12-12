@@ -1,4 +1,5 @@
 import { $, $$, toast } from '../js/ui.js';
+import { applyTierCode } from './discount.js';
 
 /**
  * "Complete your pack" box on the product page (sections/hc-main-product.liquid, [data-pack]).
@@ -86,20 +87,7 @@ export function initPack(cartApi) {
     addLabel.textContent = 'Adding…';
     try {
       await api('/cart/add.js', { items: t.on.map((li) => ({ id: Number(li.dataset.variant), quantity: 1 })) });
-      let applied = false;
-      if (t.tier?.code) {
-        // Keep the shopper's other codes. If a bigger pack/Atelier code is already there, keep that instead.
-        const cart = await api('/cart.js');
-        const codes = (cart.discount_codes || []).map((c) => c.code);
-        const tierPct = (code) => tiers.find((x) => (x.code || '').toUpperCase() === code.toUpperCase())?.pct;
-        const better = codes.some((c) => (tierPct(c) || 0) >= t.tier.pct && c.toUpperCase() !== t.tier.code.toUpperCase());
-        if (!better) {
-          const keep = codes.filter((c) => !tierPct(c));
-          const updated = await api('/cart/update.js', { discount: [...keep, t.tier.code].join(',') });
-          applied = (updated.discount_codes || []).some((c) => c.code.toUpperCase() === t.tier.code.toUpperCase() && c.applicable);
-          if (!applied) await api('/cart/update.js', { discount: codes.join(',') });
-        }
-      }
+      const applied = t.tier?.code ? await applyTierCode(t.tier.code, t.tier.pct, tiers) : false;
       await cartApi.refresh?.();
       cartApi.openDrawer?.(addBtn);
       toast(applied ? `Pack added — ${t.tier.pct}% off applied` : 'Pack added to your cart');
