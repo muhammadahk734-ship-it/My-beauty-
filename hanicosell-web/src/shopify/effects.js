@@ -38,9 +38,25 @@ function initHeaderScroll() {
   const header = $('#site-header');
   const toTop = $('[data-to-top]');
   let ticking = false;
+  // Reserve the full header height on its sticky wrapper, so shrinking the header doesn't pull the page up.
+  // Measured while the header is full (on load, and again at the top after a resize).
+  const wrap = header?.parentElement;
+  let stale = false;
+  const reserve = () => { if (wrap && !header.classList.contains('is-compact')) { wrap.style.minHeight = header.offsetHeight + 'px'; stale = false; } };
+  reserve();
+  window.addEventListener('resize', () => { stale = true; if (window.scrollY <= 8) requestAnimationFrame(reserve); }, { passive: true });
   const update = () => {
     const y = window.scrollY;
-    header?.classList.toggle('is-scrolled', y > 8);
+    if (header) {
+      // Full at the top; compact while the top banner is still on screen; slid away once it has passed.
+      // Pages without a banner hide the header after a short scroll.
+      const banner = $('[data-header-banner]');
+      const past = banner ? banner.getBoundingClientRect().bottom <= header.offsetHeight : y > 160;
+      header.classList.toggle('is-scrolled', y > 8);
+      header.classList.toggle('is-compact', y > 8);
+      header.classList.toggle('is-hidden', y > 8 && past);
+      if (stale && y <= 8) requestAnimationFrame(reserve);
+    }
     toTop?.classList.toggle('is-visible', y > 900);
     ticking = false;
   };

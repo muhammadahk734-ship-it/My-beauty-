@@ -15,7 +15,7 @@
 {%- endcapture -%}
 <header id="site-header" class="relative z-40 bg-surface/80 backdrop-blur-md border-b border-card-border">
   <div class="hidden lg:block">
-    <div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-md grid grid-cols-12 items-center gap-gutter-md">
+    <div class="hc-head-row max-w-7xl mx-auto px-page-margin-desktop py-gutter-md grid grid-cols-12 items-center gap-gutter-md">
       <div class="col-span-4">
         <div class="group relative max-w-sm">
           <label for="header-search" class="sr-only">Search products</label>
@@ -29,7 +29,7 @@
           {%- else -%}
             <span class="inline-flex items-start gap-1 font-display font-semibold text-[30px] leading-[36px] tracking-[-0.04em] text-heading transition-colors duration-300 group-hover:text-primary">{{ brand | escape }}<svg class="w-[14px] h-[14px] text-primary transition-transform duration-500 group-hover:rotate-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 5.9 4.1 9.4 10 10-5.9.6-9.4 4.1-10 10-.6-5.9-4.1-9.4-10-10C7.9 9.4 11.4 5.9 12 0z"/></svg></span>
           {%- endif -%}
-          {%- if section.settings.tagline != blank and show_tagline -%}<span class="mt-1.5 pl-[0.5em] font-label font-medium text-[10px] leading-[12px] uppercase tracking-[0.5em] text-primary">{{ section.settings.tagline | escape }}</span>{%- endif -%}
+          {%- if section.settings.tagline != blank and show_tagline -%}<span class="hc-tagline mt-1.5 pl-[0.5em] font-label font-medium text-[10px] leading-[12px] uppercase tracking-[0.5em] text-primary">{{ section.settings.tagline | escape }}</span>{%- endif -%}
         </a>
       </div>
       <div class="col-span-4 flex items-center justify-end gap-gutter-sm">
@@ -42,13 +42,14 @@
         </button>
       </div>
     </div>
-    <nav aria-label="Primary" class="border-t border-card-border/80">
-      <div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-sm flex items-center justify-center gap-[31px]">
+    {%- comment -%} hc-collapse rows fold away when the header goes compact (see effects.js initHeaderScroll). {%- endcomment -%}
+    <div class="hc-collapse"><nav aria-label="Primary" class="min-h-0 overflow-hidden">
+      <div class="border-t border-card-border/80"><div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-sm flex items-center justify-center gap-[31px]">
         {%- for block in section.blocks -%}
           <a href="{{ block.settings.href }}" class="nav-link" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
         {%- endfor -%}
-      </div>
-    </nav>
+      </div></div>
+    </nav></div>
   </div>
   <div class="lg:hidden">
     <div class="px-page-margin md:px-page-margin-desktop py-gutter-sm flex items-center justify-between">
@@ -63,12 +64,14 @@
         <span data-count-badge class="absolute -top-1 -right-1 inline-flex min-w-[22px] h-[22px] items-center justify-center rounded-full bg-heading text-on-primary px-1 font-label text-[12px] leading-none ring-2 ring-surface">{{ count }}</span><span class="sr-only"> items</span>
       </button>
     </div>
-    <div class="px-page-margin md:px-page-margin-desktop pb-gutter-md">
-      <div class="group relative">
-        <label for="header-search-mobile" class="sr-only">Search products</label>
-        {{ search_field | replace: 'IDX', 'header-search-mobile' }}
+    <div class="hc-collapse"><div class="min-h-0 overflow-hidden">
+      <div class="px-page-margin md:px-page-margin-desktop pb-gutter-md">
+        <div class="group relative">
+          <label for="header-search-mobile" class="sr-only">Search products</label>
+          {{ search_field | replace: 'IDX', 'header-search-mobile' }}
+        </div>
       </div>
-    </div>
+    </div></div>
   </div>
 </header>
 
