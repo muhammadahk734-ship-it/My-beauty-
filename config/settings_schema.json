@@ -262,5 +262,154 @@
         "default": 15
       }
     ]
+  },
+  {
+    "name": "Badges",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Add a badge with a product tag: badge:Acne control. Pick its color in the tag: badge:Acne control:green (purple, lavender, green, mint, pink, rose, gold, peach, blue, sky, red, black, white) or a hex color: badge:Bestseller:#0EA5E9. Tag no-new-badge hides the automatic New badge."
+      },
+      {
+        "type": "select",
+        "id": "hc_badge_default",
+        "label": "Default badge color",
+        "default": "purple",
+        "options": [
+          {
+            "value": "purple",
+            "label": "Purple (brand)"
+          },
+          {
+            "value": "lavender",
+            "label": "Lavender"
+          },
+          {
+            "value": "green",
+            "label": "Green"
+          },
+          {
+            "value": "mint",
+            "label": "Mint"
+          },
+          {
+            "value": "pink",
+            "label": "Pink"
+          },
+          {
+            "value": "rose",
+            "label": "Rose"
+          },
+          {
+            "value": "gold",
+            "label": "Gold"
+          },
+          {
+            "value": "peach",
+            "label": "Peach"
+          },
+          {
+            "value": "blue",
+            "label": "Blue"
+          },
+          {
+            "value": "sky",
+            "label": "Sky"
+          },
+          {
+            "value": "red",
+            "label": "Red"
+          },
+          {
+            "value": "black",
+            "label": "Black"
+          },
+          {
+            "value": "white",
+            "label": "White"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "hc_badge_new",
+        "label": "'New' badge color",
+        "default": "black",
+        "options": [
+          {
+            "value": "purple",
+            "label": "Purple (brand)"
+          },
+          {
+            "value": "lavender",
+            "label": "Lavender"
+          },
+          {
+            "value": "green",
+            "label": "Green"
+          },
+          {
+            "value": "mint",
+            "label": "Mint"
+          },
+          {
+            "value": "pink",
+            "label": "Pink"
+          },
+          {
+            "value": "rose",
+            "label": "Rose"
+          },
+          {
+            "value": "gold",
+            "label": "Gold"
+          },
+          {
+            "value": "peach",
+            "label": "Peach"
+          },
+          {
+            "value": "blue",
+            "label": "Blue"
+          },
+          {
+            "value": "sky",
+            "label": "Sky"
+          },
+          {
+            "value": "red",
+            "label": "Red"
+          },
+          {
+            "value": "black",
+            "label": "Black"
+          },
+          {
+            "value": "white",
+            "label": "White"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "hc_badge_max",
+        "label": "Badges per product card",
+        "min": 1,
+        "max": 4,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "hc_badge_new_days",
+        "label": "'New' badge on product pages for (days)",
+        "min": 0,
+        "max": 90,
+        "step": 1,
+        "unit": "d",
+        "default": 30,
+        "info": "0 hides it. The home page grid has its own setting."
+      }
+    ]
   }
 ]

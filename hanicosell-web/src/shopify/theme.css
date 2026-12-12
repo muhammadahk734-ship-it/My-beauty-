@@ -227,3 +227,21 @@
 .shopify-section:has(> #site-header) > * { pointer-events: auto; }
 .shopify-section:has(> #site-header) > #site-header.is-hidden { pointer-events: none; }
 .shopify-section:has(> #site-header) > #site-header.is-hidden:focus-within { pointer-events: auto; }
+
+/* ---------- Product badges (snippets/hc-badges.liquid) ----------
+   Outside @layer: the color class is built from a tag in Liquid, so Tailwind cannot see the names. */
+.hc-badges { display: inline-flex; }
+.hc-badge { display: inline-flex; align-items: center; border-radius: 9999px; padding: 4px 10px; font-family: var(--font-label, inherit); font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 4px 14px -6px rgba(31, 31, 47, .25); background: #6B5BD6; color: #fff; }
+.hc-badge--purple { background: #6B5BD6; color: #fff; }
+.hc-badge--lavender { background: #EDE9FE; color: #4C3DB8; }
+.hc-badge--green { background: #15803D; color: #fff; }
+.hc-badge--mint { background: #DCFCE7; color: #14532D; }
+.hc-badge--pink { background: #DB2777; color: #fff; }
+.hc-badge--rose { background: #FCE7F3; color: #9D174D; }
+.hc-badge--gold { background: #F5B83D; color: #1F1F2F; }
+.hc-badge--peach { background: #FFEDD5; color: #9A3412; }
+.hc-badge--blue { background: #1D4ED8; color: #fff; }
+.hc-badge--sky { background: #E0F2FE; color: #075985; }
+.hc-badge--red { background: #DC2626; color: #fff; }
+.hc-badge--black { background: #1F1F2F; color: #fff; }
+.hc-badge--white { background: #fff; color: #1F1F2F; box-shadow: inset 0 0 0 1px #E4E0F5; }

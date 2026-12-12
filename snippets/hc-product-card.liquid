@@ -1,4 +1,4 @@
-{%- comment -%} Product card. Params: block (home collection block) or prod (any product, e.g. recommendations); new_days (optional) shows a 'New' badge on products younger than that many days. {%- endcomment -%}
+{%- comment -%} Product card. Params: block (home collection block) or prod (any product, e.g. recommendations); new_days (optional) shows a 'New' badge on products younger than that many days. Badges: see snippets/hc-badges.liquid. {%- endcomment -%}
 {%- liquid
   assign b = block.settings
   assign p = b.product
@@ -27,30 +27,6 @@
     assign filter = filter | strip
   endif
   assign subtitle = b.subtitle | default: p.metafields.custom.tagline.value
-  # Badge priority: the card's own badge, then a product tag "badge:Text" (e.g. badge:Bestseller), then "New".
-  # A product tagged "no-new-badge" never gets the automatic New badge.
-  assign badge = b.badge
-  assign no_new = false
-  if p != blank
-    for tag in p.tags
-      assign tl = tag | downcase
-      if tl == 'no-new-badge'
-        assign no_new = true
-      elsif badge == blank and tl contains 'badge:'
-        assign parts = tag | split: ':'
-        assign badge = tag | remove_first: parts[0] | remove_first: ':' | strip
-      endif
-    endfor
-  endif
-  if badge == blank and p != blank and new_days > 0 and no_new == false
-    assign now_s = 'now' | date: '%s' | times: 1
-    assign created_s = p.created_at | date: '%s' | times: 1
-    assign age_s = now_s | minus: created_s
-    assign max_s = new_days | times: 86400
-    if age_s < max_s
-      assign badge = 'New'
-    endif
-  endif
   if p != blank
     assign price = p.price
     assign compare = p.compare_at_price
@@ -83,8 +59,10 @@
       {%- endif -%}
       <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-heading/15 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></span>
       <div class="absolute top-3 left-3 z-[2] flex flex-col items-start gap-gutter-xs">
-        {%- if badge != blank -%}
-          <span class="rounded-full bg-primary text-on-primary px-gutter-sm py-1 font-label text-[12px] leading-4 uppercase tracking-[0.08em] shadow-soft">{{ badge | escape }}</span>
+        {%- if p != blank -%}
+          {%- render 'hc-badges', product: p, extra: b.badge, new_days: new_days, class: 'flex flex-col items-start gap-gutter-xs' -%}
+        {%- elsif b.badge != blank -%}
+          <span class="hc-badges"><span class="hc-badge hc-badge--{{ settings.hc_badge_default | default: 'purple' }}">{{ b.badge | escape }}</span></span>
         {%- endif -%}
         {%- if show_compare -%}
           <span class="rounded-full bg-surface text-heading px-gutter-sm py-1 font-label text-[12px] leading-4 tabular-nums shadow-soft">{{ pct }}% off</span>

@@ -1,0 +1,74 @@
+{%- comment -%}
+  Product badges, shared by product cards and the product page.
+  Params: product, extra (a badge text set on a home card), new_days (show "New" on products younger than this),
+  max (how many to show), class (wrapper classes).
+
+  A badge comes from a product tag:
+    badge:Acne control           → default badge color (theme settings > Badges)
+    badge:Acne control:green     → a named color: purple, lavender, green, mint, pink, rose, gold, peach,
+                                   blue, sky, red, black, white
+    badge:Bestseller:#0EA5E9     → any hex color (shown with white text, so pick a mid or dark shade)
+  Tag "no-new-badge" turns the automatic New badge off for that product; so does a tag badge that says "new".
+{%- endcomment -%}
+{%- liquid
+  assign max = max | default: settings.hc_badge_max | default: 2
+  assign default_color = settings.hc_badge_default | default: 'purple'
+  assign list = ''
+  assign count = 0
+  assign no_new = false
+  if extra != blank
+    assign list = list | append: extra | append: '~' | append: default_color | append: '¦'
+    assign count = 1
+  endif
+  for tag in product.tags
+    assign tl = tag | downcase | strip
+    if tl == 'no-new-badge'
+      assign no_new = true
+      continue
+    endif
+    assign head = tl | slice: 0, 6
+    if head != 'badge:'
+      continue
+    endif
+    if count >= max
+      continue
+    endif
+    assign rest = tag | strip | slice: 6, 200
+    assign parts = rest | split: ':'
+    assign text = parts[0] | strip
+    assign color = parts[1] | strip | downcase | default: default_color
+    assign text_l = text | downcase
+    if text_l contains 'new'
+      assign no_new = true
+    endif
+    if text != blank
+      assign list = list | append: text | append: '~' | append: color | append: '¦'
+      assign count = count | plus: 1
+    endif
+  endfor
+  if count < max and new_days > 0 and no_new == false and product != blank
+    assign now_s = 'now' | date: '%s' | times: 1
+    assign created_s = product.created_at | date: '%s' | times: 1
+    assign age_s = now_s | minus: created_s
+    assign max_s = new_days | times: 86400
+    if age_s < max_s
+      assign new_color = settings.hc_badge_new | default: default_color
+      assign list = list | append: 'New~' | append: new_color | append: '¦'
+    endif
+  endif
+  assign items = list | split: '¦'
+-%}
+{%- if items.size > 0 -%}
+  <span class="hc-badges {{ class }}">
+    {%- for item in items -%}
+      {%- assign text = item | split: '~' | first -%}
+      {%- assign color = item | split: '~' | last -%}
+      {%- assign c0 = color | slice: 0 -%}
+      {%- if c0 == '#' -%}
+        <span class="hc-badge" style="background-color: {{ color | escape }}; color: #fff;">{{ text | escape }}</span>
+      {%- else -%}
+        <span class="hc-badge hc-badge--{{ color | handleize }}">{{ text | escape }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </span>
+{%- endif -%}

@@ -303,6 +303,7 @@
         <span class="hero-in self-start inline-flex items-center gap-gutter-xs rounded-full bg-surface-soft border border-card-border px-gutter-md py-1.5 font-label text-label-sm uppercase tracking-[0.12em] text-lid-accent" style="--d:0">{% render 'hc-icon', name: 'flare', class: 'w-4 h-4' %}{{ eyebrow | escape }}</span>
       {%- endif -%}
       <div class="hero-in" style="--d:1">
+        {%- render 'hc-badges', product: product, new_days: settings.hc_badge_new_days, max: 4, class: 'mb-gutter-sm flex flex-wrap gap-gutter-xs' -%}
         <h1 class="font-display text-display-lg-mobile lg:text-[38px] lg:leading-[48px] text-heading text-balance">{{ product.title | escape }}</h1>
         {%- if tagline != blank -%}<p class="mt-gutter-sm font-headline font-medium text-[18px] leading-[24px] text-primary">{{ tagline | escape }}</p>{%- endif -%}
         {%- if product.metafields.judgeme.badge != blank -%}<div class="mt-gutter-sm text-star-rating">{{ product.metafields.judgeme.badge }}</div>{%- endif -%}
