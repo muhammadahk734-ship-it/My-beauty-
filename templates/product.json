@@ -115,12 +115,17 @@
         "btn1_link": "/pages/atelier",
         "btn2_link": "/collections/all"
       }
+    },
+    "results": {
+      "type": "hc-results",
+      "settings": {}
     }
   },
   "order": [
     "main",
     "reviews",
     "promo_banner",
+    "results",
     "recommendations"
   ]
 }

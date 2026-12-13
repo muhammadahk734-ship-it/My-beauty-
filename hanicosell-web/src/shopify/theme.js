@@ -11,6 +11,7 @@ import { initDelivery } from './delivery.js';
 import { initPack } from './pack.js';
 import { initOffer } from './offer.js';
 import { initReviews } from './reviews.js';
+import { initRails } from './rail.js';
 
 function init() {
   const settings = readSettings();
@@ -26,6 +27,7 @@ function init() {
   initBundle(cart);
   initDelivery();
   initReviews();
+  initRails();
   if (cart.formatMoney) { initPack(cart); initOffer(cart); }
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-menu-open]');

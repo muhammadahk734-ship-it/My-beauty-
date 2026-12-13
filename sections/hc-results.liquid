@@ -1,0 +1,119 @@
+{%- comment -%}
+  Before / after results from real customers. Each card is a block the merchant fills in the theme editor
+  (two photos shared with the customer's permission, name, time used, their words). A card can be tied to
+  one product: it then shows only on that product's page. Nothing is shown until a card exists.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign shown = 0
+  for block in section.blocks
+    if block.settings.before == blank or block.settings.after == blank
+      continue
+    endif
+    if block.settings.product != blank and product and block.settings.product.id != product.id
+      continue
+    endif
+    assign shown = shown | plus: 1
+  endfor
+-%}
+{%- if shown > 0 or request.design_mode -%}
+<section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg" data-rail style="--res-cols: {{ s.cards_desktop | default: 3 }};">
+  <div class="res-head" data-reveal>
+    <div class="flex flex-col gap-gutter-xs min-w-0">
+      {%- if s.eyebrow != blank -%}<span class="hc-eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.subheading != blank -%}<p class="font-body text-body-lg text-body-text">{{ s.subheading | escape }}</p>{%- endif -%}
+    </div>
+    <div class="res-nav" data-rail-nav hidden>
+      <button type="button" class="pdp-rev-arrow" data-rail-prev aria-label="Previous results">{% render 'hc-icon', name: 'chevron_left', class: 'w-5 h-5' %}</button>
+      <button type="button" class="pdp-rev-arrow" data-rail-next aria-label="Next results">{% render 'hc-icon', name: 'chevron_right', class: 'w-5 h-5' %}</button>
+    </div>
+  </div>
+
+  {%- if shown == 0 -%}
+    <p class="res-empty">Add a "Result" block: before and after photos shared by a real customer (with their permission), their name, how long they used it and their words. This section stays hidden in your store until you add one.</p>
+  {%- else -%}
+    <ul class="res-track" data-rail-track role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          if b.before == blank or b.after == blank
+            continue
+          endif
+          if b.product != blank and product and b.product.id != product.id
+            continue
+          endif
+          assign who = b.name | default: 'Customer'
+          assign alt_before = 'Before: ' | append: who
+          assign alt_after = 'After: ' | append: who
+          if b.before.alt != blank
+            assign alt_before = b.before.alt
+          endif
+          if b.after.alt != blank
+            assign alt_after = b.after.alt
+          endif
+        -%}
+        <li class="res-card" {{ block.shopify_attributes }}>
+          <div class="res-photos">
+            <figure class="res-photo">
+              {{ b.before | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '(min-width: 1024px) 200px, (min-width: 640px) 30vw, 44vw', loading: 'lazy', alt: alt_before, class: 'res-img' }}
+              <figcaption class="res-tag">{{ s.before_label | escape }}</figcaption>
+            </figure>
+            <figure class="res-photo">
+              {{ b.after | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '(min-width: 1024px) 200px, (min-width: 640px) 30vw, 44vw', loading: 'lazy', alt: alt_after, class: 'res-img' }}
+              <figcaption class="res-tag res-tag--after">{{ s.after_label | escape }}</figcaption>
+            </figure>
+          </div>
+          <div class="res-body">
+            <div class="res-row">
+              <p class="res-name">{{ who | escape }}</p>
+              {%- if b.duration != blank -%}<span class="res-time">{{ b.duration | escape }}</span>{%- endif -%}
+            </div>
+            {%- if b.rating > 0 -%}{% render 'hc-rating-stars', value: b.rating, size: 'w-4 h-4' %}{%- endif -%}
+            {%- if b.text != blank -%}<p class="res-text">{{ b.text | escape }}</p>{%- endif -%}
+            {%- if b.verified or b.product != blank and product == blank -%}
+              <div class="res-meta">
+                {%- if b.verified -%}<span class="res-verified">{% render 'hc-icon', name: 'verified', class: 'w-4 h-4' %}Verified buyer</span>{%- endif -%}
+                {%- if b.product != blank and product == blank -%}<a class="res-product" href="{{ b.product.url }}">{{ b.product.title | escape }}</a>{%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.disclaimer != blank -%}<p class="res-note">{{ s.disclaimer | escape }}</p>{%- endif -%}
+  {%- endif -%}
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Before & after results",
+  "settings": [
+    { "type": "paragraph", "content": "Use only real customers' photos, shared with their permission. A card tied to a product shows only on that product's page." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Real results" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Results you can trust" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Real skin. Real customers. No filters." },
+    { "type": "range", "id": "cards_desktop", "label": "Cards per row on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "text", "id": "before_label", "label": "Before label", "default": "Before" },
+    { "type": "text", "id": "after_label", "label": "After label", "default": "After" },
+    { "type": "text", "id": "disclaimer", "label": "Small note under the cards", "default": "Shared with permission by our customers. Individual results vary." }
+  ],
+  "blocks": [
+    {
+      "type": "result",
+      "name": "Result",
+      "settings": [
+        { "type": "image_picker", "id": "before", "label": "Before photo" },
+        { "type": "image_picker", "id": "after", "label": "After photo" },
+        { "type": "text", "id": "name", "label": "Customer name", "info": "First name is enough." },
+        { "type": "text", "id": "duration", "label": "Time used", "placeholder": "5 weeks" },
+        { "type": "textarea", "id": "text", "label": "Their words" },
+        { "type": "range", "id": "rating", "label": "Stars (0 = hide)", "min": 0, "max": 5, "step": 1, "default": 5 },
+        { "type": "checkbox", "id": "verified", "label": "Show 'Verified buyer'", "info": "Only for a customer who really bought from you.", "default": false },
+        { "type": "product", "id": "product", "label": "Product (optional)", "info": "Shows this card only on that product's page. Empty = every product." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Before & after results" }]
+}
+{% endschema %}
