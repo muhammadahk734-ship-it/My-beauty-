@@ -737,6 +737,134 @@
       </div>
     </div>
   </div>
+
+  {%- comment -%} "Why you'll love it" cards: this product's own details (tags, Benefits and How-to-use fields). Each card shows only when the product has that data. {%- endcomment -%}
+  {%- if s.show_cards -%}
+    {%- liquid
+      assign ben_src = product.metafields.custom.benefits.value | strip_html
+      assign ben_list = ben_src | newline_to_br | split: '<br />'
+      assign benefits = '|'
+      for l in ben_list
+        assign t = l | strip | remove_first: '- ' | remove_first: '• ' | remove_first: '* ' | strip
+        if t != blank
+          assign benefits = benefits | append: t | append: '|'
+        endif
+      endfor
+      if benefits == '|'
+        for t in high_list
+          assign benefits = benefits | append: t | append: '|'
+        endfor
+      endif
+      assign benefits = benefits | remove_first: '|' | split: '|'
+      assign how_src = product.metafields.custom.how_to_use.value | strip_html
+      assign how_raw = how_src | newline_to_br | split: '<br />'
+      assign how = '|'
+      for l in how_raw
+        assign t = l | strip | remove_first: '- ' | remove_first: '• ' | strip
+        if t != blank
+          assign how = how | append: t | append: '|'
+        endif
+      endfor
+      assign how = how | remove_first: '|' | split: '|'
+      assign actives = active_list
+      if actives.size == 0
+        assign actives = key_list
+      endif
+      assign n_cards = 0
+      if benefits.size > 0
+        assign n_cards = n_cards | plus: 1
+      endif
+      if skin_list.size > 0
+        assign n_cards = n_cards | plus: 1
+      endif
+      if concern_list.size > 0
+        assign n_cards = n_cards | plus: 1
+      endif
+      if actives.size > 0
+        assign n_cards = n_cards | plus: 1
+      endif
+      if how.size > 0
+        assign n_cards = n_cards | plus: 1
+      endif
+      if claims_list.size > 0
+        assign n_cards = n_cards | plus: 1
+      endif
+      assign card_img = current.featured_image | default: product.featured_image
+    -%}
+    {%- if n_cards >= 2 -%}
+      <div class="pdp-why max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pt-section-sm lg:pt-section-lg" aria-labelledby="pdp-why-title">
+        <div class="mb-gutter-lg lg:mb-gutter-xl flex flex-col gap-gutter-xs" data-reveal>
+          {%- if s.cards_eyebrow != blank -%}<span class="hc-eyebrow">{{ s.cards_eyebrow | escape }}</span>{%- endif -%}
+          <h2 id="pdp-why-title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ s.cards_title | escape }}</h2>
+        </div>
+        <div class="pdp-why-grid" data-reveal-stagger>
+          {%- if benefits.size > 0 -%}
+            <article class="pdp-why-card pdp-why-hero" data-reveal>
+              <div class="relative z-10 min-w-0">
+                <span class="pdp-why-icon is-light">{% render 'hc-icon', name: 'sparkle', class: 'w-5 h-5' %}</span>
+                <h3 class="mt-gutter-sm font-headline text-[22px] leading-[30px] lg:text-[26px] lg:leading-[34px] font-semibold">{{ product.title | escape }}</h3>
+                <ul class="mt-gutter-md flex flex-col gap-2.5">
+                  {%- for t in benefits limit: 5 -%}
+                    <li class="flex items-start gap-2.5 font-body text-body-md lg:text-body-lg"><span class="pdp-why-tick">{% render 'hc-icon', name: 'check', class: 'w-3.5 h-3.5' %}</span><span>{{ t | escape }}</span></li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+              {%- if card_img -%}
+                <div class="pdp-why-img" aria-hidden="true">{{ card_img | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 1024px) 280px, 45vw', widths: '300, 450, 600' }}</div>
+              {%- endif -%}
+            </article>
+          {%- endif -%}
+
+          {%- if skin_list.size > 0 -%}
+            <article class="pdp-why-card" data-reveal>
+              <span class="pdp-why-icon">{% render 'hc-icon', name: 'face', class: 'w-5 h-5' %}</span>
+              <h3 class="pdp-why-label">Made for</h3>
+              <ul class="pdp-why-chips">{%- for t in skin_list -%}<li>{{ t | escape }}</li>{%- endfor -%}</ul>
+            </article>
+          {%- endif -%}
+
+          {%- if concern_list.size > 0 -%}
+            <article class="pdp-why-card" data-reveal>
+              <span class="pdp-why-icon">{% render 'hc-icon', name: 'dermatology', class: 'w-5 h-5' %}</span>
+              <h3 class="pdp-why-label">Targets</h3>
+              <ul class="pdp-why-chips">{%- for t in concern_list -%}<li>{{ t | escape }}</li>{%- endfor -%}</ul>
+            </article>
+          {%- endif -%}
+
+          {%- if actives.size > 0 -%}
+            <article class="pdp-why-card" data-reveal>
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <span class="pdp-why-icon">{% render 'hc-icon', name: 'science', class: 'w-5 h-5' %}</span>
+                <span class="pdp-why-num" aria-hidden="true">{{ actives.size }}</span>
+              </div>
+              <h3 class="pdp-why-label">Key active{% if actives.size != 1 %}s{% endif %}</h3>
+              <ul class="pdp-why-chips">{%- for t in actives limit: 8 -%}<li>{{ t | escape }}</li>{%- endfor -%}</ul>
+            </article>
+          {%- endif -%}
+
+          {%- if claims_list.size > 0 -%}
+            <article class="pdp-why-card" data-reveal>
+              <span class="pdp-why-icon">{% render 'hc-icon', name: 'eco', class: 'w-5 h-5' %}</span>
+              <h3 class="pdp-why-label">Clean formula</h3>
+              <ul class="pdp-why-chips">{%- for t in claims_list -%}<li>{{ t | escape }}</li>{%- endfor -%}</ul>
+            </article>
+          {%- endif -%}
+
+          {%- if how.size > 0 -%}
+            <article class="pdp-why-card pdp-why-how" data-reveal>
+              <span class="pdp-why-icon">{% render 'hc-icon', name: 'self_care', class: 'w-5 h-5' %}</span>
+              <h3 class="pdp-why-label">How to use</h3>
+              <ol class="mt-gutter-sm flex flex-col gap-gutter-sm">
+                {%- for t in how limit: 5 -%}
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-body-text"><span class="pdp-why-step">{{ forloop.index }}</span><span class="pt-0.5">{{ t | escape }}</span></li>
+                {%- endfor -%}
+              </ol>
+            </article>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
 </section>
 
 {%- comment -%} Phone: sticky Add to Cart bar once the main button scrolls away {%- endcomment -%}
@@ -768,6 +896,10 @@
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "default": true },
     { "type": "text", "id": "shipping_note", "label": "Shipping note", "info": "{threshold} = free-shipping amount from theme settings.", "default": "Free express shipping on orders over {threshold}" },
     { "type": "text", "id": "code_note", "label": "Discount note", "info": "{percent} and {code} come from theme settings.", "default": "{percent}% off your first order with" },
+    { "type": "header", "content": "Why you'll love it cards" },
+    { "type": "checkbox", "id": "show_cards", "label": "Show product detail cards", "default": true, "info": "Built from the product's tags and its Benefits and How to use fields. Hidden when a product has too little data." },
+    { "type": "text", "id": "cards_eyebrow", "label": "Small heading", "default": "Inside the formula" },
+    { "type": "text", "id": "cards_title", "label": "Heading", "default": "Why you'll love it" },
     { "type": "header", "content": "Pack box" },
     { "type": "paragraph", "content": "Shows products bought together, added to the cart in one click. Pick each product's pack in its Pack products field (Products > the product > Metafields). Products without one use the list below." },
     { "type": "checkbox", "id": "show_pack", "label": "Show pack box", "default": false },

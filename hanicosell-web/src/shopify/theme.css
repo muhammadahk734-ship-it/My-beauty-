@@ -359,3 +359,34 @@
 #judgeme_product_reviews .jdgm-form input, #judgeme_product_reviews .jdgm-form textarea { border-radius: 12px; border-color: #DCD6F2; font-family: inherit; }
 #judgeme_product_reviews .jdgm-btn, #judgeme_product_reviews .jdgm-submit-rev { background: #6B5BD6 !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; padding: 12px 24px !important; font-weight: 600; }
 #judgeme_product_reviews .jdgm-sort-dropdown { border-radius: 999px; }
+
+/* ---------- "Why you'll love it" product detail cards ---------- */
+@layer components {
+  /* Wrapping row of growing cards: every row fills edge to edge whatever cards a product has. */
+  .pdp-why-grid { @apply flex flex-wrap gap-gutter-sm sm:gap-gutter-md lg:gap-gutter-lg; }
+  .pdp-why-card { @apply relative flex flex-col overflow-hidden rounded-lg lg:rounded-xl border border-card-border bg-white p-gutter-md lg:p-gutter-lg shadow-soft transition duration-300 ease-out; flex: 1 1 150px; min-width: 0; }
+  @media (min-width: 640px) { .pdp-why-card { flex-basis: 220px; } }
+  .pdp-why-card::before { content: ''; @apply pointer-events-none absolute -right-10 -top-10 w-32 h-32 rounded-full bg-primary/5 transition-transform duration-500; }
+  .pdp-why-card:hover { @apply -translate-y-1 border-primary/30 shadow-lift; }
+  .pdp-why-card:hover::before { transform: scale(1.6); }
+  .pdp-why-hero { @apply flex-row items-end gap-gutter-md border-0 text-white bg-gradient-to-br from-primary via-[#7C6BE0] to-[#A78BFA] sm:min-h-[300px]; flex: 1 1 100%; }
+  @media (min-width: 1024px) { .pdp-why-hero { flex: 2 1 460px; } }
+  .pdp-why-hero::before { @apply bg-white/10 w-56 h-56 -right-16 -top-16; }
+  .pdp-why-hero h3 { @apply text-white; }
+  .pdp-why-hero .pdp-why-tick { @apply bg-white text-primary; }
+  .pdp-why-img { @apply relative z-0 hidden sm:block w-[42%] max-w-[260px] shrink-0 self-end -mb-gutter-lg -mr-gutter-sm overflow-hidden rounded-t-xl shadow-lift transition-transform duration-700; }
+  .pdp-why-img img { @apply w-full aspect-[4/5] object-cover; }
+  .pdp-why-hero:hover .pdp-why-img { transform: translateY(-6px) rotate(-1.5deg); }
+  .pdp-why-icon { @apply relative w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-surface-tint text-primary flex items-center justify-center transition-transform duration-500; }
+  .pdp-why-icon.is-light { @apply bg-white/20 text-white; }
+  .pdp-why-card:hover .pdp-why-icon { transform: rotate(-8deg) scale(1.08); }
+  .pdp-why-label { @apply relative mt-gutter-sm lg:mt-gutter-md font-label text-label-sm uppercase tracking-[0.12em] text-muted-text; }
+  .pdp-why-chips { @apply relative mt-gutter-sm flex flex-wrap gap-2; }
+  .pdp-why-chips li { @apply rounded-full bg-surface-soft border border-card-border px-2.5 sm:px-3 py-1 font-body text-[13px] sm:text-[14px] leading-5 text-heading; }
+  .pdp-why-num { @apply font-headline text-[44px] leading-none font-semibold text-primary/20 tabular-nums; }
+  .pdp-why-tick { @apply mt-0.5 w-5 h-5 shrink-0 rounded-full flex items-center justify-center; }
+  .pdp-why-how { flex: 2 1 100%; }
+  @media (min-width: 640px) { .pdp-why-how { flex: 2 1 420px; } }
+  .pdp-why-step { @apply w-7 h-7 shrink-0 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-[13px]; }
+}
+@media (prefers-reduced-motion: reduce) { .pdp-why-card, .pdp-why-img, .pdp-why-icon { transition: none !important; transform: none !important; } }
