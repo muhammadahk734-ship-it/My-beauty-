@@ -668,3 +668,23 @@
 }
 @media (min-width: 1024px) { .ing-grid { grid-template-columns: repeat(var(--ing-cols, 3), minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .ing-card, .ing-img { transition: none !important; } }
+
+/* Image with text (sections/hc-image-text.liquid). Stacked on phones, side by side from 1024px. */
+@layer components {
+  .it-wrap { @apply grid items-center gap-gutter-lg lg:gap-16; grid-template-columns: minmax(0, 1fr); }
+  .it-media { @apply relative overflow-hidden rounded-[24px] bg-surface-tint; aspect-ratio: 1 / 1;
+    box-shadow: 0 0 0 1px rgba(107, 91, 214, .12), 0 18px 40px -26px rgba(61, 47, 160, .4); }
+  .it-img { @apply absolute inset-0 w-full h-full object-cover; }
+  .it-copy { @apply min-w-0 flex flex-col gap-gutter-sm; }
+  .it-text { @apply flex flex-col gap-3 font-body text-body-lg text-body-text text-pretty; }
+  .it-list { @apply flex flex-col gap-2.5 my-1; }
+  .it-list li { @apply flex items-start gap-3; }
+  .it-list svg { @apply shrink-0 mt-[3px] rounded-full bg-primary/10 p-[3px] text-primary w-5 h-5; }
+  .it-btn { @apply mt-gutter-sm self-start inline-flex items-center gap-1.5 rounded-full bg-primary px-6 py-3 font-label text-[14px] font-semibold text-white transition-colors hover:bg-[#5A4AC4]; }
+}
+@media (min-width: 768px) { .it-media { aspect-ratio: 4 / 3; } }
+@media (min-width: 1024px) {
+  .it-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .it-media { aspect-ratio: 4 / 5; }
+  .it-wrap--right .it-media { order: 2; }
+}

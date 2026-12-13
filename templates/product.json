@@ -224,6 +224,12 @@
     "ingredients": {
       "type": "hc-ingredients",
       "settings": {}
+    },
+    "image_text": {
+      "type": "hc-image-text",
+      "settings": {
+        "image_side": "left"
+      }
     }
   },
   "order": [
@@ -232,6 +238,7 @@
     "promo_banner",
     "results",
     "ingredients",
+    "image_text",
     "recommendations"
   ]
 }
