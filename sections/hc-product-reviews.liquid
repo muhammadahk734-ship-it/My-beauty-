@@ -3,14 +3,27 @@
   write-a-review form, all run by Judge.me), framed in the store's card style.
   Needs the Judge.me app embed on (Theme settings > App embeds). Real reviews only.
 {%- endcomment -%}
-{%- assign s = section.settings -%}
+{%- liquid
+  assign s = section.settings
+  assign cols = s.cards_desktop | default: 4
+-%}
 <section id="reviews" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg scroll-mt-header" data-reviews>
-  <div data-reveal class="pdp-rev rounded-lg lg:rounded-xl border border-card-border bg-white shadow-soft overflow-hidden">
+  <div data-reveal class="pdp-rev rounded-lg lg:rounded-xl border border-card-border bg-white shadow-soft overflow-hidden"
+    data-rev-layout="{{ s.layout }}" data-rev-photos="{{ s.card_photos }}" data-rev-gallery="{{ s.show_gallery }}" data-rev-photos-first="{{ s.photos_first }}" data-rev-badge="{{ s.photo_badge }}"
+    style="--rev-cols: {{ cols }};">
     <div class="pdp-rev-head">
-      {%- if s.eyebrow != blank -%}<span class="hc-eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
-      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading">{{ s.title | escape }}</h2>
-      {%- if s.note != blank -%}
-        <p class="flex items-start gap-2 font-body text-[13px] leading-[18px] text-muted-text">{% render 'hc-icon', name: 'verified', class: 'w-4 h-4 mt-px text-primary' %}<span>{{ s.note | escape }}</span></p>
+      <div class="flex flex-col gap-gutter-xs min-w-0">
+        {%- if s.eyebrow != blank -%}<span class="hc-eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading">{{ s.title | escape }}</h2>
+        {%- if s.note != blank -%}
+          <p class="flex items-start gap-2 font-body text-[13px] leading-[18px] text-muted-text">{% render 'hc-icon', name: 'verified', class: 'w-4 h-4 mt-px text-primary' %}<span>{{ s.note | escape }}</span></p>
+        {%- endif -%}
+      </div>
+      {%- if s.layout == 'carousel' -%}
+        <div class="pdp-rev-nav" data-rev-nav hidden>
+          <button type="button" class="pdp-rev-arrow" data-rev-prev aria-label="Previous reviews">{% render 'hc-icon', name: 'chevron_left', class: 'w-5 h-5' %}</button>
+          <button type="button" class="pdp-rev-arrow" data-rev-next aria-label="Next reviews">{% render 'hc-icon', name: 'chevron_right', class: 'w-5 h-5' %}</button>
+        </div>
       {%- endif -%}
     </div>
     <div class="pdp-rev-app min-w-0" data-review-app>
@@ -51,6 +64,78 @@
       "id": "note",
       "label": "Small note",
       "default": "Reviews from verified buyers carry a Verified badge."
+    },
+    {
+      "type": "header",
+      "content": "Review cards"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "carousel",
+          "label": "Cards in a row (swipe / arrows)"
+        },
+        {
+          "value": "grid",
+          "label": "Cards in a grid"
+        },
+        {
+          "value": "list",
+          "label": "List (Judge.me default)"
+        }
+      ],
+      "default": "carousel"
+    },
+    {
+      "type": "range",
+      "id": "cards_desktop",
+      "label": "Cards per row on desktop",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "card_photos",
+      "label": "Photos in each card",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Large photo at the top"
+        },
+        {
+          "value": "thumbs",
+          "label": "Small thumbnails"
+        },
+        {
+          "value": "hide",
+          "label": "Hide photos"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "checkbox",
+      "id": "photos_first",
+      "label": "Show reviews with photos first",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "photo_badge",
+      "label": "Mark reviews that have photos",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gallery",
+      "label": "Show the photo strip above the reviews",
+      "info": "Judge.me's strip of all review photos. Off avoids showing the same photo twice.",
+      "default": false
     }
   ]
 }

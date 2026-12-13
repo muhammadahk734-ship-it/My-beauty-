@@ -10,8 +10,8 @@ const WORDS = ['', 'Not for me', 'Could be better', 'It’s okay', 'Really like 
 export function initReviews() {
   const root = $('[data-reviews]');
   if (!root) return;
-  // Judge.me version (sections/hc-product-reviews.liquid) runs itself; the rest is for the own version.
-  if ($('[data-review-app]', root)) return;
+  // Judge.me version (sections/hc-product-reviews.liquid): Judge.me runs the widget, we add the card row.
+  if ($('[data-review-app]', root)) { initJudgemeCards(root); return; }
   initForm(root);
   initPaging(root);
   initLightbox(root);
@@ -128,4 +128,59 @@ function initLightbox(root) {
   });
   $('[data-review-lightbox-close]', dlg)?.addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+}
+
+/**
+ * Judge.me version: arrows for the row of review cards, and a sharper photo when the card shows
+ * it large (Judge.me asks for a 160px thumbnail). Judge.me re-renders its list, so this watches it.
+ */
+function initJudgemeCards(root) {
+  const box = $('.pdp-rev', root);
+  const app = $('[data-review-app]', root);
+  if (!box || !app) return;
+  const nav = $('[data-rev-nav]', root);
+  const prev = $('[data-rev-prev]', root);
+  const next = $('[data-rev-next]', root);
+  const cover = box.dataset.revPhotos === 'cover';
+  const list = () => $('.jdgm-review-list', app);
+
+  const syncNav = () => {
+    const l = list();
+    if (!nav || !l) return;
+    const max = l.scrollWidth - l.clientWidth;
+    nav.hidden = max < 8;
+    prev.disabled = l.scrollLeft < 8;
+    next.disabled = l.scrollLeft > max - 8;
+  };
+  const WIDTH = /([?&]width=)\d+/;
+  const sharpen = () => {
+    if (!cover) return;
+    $$('.jm-review-item .jm-cluster > .jm-box:first-child .jm-media-thumbnail-list__thumbnail img', app).forEach((img) => {
+      if (img.dataset.hcSharp || !WIDTH.test(img.src)) return;
+      img.dataset.hcSharp = '1';
+      const at = (w) => img.src.replace(WIDTH, (m, key) => key + w);
+      img.srcset = `${at(480)} 1x, ${at(960)} 2x`;
+    });
+  };
+  let bound = null;
+  const update = () => {
+    const l = list();
+    if (l && l !== bound) { bound = l; l.addEventListener('scroll', syncNav, { passive: true }); }
+    sharpen();
+    syncNav();
+  };
+  let raf = 0;
+  new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }).observe(app, { childList: true, subtree: true });
+  window.addEventListener('resize', syncNav, { passive: true });
+  update();
+
+  const step = (dir) => {
+    const l = list();
+    if (!l) return;
+    const card = $('.jm-review-item', l);
+    const by = card ? card.getBoundingClientRect().width + 16 : l.clientWidth * 0.8;
+    l.scrollBy({ left: dir * by, behavior: 'smooth' });
+  };
+  prev?.addEventListener('click', () => step(-1));
+  next?.addEventListener('click', () => step(1));
 }
