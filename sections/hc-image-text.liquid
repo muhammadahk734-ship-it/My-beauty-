@@ -14,12 +14,50 @@
   assign eyebrow = product.metafields.custom.story_eyebrow.value | default: s.eyebrow
   assign title = product.metafields.custom.story_title.value | default: s.heading
   assign body = product.metafields.custom.story_text.value | default: s.text
-  assign n_rows = 0
+  comment
+    Rows in page order as "position|order|handle" keys. Rows picked in the product's own
+    "Image + text - rows" field come first, in that order. Then every row whose
+    "Show on products" field includes this product, by its Position (no position = last).
+  endcomment
+  assign keys = ''
+  assign seen = '|'
   for r in rows
-    if r.image.value != blank and r.title.value != blank
-      assign n_rows = n_rows | plus: 1
+    if r.image.value == blank or r.title.value == blank
+      continue
+    endif
+    assign h = r.system.handle
+    assign o = forloop.index | plus: 10000
+    assign keys = keys | append: '00000|' | append: o | append: '|' | append: h | append: ','
+    assign seen = seen | append: h | append: '|'
+  endfor
+  for r in shop.metaobjects.deromize_story_row.values
+    if r.image.value == blank or r.title.value == blank
+      continue
+    endif
+    assign h = r.system.handle
+    assign needle = '|' | append: h | append: '|'
+    if seen contains needle
+      continue
+    endif
+    assign hit = false
+    for pr in r.products.value
+      if pr.id == product.id
+        assign hit = true
+        break
+      endif
+    endfor
+    if hit
+      assign pos = 99999
+      if r.position.value != blank
+        assign pos = r.position.value | plus: 10000
+      endif
+      assign o = forloop.index | plus: 10000
+      assign keys = keys | append: pos | append: '|' | append: o | append: '|' | append: h | append: ','
+      assign seen = seen | append: h | append: '|'
     endif
   endfor
+  assign keys = keys | split: ',' | sort
+  assign n_rows = keys.size
   assign single = false
   if img != blank
     if title != blank or body != blank
@@ -35,13 +73,12 @@
 <section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg">
   {%- if n_rows > 0 -%}
     <div class="it-stack">
-      {%- assign shown = 0 -%}
-      {%- for r in rows -%}
-        {%- if r.image.value == blank or r.title.value == blank -%}{%- continue -%}{%- endif -%}
+      {%- for k in keys -%}
         {%- liquid
-          assign shown = shown | plus: 1
+          assign h = k | split: '|' | last
+          assign r = shop.metaobjects.deromize_story_row[h]
           assign side = s.image_side
-          assign odd = shown | modulo: 2
+          assign odd = forloop.index | modulo: 2
           if s.alternate and odd == 0
             if side == 'right'
               assign side = 'left'
@@ -65,7 +102,7 @@
 {
   "name": "Image with text",
   "settings": [
-    { "type": "paragraph", "content": "Each product uses its own metafields. Many rows: \"Image + text – rows\" (Content > Metaobjects > Product story row). One row: \"Image + text – image / title / text\". The fields below are only used when a product has neither." },
+    { "type": "paragraph", "content": "Each product uses its own metafields. Many rows: Content > Metaobjects > Product story row (pick products in \"Show on products\"), or the product's \"Image + text – rows\" field. One row: \"Image + text – image / title / text\". The fields below are only used when a product has neither." },
     { "type": "checkbox", "id": "alternate", "label": "Alternate image side on each row", "default": true },
     { "type": "select", "id": "image_side", "label": "First image side on desktop", "default": "left", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }] },
     { "type": "image_picker", "id": "image", "label": "Fallback image" },
