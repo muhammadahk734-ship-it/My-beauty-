@@ -108,11 +108,19 @@
       "settings": {
         "cards_desktop": 5
       }
+    },
+    "promo_banner": {
+      "type": "hc-product-banner",
+      "settings": {
+        "btn1_link": "/pages/atelier",
+        "btn2_link": "/collections/all"
+      }
     }
   },
   "order": [
     "main",
     "reviews",
+    "promo_banner",
     "recommendations"
   ]
 }

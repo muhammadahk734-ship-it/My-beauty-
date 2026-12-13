@@ -550,3 +550,46 @@
 #judgeme_product_reviews .jdgm-histogram__row { gap: 8px; }
 #judgeme_product_reviews .jdgm-histogram__frequency { color: #6E6A85; }
 @media (max-width: 640px) { #judgeme_product_reviews .jdgm-rev { padding: 16px; } #judgeme_product_reviews .jdgm-rev__timestamp { margin-left: 0; width: 100%; } }
+
+/* ---------- Product page promo banner (sections/hc-product-banner.liquid) ---------- */
+@layer components {
+  .pdp-promo { @apply relative isolate overflow-hidden rounded-lg lg:rounded-xl grid items-center gap-gutter-lg lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] px-gutter-lg py-[34px] md:px-[40px] lg:px-[56px] lg:py-[52px]; }
+  .pdp-promo-glow { @apply absolute rounded-full pointer-events-none -z-10; filter: blur(60px); }
+  .pdp-promo-glow--a { width: 340px; height: 340px; top: -140px; right: 18%; background: rgba(245, 184, 61, .28); }
+  .pdp-promo-glow--b { width: 420px; height: 420px; bottom: -220px; left: -120px; background: rgba(150, 132, 255, .45); }
+  .pdp-promo-body { @apply relative flex flex-col items-start gap-gutter-md min-w-0 order-2 lg:order-1; }
+  .pdp-promo-eyebrow { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-[12px] uppercase tracking-[0.14em]; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); color: #FFE2A6; }
+  .pdp-promo-title { @apply font-display text-[32px] leading-[38px] md:text-[42px] md:leading-[48px] lg:text-[50px] lg:leading-[56px] tracking-[-0.02em] text-balance; }
+  .pdp-promo-text { @apply font-body text-body-lg max-w-[34rem] text-pretty; color: rgba(255, 255, 255, .82); }
+  .pdp-promo-actions { @apply mt-1 flex flex-wrap gap-gutter-sm; }
+  .pdp-promo-btn { @apply inline-flex items-center justify-center gap-1.5 min-h-[50px] rounded-full px-6 font-body text-[15px] font-semibold transition-all duration-300; }
+  .pdp-promo-btn--main { background: #fff; color: #231A57; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .45); }
+  .pdp-promo-btn--main:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .5); }
+  .pdp-promo-btn--ghost { color: #fff; border: 1px solid rgba(255, 255, 255, .45); }
+  .pdp-promo-btn--ghost:hover { background: rgba(255, 255, 255, .12); }
+  .pdp-promo-perks { @apply mt-gutter-xs flex flex-wrap gap-x-gutter-md gap-y-2 font-body text-[14px]; color: rgba(255, 255, 255, .88); }
+  .pdp-promo-perks li { @apply inline-flex items-center gap-1.5; }
+  .pdp-promo-perks svg { color: #F5B83D; }
+  .pdp-promo-media { @apply relative mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[400px] order-1 lg:order-2; }
+  .pdp-promo-frame { @apply relative rounded-[28px] overflow-hidden bg-white p-2.5; transform: rotate(2.5deg); box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .55); transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+  .pdp-promo:hover .pdp-promo-frame { transform: rotate(0deg) scale(1.02); }
+  .pdp-promo-img { @apply block w-full aspect-square object-cover rounded-[20px]; }
+  .pdp-promo-chip { @apply absolute z-10 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 font-body text-[13px] text-heading whitespace-nowrap; box-shadow: 0 14px 30px -14px rgba(35, 26, 87, .55); animation: promo-float 5s ease-in-out infinite; }
+  .pdp-promo-chip strong { @apply font-semibold; }
+  .pdp-promo-chip--rating { top: 9%; left: -6%; }
+  .pdp-promo-chip--offer { bottom: 9%; right: -5%; animation-delay: -2.5s; background: #F5B83D; color: #231A57; font-weight: 600; }
+  @media (max-width: 639px) { .pdp-promo-chip--rating { left: -2%; } .pdp-promo-chip--offer { right: -2%; } }
+}
+/* Style variants: the class comes from a setting, so these sit outside @layer (kept by the build). */
+.pdp-promo--deep { color: #fff; background: linear-gradient(125deg, #231A57 0%, #3D2FA0 48%, #6B5BD6 100%); box-shadow: 0 30px 60px -34px rgba(35, 26, 87, .7); }
+.pdp-promo--soft { @apply text-heading border border-card-border shadow-soft; background: linear-gradient(125deg, #F7F5FF 0%, #EEEAFB 55%, #E3DCFA 100%); }
+.pdp-promo--soft .pdp-promo-glow--a { background: rgba(245, 184, 61, .22); }
+.pdp-promo--soft .pdp-promo-glow--b { background: rgba(107, 91, 214, .18); }
+.pdp-promo--soft .pdp-promo-eyebrow { @apply bg-white border-card-border text-primary; }
+.pdp-promo--soft .pdp-promo-text { @apply text-body-text; }
+.pdp-promo--soft .pdp-promo-btn--main { @apply bg-primary text-on-primary; }
+.pdp-promo--soft .pdp-promo-btn--ghost { @apply text-heading border-heading/25 hover:bg-white; }
+.pdp-promo--soft .pdp-promo-perks { @apply text-body-text; }
+.pdp-promo--soft .pdp-promo-perks svg { @apply text-primary; }
+@keyframes promo-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .pdp-promo-chip { animation: none; } .pdp-promo-frame, .pdp-promo-btn { transition: none; } }

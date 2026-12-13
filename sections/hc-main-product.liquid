@@ -337,7 +337,6 @@
           </a>
         {%- endif -%}
         {%- if tagline != blank -%}<p class="mt-gutter-sm font-headline font-medium text-[18px] leading-[24px] text-primary">{{ tagline | escape }}</p>{%- endif -%}
-        {%- if product.metafields.judgeme.badge != blank -%}<div class="mt-gutter-sm text-star-rating">{{ product.metafields.judgeme.badge }}</div>{%- endif -%}
         {%- if claims_list.size > 0 -%}
           <ul class="mt-gutter-sm flex flex-wrap gap-gutter-xs" aria-label="Product claims">
             {%- for c in claims_list -%}
