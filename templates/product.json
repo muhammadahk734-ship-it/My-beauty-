@@ -184,6 +184,24 @@
     },
     "results": {
       "type": "hc-results",
+      "blocks": {
+        "result_RYEzUF": {
+          "type": "result",
+          "settings": {
+            "before": "shopify://shop_images/hf_20261213_101936_519454e0-f182-44d3-a9f1-ae21d2410639.png",
+            "after": "shopify://shop_images/daydream-girl-with-confetti.jpg",
+            "name": "Sara",
+            "duration": "5 weeks",
+            "text": "This is a good products in the world",
+            "rating": 2,
+            "verified": true,
+            "product": "microcurrent-face-roller"
+          }
+        }
+      },
+      "block_order": [
+        "result_RYEzUF"
+      ],
       "settings": {
         "eyebrow": "The glow diaries",
         "heading": "Glow, documented.",
