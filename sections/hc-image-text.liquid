@@ -52,14 +52,14 @@
             {%- if t == blank -%}{%- continue -%}{%- endif -%}
             {%- assign first = t | slice: 0 -%}
             {%- if first == '-' or first == '•' -%}
-              {%- unless in_list -%}<ul class="it-list" role="list">{%- assign in_list = true -%}{%- endunless -%}
+              {%- unless in_list -%}{{ '<ul class="it-list" role="list">' }}{%- assign in_list = true -%}{%- endunless -%}
               <li>{% render 'hc-icon', name: 'check', class: 'w-4 h-4' %}<span>{{ t | remove_first: first | strip | escape }}</span></li>
             {%- else -%}
-              {%- if in_list -%}</ul>{%- assign in_list = false -%}{%- endif -%}
+              {%- if in_list -%}{{ '</ul>' }}{%- assign in_list = false -%}{%- endif -%}
               <p>{{ t | escape }}</p>
             {%- endif -%}
           {%- endfor -%}
-          {%- if in_list -%}</ul>{%- endif -%}
+          {%- if in_list -%}{{ '</ul>' }}{%- endif -%}
         </div>
       {%- endif -%}
       {%- if s.button_label != blank and s.button_link != blank -%}
