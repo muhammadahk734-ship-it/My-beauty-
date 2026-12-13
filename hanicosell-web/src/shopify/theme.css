@@ -323,7 +323,7 @@
 .hc-badges--flat .hc-badge--white { box-shadow: inset 0 0 0 1px #E4E0F5; }
 
 /* ---------- Product reviews ---------- */
-.hc-stars { position: relative; display: inline-flex; vertical-align: middle; line-height: 0; }
+.hc-stars { position: relative; display: inline-flex; vertical-align: middle; line-height: 0; width: max-content; max-width: 100%; align-self: flex-start; }
 .hc-stars__base, .hc-stars__fill { display: inline-flex; gap: 2px; }
 .hc-stars__base { color: #E4E0F5; }
 .hc-stars__fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: #F5B83D; white-space: nowrap; }
@@ -603,9 +603,10 @@
   .res-head { @apply mb-gutter-lg lg:mb-gutter-xl flex items-end justify-between gap-gutter-md; }
   .res-nav { @apply hidden md:flex shrink-0 gap-2; }
   .res-empty { @apply rounded-lg border border-dashed border-card-border bg-surface-soft p-gutter-lg font-body text-body-md text-muted-text; }
-  .res-track { @apply flex items-stretch overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-smooth pb-3; gap: var(--res-gap); scrollbar-width: thin; scrollbar-color: #DCD6F2 transparent; }
-  .res-card { @apply snap-start min-w-0 flex flex-col rounded-[24px] bg-white overflow-hidden transition-all duration-500; flex: 0 0 calc((100% - (var(--res-show) - 1) * var(--res-gap)) / var(--res-show)); box-shadow: 0 1px 0 rgba(31, 31, 47, .04), 0 0 0 1px #ECE8F7; }
-  .res-card:hover { box-shadow: 0 0 0 1px rgba(107, 91, 214, .35), 0 24px 44px -28px rgba(61, 47, 160, .45); }
+  .res-track { @apply flex items-stretch overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-smooth pt-1 pb-8 px-1 -mx-1; gap: var(--res-gap); scrollbar-width: thin; scrollbar-color: #DCD6F2 transparent; }
+  .res-card { @apply snap-start min-w-0 flex flex-col rounded-[24px] bg-white overflow-hidden transition-all duration-500; flex: 0 0 calc((100% - (var(--res-show) - 1) * var(--res-gap)) / var(--res-show));
+    box-shadow: 0 0 0 1px rgba(107, 91, 214, .16), 0 2px 6px -2px rgba(35, 26, 87, .08), 0 18px 36px -24px rgba(61, 47, 160, .38); }
+  .res-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(107, 91, 214, .32), 0 4px 10px -4px rgba(35, 26, 87, .1), 0 28px 48px -26px rgba(61, 47, 160, .5); }
   .res-compare { @apply relative overflow-hidden bg-surface-tint select-none; aspect-ratio: 4 / 5; touch-action: pan-y; }
   .res-img { @apply absolute inset-0 w-full h-full object-cover; }
   .res-after { @apply absolute inset-0; clip-path: inset(0 0 0 var(--pos)); }
