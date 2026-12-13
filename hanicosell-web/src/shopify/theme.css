@@ -663,12 +663,8 @@
 .ing-tone-2 { background: linear-gradient(140deg, #E5F2EC, #CDE6DA); }
 .ing-tone-3 { background: linear-gradient(140deg, #FBE7EC, #F3CFD8); }
 @media (min-width: 768px) {
-  .ing-grid { grid-template-columns: repeat(min(var(--ing-cols, 4), 2), minmax(0, 1fr)); }
-  .ing-card { flex-direction: column; gap: 14px; padding: 12px 12px 18px; }
-  .ing-media { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; }
-  .ing-letter { font-size: 64px; }
-  .ing-body { padding: 0 6px; }
+  .ing-grid { grid-template-columns: repeat(min(var(--ing-cols, 3), 2), minmax(0, 1fr)); }
+  .ing-media { width: 96px; height: 96px; }
 }
-@media (min-width: 1024px) { .ing-grid { grid-template-columns: repeat(min(var(--ing-cols, 4), 3), minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .ing-grid { grid-template-columns: repeat(var(--ing-cols, 4), minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .ing-grid { grid-template-columns: repeat(var(--ing-cols, 3), minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .ing-card, .ing-img { transition: none !important; } }

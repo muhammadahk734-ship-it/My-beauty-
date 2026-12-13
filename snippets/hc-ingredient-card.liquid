@@ -25,13 +25,13 @@
         endfor
         assign u = img | image_url: width: max_w, height: max_w, crop: 'center'
         assign srcset = srcset | append: u | append: ' ' | append: max_w | append: 'w'
-        assign fallback = img | image_url: width: 480, height: 480, crop: 'center'
-        if max_w < 480
+        assign fallback = img | image_url: width: 240, height: 240, crop: 'center'
+        if max_w < 240
           assign fallback = u
         endif
         assign alt = img.alt | default: name
       -%}
-      <img class="ing-img" src="{{ fallback }}" srcset="{{ srcset }}" sizes="(min-width: 1024px) 300px, (min-width: 768px) 45vw, 96px" width="{{ max_w }}" height="{{ max_w }}" loading="lazy" decoding="async" alt="{{ alt | escape }}">
+      <img class="ing-img" src="{{ fallback }}" srcset="{{ srcset }}" sizes="96px" width="{{ max_w }}" height="{{ max_w }}" loading="lazy" decoding="async" alt="{{ alt | escape }}">
     {%- else -%}
       <span class="ing-letter" aria-hidden="true">{{ letter }}</span>
     {%- endif -%}
