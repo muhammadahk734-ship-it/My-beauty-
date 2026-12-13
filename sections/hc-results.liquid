@@ -56,9 +56,51 @@
         {%- assign initial = who | slice: 0 | upcase -%}
         <li class="res-card" {{ block.shopify_attributes }}>
           <div class="res-compare" data-res-compare style="--pos: 50%;">
-            {{ b.before | image_url: width: 900 | image_tag: widths: '400, 600, 800, 900', sizes: '(min-width: 1024px) 380px, (min-width: 640px) 45vw, 85vw', loading: 'lazy', alt: alt_before, class: 'res-img' }}
+            {%- liquid
+                assign im = b.before
+                assign max_w = im.width
+                assign max_h = max_w | times: 5 | divided_by: 4
+                if max_h > im.height
+                  assign max_h = im.height
+                  assign max_w = max_h | times: 4 | divided_by: 5
+                endif
+                assign srcset = ''
+                for step in (1..5)
+                  assign iw = step | times: 200 | plus: 200
+                  if iw >= max_w
+                    break
+                  endif
+                  assign ih = iw | times: 5 | divided_by: 4
+                  assign u = im | image_url: width: iw, height: ih, crop: 'center'
+                  assign srcset = srcset | append: u | append: ' ' | append: iw | append: 'w, '
+                endfor
+                assign u = im | image_url: width: max_w, height: max_h, crop: 'center'
+                assign srcset = srcset | append: u | append: ' ' | append: max_w | append: 'w'
+              -%}
+              <img class="res-img" src="{{ u }}" srcset="{{ srcset }}" sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 85vw" width="{{ max_w }}" height="{{ max_h }}" loading="lazy" decoding="async" alt="{{ alt_before | escape }}">
             <div class="res-after">
-              {{ b.after | image_url: width: 900 | image_tag: widths: '400, 600, 800, 900', sizes: '(min-width: 1024px) 380px, (min-width: 640px) 45vw, 85vw', loading: 'lazy', alt: alt_after, class: 'res-img' }}
+              {%- liquid
+                assign im = b.after
+                assign max_w = im.width
+                assign max_h = max_w | times: 5 | divided_by: 4
+                if max_h > im.height
+                  assign max_h = im.height
+                  assign max_w = max_h | times: 4 | divided_by: 5
+                endif
+                assign srcset = ''
+                for step in (1..5)
+                  assign iw = step | times: 200 | plus: 200
+                  if iw >= max_w
+                    break
+                  endif
+                  assign ih = iw | times: 5 | divided_by: 4
+                  assign u = im | image_url: width: iw, height: ih, crop: 'center'
+                  assign srcset = srcset | append: u | append: ' ' | append: iw | append: 'w, '
+                endfor
+                assign u = im | image_url: width: max_w, height: max_h, crop: 'center'
+                assign srcset = srcset | append: u | append: ' ' | append: max_w | append: 'w'
+              -%}
+              <img class="res-img" src="{{ u }}" srcset="{{ srcset }}" sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 85vw" width="{{ max_w }}" height="{{ max_h }}" loading="lazy" decoding="async" alt="{{ alt_after | escape }}">
             </div>
             <span class="res-tag res-tag--before" aria-hidden="true">{{ s.before_label | escape }}</span>
             <span class="res-tag res-tag--after" aria-hidden="true">{{ s.after_label | escape }}</span>
