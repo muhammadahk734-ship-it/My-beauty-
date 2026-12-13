@@ -305,7 +305,7 @@
       <div class="hero-in" style="--d:1">
         {%- render 'hc-badges', product: product, new_days: settings.hc_badge_new_days, max: 4, class: 'mb-gutter-sm flex flex-wrap gap-gutter-xs' -%}
         <h1 class="font-display text-display-lg-mobile lg:text-[38px] lg:leading-[48px] text-heading text-balance">{{ product.title | escape }}</h1>
-        {%- comment -%} Real rating from Deromize's own reviews (Content > Metaobjects > Product review). {%- endcomment -%}
+        {%- comment -%} Real rating: Deromize's own reviews (Content > Metaobjects > Product review), else the review app's fields. {%- endcomment -%}
         {%- liquid
           assign rv_count = 0
           assign rv_sum = 0
@@ -318,8 +318,20 @@
             {%- endif -%}
           {%- endfor -%}
         {%- endpaginate -%}
+        {%- liquid
+          if rv_count > 0
+            assign rv_avg = rv_sum | times: 1.0 | divided_by: rv_count
+          else
+            # Review app (Judge.me) keeps the standard review fields in sync.
+            assign rv = product.metafields.reviews.rating.value
+            if rv != blank
+              assign rv_scale = rv.scale_max | default: 5
+              assign rv_avg = rv.rating | times: 5.0 | divided_by: rv_scale
+              assign rv_count = product.metafields.reviews.rating_count.value | default: 0
+            endif
+          endif
+        -%}
         {%- if rv_count > 0 -%}
-          {%- assign rv_avg = rv_sum | times: 1.0 | divided_by: rv_count -%}
           <a href="#reviews" class="mt-gutter-xs inline-flex items-center gap-2 font-body text-body-md text-body-text hover:text-primary">
             {% render 'hc-rating-stars', value: rv_avg, size: 'w-4 h-4' %}<span class="font-semibold text-heading">{{ rv_avg | round: 1 }}</span><span class="underline underline-offset-2">{{ rv_count }} review{% if rv_count != 1 %}s{% endif %}</span>
           </a>

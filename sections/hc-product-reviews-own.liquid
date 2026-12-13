@@ -1,0 +1,240 @@
+{%- comment -%}
+  Deromize's own product reviews (no app).
+  - Reviews live in Shopify admin: Content > Metaobjects > Product review (type deromize_review).
+    Only Active entries show; the theme picks the ones whose Product is this product.
+  - "Write a review" posts Shopify's own contact form, so each review arrives in the store's email
+    (with Shopify's spam protection). Approving = adding it as a Product review entry.
+  Nothing here is invented: no review, star or count shows unless an entry exists.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign count = 0
+  assign sum = 0
+  assign c1 = 0
+  assign c2 = 0
+  assign c3 = 0
+  assign c4 = 0
+  assign c5 = 0
+  assign cards = ''
+  assign sep = '<!--hc-rev-->'
+-%}
+{%- paginate shop.metaobjects.deromize_review.values by 250 -%}
+  {%- for r in shop.metaobjects.deromize_review.values -%}
+    {%- if r.product.value.id != product.id -%}{%- continue -%}{%- endif -%}
+    {%- liquid
+      assign stars = r.rating.value | default: 0 | at_least: 1 | at_most: 5
+      assign count = count | plus: 1
+      assign sum = sum | plus: stars
+      case stars
+        when 1
+          assign c1 = c1 | plus: 1
+        when 2
+          assign c2 = c2 | plus: 1
+        when 3
+          assign c3 = c3 | plus: 1
+        when 4
+          assign c4 = c4 | plus: 1
+        else
+          assign c5 = c5 | plus: 1
+      endcase
+    -%}
+    {%- capture card -%}
+      <article class="pdp-rev-card" data-review>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          {% render 'hc-rating-stars', value: stars, size: 'w-4 h-4' %}
+          {%- if r.date.value != blank -%}<time class="font-body text-[13px] text-muted-text" datetime="{{ r.date.value | date: '%Y-%m-%d' }}">{{ r.date.value | date: '%b %-d, %Y' }}</time>{%- endif -%}
+        </div>
+        {%- if r.title.value != blank -%}<h3 class="mt-gutter-sm font-body text-body-lg font-semibold text-heading">{{ r.title.value | escape }}</h3>{%- endif -%}
+        <p class="mt-1 font-body text-body-md text-body-text break-words">{{ r.body.value | escape | newline_to_br }}</p>
+        {%- assign photos = r.photos.value -%}
+        {%- if photos != blank and photos.size > 0 -%}
+          <ul class="mt-gutter-sm flex flex-wrap gap-2" aria-label="Photos from {{ r.author.value | escape }}">
+            {%- for ph in photos limit: 6 -%}
+              {%- assign im = ph.image | default: ph.preview_image -%}
+              {%- if im -%}
+                <li><button type="button" class="pdp-rev-thumb" data-review-photo="{{ im | image_url: width: 1400 }}" aria-label="Open photo {{ forloop.index }}">{{ im | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 80, height: 80 }}</button></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <p class="mt-gutter-sm flex flex-wrap items-center gap-2 font-body text-[14px] text-heading">
+          <span class="pdp-rev-avatar" aria-hidden="true">{{ r.author.value | strip | slice: 0 | upcase }}</span>
+          <span class="font-semibold">{{ r.author.value | escape }}</span>
+          {%- if r.verified.value -%}<span class="pdp-rev-verified">{% render 'hc-icon', name: 'verified', class: 'w-3.5 h-3.5' %}Verified buyer</span>{%- endif -%}
+        </p>
+      </article>
+    {%- endcapture -%}
+    {%- assign sort_key = r.date.value | date: '%Y%m%d' | default: '00000000' -%}
+    {%- assign pos = forloop.index | plus: 100000 -%}
+    {%- assign cards = cards | append: sort_key | append: pos | append: '~~' | append: card | append: sep -%}
+  {%- endfor -%}
+{%- endpaginate -%}
+{%- liquid
+  assign avg = 0
+  if count > 0
+    assign avg = sum | times: 1.0 | divided_by: count
+  endif
+  # Newest first: each card starts with its date (then position) so sorting puts the latest on top.
+  assign card_list = cards | split: sep | sort | reverse
+-%}
+<section id="reviews" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg scroll-mt-header" data-reviews data-page-size="{{ s.page_size }}">
+  <div data-reveal class="pdp-rev rounded-lg lg:rounded-xl border border-card-border bg-white shadow-soft overflow-hidden">
+    <div class="grid lg:grid-cols-[340px_minmax(0,1fr)]">
+      <aside class="pdp-rev-summary">
+        {%- if s.eyebrow != blank -%}<span class="hc-eyebrow mb-gutter-sm">{{ s.eyebrow | escape }}</span>{%- endif -%}
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading">{{ s.title | escape }}</h2>
+
+        {%- if count > 0 -%}
+          <div class="mt-gutter-lg flex items-end gap-gutter-sm">
+            <p class="font-headline text-[56px] leading-[56px] font-semibold text-heading tabular-nums">{{ avg | round: 1 }}</p>
+            <div class="pb-1.5">
+              {% render 'hc-rating-stars', value: avg, size: 'w-5 h-5' %}
+              <p class="mt-0.5 font-body text-body-md text-muted-text">Based on {{ count }} review{% if count != 1 %}s{% endif %}</p>
+            </div>
+          </div>
+          <ul class="pdp-rev-bars" aria-label="Rating breakdown">
+            {%- for i in (1..5) -%}
+              {%- liquid
+                assign star = 6 | minus: i
+                case star
+                  when 5
+                    assign n = c5
+                  when 4
+                    assign n = c4
+                  when 3
+                    assign n = c3
+                  when 2
+                    assign n = c2
+                  else
+                    assign n = c1
+                endcase
+                assign pct = n | times: 100 | divided_by: count
+              -%}
+              <li><span class="w-7 tabular-nums">{{ star }}★</span><span class="pdp-rev-bar"><span style="width: {{ pct }}%"></span></span><span class="w-6 text-right tabular-nums">{{ n }}</span><span class="sr-only">{{ n }} reviews with {{ star }} stars</span></li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <div class="mt-gutter-lg">
+            {% render 'hc-rating-stars', value: 0, size: 'w-6 h-6' %}
+            <p class="mt-gutter-sm font-headline text-[20px] leading-[28px] font-semibold text-heading">No reviews yet</p>
+            <p class="mt-1 font-body text-body-md text-body-text">{{ s.empty_text | escape }}</p>
+          </div>
+        {%- endif -%}
+
+        <button type="button" data-review-write aria-expanded="false" aria-controls="ReviewFormPanel" class="hc-btn hc-btn-primary mt-gutter-lg w-full min-h-[48px] gap-2">
+          {% render 'hc-icon', name: 'brush', class: 'w-5 h-5' %}<span>{% if count > 0 %}Write a review{% else %}Be the first to review{% endif %}</span>
+        </button>
+        {%- if s.note != blank -%}
+          <p class="mt-gutter-md flex items-start gap-2 font-body text-[13px] leading-[18px] text-muted-text">{% render 'hc-icon', name: 'verified', class: 'w-4 h-4 mt-px text-primary' %}<span>{{ s.note | escape }}</span></p>
+        {%- endif -%}
+      </aside>
+
+      <div class="pdp-rev-main min-w-0">
+        {%- comment -%} Write-a-review form: Shopify's contact form, so submissions reach the store email with spam protection. {%- endcomment -%}
+        <div id="ReviewFormPanel" class="pdp-rev-formwrap" data-review-form hidden>
+          {%- form 'contact', id: 'ReviewForm', class: 'pdp-rev-form', novalidate: 'novalidate' -%}
+            {%- if form.posted_successfully? -%}
+              <div class="pdp-rev-done" data-review-posted role="status" tabindex="-1">
+                <span class="pdp-rev-step-icon">{% render 'hc-icon', name: 'check', class: 'w-5 h-5' %}</span>
+                <div>
+                  <p class="font-body text-body-lg font-semibold text-heading">{{ s.thanks_title | escape }}</p>
+                  <p class="font-body text-body-md text-body-text">{{ s.thanks_text | escape }}</p>
+                </div>
+              </div>
+            {%- else -%}
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-headline text-[20px] leading-[28px] font-semibold text-heading">Review {{ product.title | escape }}</p>
+                  <p class="font-body text-[13px] text-muted-text">Fields marked * are required.</p>
+                </div>
+                <button type="button" class="pdp-rev-close" data-review-close aria-label="Close the review form">{% render 'hc-icon', name: 'close', class: 'w-5 h-5' %}</button>
+              </div>
+              {%- if form.errors -%}
+                <p class="pdp-rev-error" role="alert">{{ form.errors | default_errors }}</p>
+              {%- endif -%}
+              <input type="hidden" name="contact[Review for]" value="{{ product.title | escape }} ({{ shop.url }}{{ product.url }})">
+              <input type="hidden" name="contact[Type]" value="Product review">
+
+              <fieldset class="pdp-rev-rate" data-star-input>
+                <legend class="pdp-rev-label">Your rating *</legend>
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="flex" role="radiogroup" aria-label="Rating">
+                    {%- for i in (1..5) -%}
+                      <label class="pdp-rev-star" data-star="{{ i }}">
+                        <input type="radio" name="contact[Stars]" value="{{ i }} out of 5" data-value="{{ i }}" class="sr-only" required>
+                        {% render 'hc-icon', name: 'star', fill: true, class: 'w-8 h-8' %}
+                        <span class="sr-only">{{ i }} star{% if i > 1 %}s{% endif %}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                  <span class="font-body text-body-md text-muted-text" data-star-text aria-live="polite">Tap to rate</span>
+                </div>
+                <p class="pdp-rev-hint" data-error-for="stars" hidden>Please choose 1 to 5 stars.</p>
+              </fieldset>
+
+              <div class="grid sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-1"><span class="pdp-rev-label">Your name *</span>
+                  <input type="text" name="contact[name]" autocomplete="name" required maxlength="60" class="pdp-rev-input" placeholder="e.g. Sara K."></label>
+                <label class="flex flex-col gap-1"><span class="pdp-rev-label">Email * <span class="normal-case tracking-normal text-muted-text">(not shown)</span></span>
+                  <input type="email" name="contact[email]" autocomplete="email" required class="pdp-rev-input" placeholder="you@example.com"></label>
+              </div>
+              <label class="flex flex-col gap-1"><span class="pdp-rev-label">Review title</span>
+                <input type="text" name="contact[Review title]" maxlength="80" class="pdp-rev-input" placeholder="Sum it up in a few words"></label>
+              <label class="flex flex-col gap-1"><span class="pdp-rev-label">Your review *</span>
+                <textarea name="contact[body]" required minlength="10" maxlength="2000" rows="5" class="pdp-rev-input" placeholder="How did it work for you? Texture, results, how long you used it…"></textarea></label>
+              <label class="flex items-start gap-2 font-body text-body-md text-body-text">
+                <input type="checkbox" name="contact[Photos]" value="Yes — email me so I can send photos" class="mt-1 accent-[#6B5BD6]">
+                <span>I have photos to share — email me</span>
+              </label>
+              <p class="font-body text-[13px] leading-[18px] text-muted-text">{{ s.consent | escape }}</p>
+              <button type="submit" class="hc-btn hc-btn-primary min-h-[48px] w-full sm:w-auto sm:self-start gap-2">{% render 'hc-icon', name: 'check', class: 'w-5 h-5' %}<span>Send my review</span></button>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+
+        {%- if count > 0 -%}
+          <div class="flex flex-col gap-gutter-md" data-review-list>
+            {%- for c in card_list -%}{{ c | split: '~~' | last }}{%- endfor -%}
+          </div>
+          {%- if count > s.page_size -%}
+            <button type="button" data-review-more class="hc-btn hc-btn-soft mt-gutter-md w-full sm:w-auto min-h-[44px]">Show more reviews</button>
+          {%- endif -%}
+        {%- elsif s.show_steps -%}
+          <ol class="pdp-rev-steps" aria-label="How reviews work">
+            <li><span class="pdp-rev-step-icon">{% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}</span><span class="pdp-rev-step-title">{{ s.step1_title | escape }}</span><span class="pdp-rev-step-text">{{ s.step1_text | escape }}</span></li>
+            <li><span class="pdp-rev-step-icon">{% render 'hc-icon', name: 'spa', class: 'w-5 h-5' %}</span><span class="pdp-rev-step-title">{{ s.step2_title | escape }}</span><span class="pdp-rev-step-text">{{ s.step2_text | escape }}</span></li>
+            <li><span class="pdp-rev-step-icon">{% render 'hc-icon', name: 'star', fill: true, class: 'w-5 h-5' %}</span><span class="pdp-rev-step-title">{{ s.step3_title | escape }}</span><span class="pdp-rev-step-text">{{ s.step3_text | escape }}</span></li>
+          </ol>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <dialog class="pdp-rev-lightbox" data-review-lightbox aria-label="Review photo">
+    <button type="button" class="pdp-rev-close" data-review-lightbox-close aria-label="Close photo">{% render 'hc-icon', name: 'close', class: 'w-5 h-5' %}</button>
+    <img alt="Photo from a customer review" data-review-lightbox-img width="1400" height="1400" style="height:auto">
+  </dialog>
+</section>
+{% schema %}
+{
+  "name": "Reviews (own, no app)",
+  "settings": [
+    { "type": "paragraph", "content": "Your own reviews, no app. Customers send reviews with the form (they arrive in your store email). To show one: Content > Metaobjects > Product review > Add entry, pick the product, fill it in and set it Active." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Community Notes" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Customer Reviews" },
+    { "type": "text", "id": "empty_text", "label": "Text when there are no reviews", "default": "Tried it? Tell others how it worked for your skin." },
+    { "type": "text", "id": "note", "label": "Small note", "default": "Every review is read by our team before it's published." },
+    { "type": "range", "id": "page_size", "label": "Reviews shown before 'Show more'", "min": 3, "max": 20, "step": 1, "default": 5 },
+    { "type": "text", "id": "thanks_title", "label": "Thank-you title", "default": "Thank you for your review!" },
+    { "type": "text", "id": "thanks_text", "label": "Thank-you text", "default": "We'll publish it after a quick check, usually within 2 days." },
+    { "type": "text", "id": "consent", "label": "Form small print", "default": "By sending, you agree we may publish your review and name on this page. Your email stays private." },
+    { "type": "checkbox", "id": "show_steps", "label": "Show 'how reviews work' steps when there are no reviews", "default": true },
+    { "type": "text", "id": "step1_title", "label": "Step 1 title", "default": "Order" },
+    { "type": "text", "id": "step1_text", "label": "Step 1 text", "default": "Pick your favourites and check out." },
+    { "type": "text", "id": "step2_title", "label": "Step 2 title", "default": "Try it" },
+    { "type": "text", "id": "step2_text", "label": "Step 2 text", "default": "Use it in your routine for a little while." },
+    { "type": "text", "id": "step3_title", "label": "Step 3 title", "default": "Share" },
+    { "type": "text", "id": "step3_text", "label": "Step 3 text", "default": "Tap Write a review, rate it and tell others how it went." }
+  ]
+}
+{% endschema %}
