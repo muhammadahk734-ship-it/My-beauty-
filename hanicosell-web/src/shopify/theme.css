@@ -428,3 +428,30 @@
 #judgeme_product_reviews .jdgm-form input, #judgeme_product_reviews .jdgm-form textarea { border-radius: 12px; border-color: #DCD6F2; font-family: inherit; }
 #judgeme_product_reviews .jdgm-btn, #judgeme_product_reviews .jdgm-submit-rev { background: #6B5BD6 !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; padding: 12px 24px !important; font-weight: 600; }
 #judgeme_product_reviews .jdgm-sort-dropdown { border-radius: 999px; }
+/* More Judge.me polish: review cards, author line, photos, replies, paging, form. Store colours: purple #6B5BD6, gold #F5B83D, ink #1F1F2F. */
+#judgeme_product_reviews, #judgeme_product_reviews .jdgm-rev-widg { --jdgm-primary-color: #6B5BD6; --jdgm-secondary-color: #F1EEFC; --jdgm-star-color: #F5B83D; --jdgm-write-review-text-color: #fff; --jdgm-write-review-bg-color: #6B5BD6; }
+#judgeme_product_reviews .jdgm-rev-widg__reviews { display: flex; flex-direction: column; gap: 12px; }
+#judgeme_product_reviews .jdgm-rev { transition: border-color .3s, box-shadow .3s, transform .3s; }
+#judgeme_product_reviews .jdgm-rev:hover { border-color: rgba(107, 91, 214, .35); box-shadow: 0 2px 4px rgba(31, 31, 47, .04), 0 18px 36px -22px rgba(107, 91, 214, .35); }
+#judgeme_product_reviews .jdgm-rev__header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+#judgeme_product_reviews .jdgm-rev__timestamp { margin-left: auto; font-size: 13px; color: #6E6A85; }
+#judgeme_product_reviews .jdgm-rev__author-wrapper { display: flex; align-items: center; gap: 8px; color: #1F1F2F; font-size: 14px; }
+#judgeme_product_reviews .jdgm-rev__icon { border-radius: 999px; background: #EEEAFB; color: #6B5BD6; }
+#judgeme_product_reviews .jdgm-rev__buyer-badge { padding: 2px 8px; font-size: 11px; color: #fff; }
+#judgeme_product_reviews .jdgm-rev__title { font-size: 17px; line-height: 24px; margin: 10px 0 4px; }
+#judgeme_product_reviews .jdgm-rev__body { font-size: 15px; line-height: 23px; color: #4A4760; }
+#judgeme_product_reviews .jdgm-rev__pics, #judgeme_product_reviews .jdgm-rev__vids { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#judgeme_product_reviews .jdgm-rev__pic-link { border-radius: 10px; overflow: hidden; border: 1px solid #ECE8F7; transition: transform .25s; }
+#judgeme_product_reviews .jdgm-rev__pic-link:hover { transform: scale(1.05); }
+#judgeme_product_reviews .jdgm-rev__reply { margin-top: 12px; padding: 12px 14px; border-left: 3px solid #6B5BD6; border-radius: 10px; background: #FAF9FF; }
+#judgeme_product_reviews .jdgm-rev__votes, #judgeme_product_reviews .jdgm-rev__actions { color: #6E6A85; font-size: 13px; }
+#judgeme_product_reviews .jdgm-paginate { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 16px; }
+#judgeme_product_reviews .jdgm-paginate__page { min-width: 36px; height: 36px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #ECE8F7; color: #1F1F2F; }
+#judgeme_product_reviews .jdgm-paginate__page.jdgm-curt { background: #6B5BD6; border-color: #6B5BD6; color: #fff; }
+#judgeme_product_reviews .jdgm-row-actions { margin: 0 0 12px; }
+#judgeme_product_reviews .jdgm-sort-dropdown { padding: 8px 32px 8px 14px; border: 1px solid #DCD6F2; background-color: #fff; font-family: inherit; font-size: 14px; }
+#judgeme_product_reviews .jdgm-form label, #judgeme_product_reviews .jdgm-form__fieldset > label { font-weight: 600; color: #1F1F2F; font-size: 14px; }
+#judgeme_product_reviews .jdgm-form input:focus, #judgeme_product_reviews .jdgm-form textarea:focus { outline: none; border-color: #6B5BD6; box-shadow: 0 0 0 3px rgba(107, 91, 214, .2); }
+#judgeme_product_reviews .jdgm-histogram__row { gap: 8px; }
+#judgeme_product_reviews .jdgm-histogram__frequency { color: #6E6A85; }
+@media (max-width: 640px) { #judgeme_product_reviews .jdgm-rev { padding: 16px; } #judgeme_product_reviews .jdgm-rev__timestamp { margin-left: 0; width: 100%; } }
