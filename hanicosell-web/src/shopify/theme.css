@@ -604,22 +604,31 @@
   .res-nav { @apply hidden md:flex shrink-0 gap-2; }
   .res-empty { @apply rounded-lg border border-dashed border-card-border bg-surface-soft p-gutter-lg font-body text-body-md text-muted-text; }
   .res-track { @apply flex items-stretch overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-smooth pb-3; gap: var(--res-gap); scrollbar-width: thin; scrollbar-color: #DCD6F2 transparent; }
-  .res-card { @apply snap-start min-w-0 flex flex-col rounded-[20px] border border-card-border bg-white overflow-hidden transition-all duration-500; flex: 0 0 calc((100% - (var(--res-show) - 1) * var(--res-gap)) / var(--res-show)); }
-  .res-card:hover { @apply -translate-y-1 shadow-lift; border-color: rgba(107, 91, 214, .35); }
-  .res-photos { @apply grid grid-cols-2 gap-[3px] bg-white; }
-  .res-photo { @apply relative m-0 overflow-hidden bg-surface-tint; }
-  .res-img { @apply block w-full aspect-[3/4] object-cover transition-transform duration-700; }
-  .res-card:hover .res-img { transform: scale(1.04); }
-  .res-tag { @apply absolute bottom-2.5 left-2.5 rounded-full bg-white/90 backdrop-blur-sm px-2.5 py-1 font-label text-[11px] uppercase tracking-[0.1em] text-heading shadow-soft; }
-  .res-tag--after { @apply bg-primary text-on-primary; }
-  .res-body { @apply flex flex-1 flex-col gap-2 p-gutter-md lg:p-[18px]; }
-  .res-row { @apply flex items-center justify-between gap-gutter-sm; }
-  .res-name { @apply min-w-0 truncate font-headline text-[17px] leading-[24px] font-semibold text-heading; }
-  .res-time { @apply shrink-0 rounded-full bg-primary px-3 py-1 font-label text-[12px] leading-none text-on-primary; }
-  .res-text { @apply font-body text-[15px] leading-[23px] text-body-text text-pretty; }
-  .res-meta { @apply mt-auto pt-1 flex flex-wrap items-center gap-x-gutter-sm gap-y-1 font-body text-[13px]; }
-  .res-verified { @apply inline-flex items-center gap-1 text-primary font-medium; }
-  .res-product { @apply text-muted-text underline underline-offset-2 hover:text-primary; }
+  .res-card { @apply snap-start min-w-0 flex flex-col rounded-[24px] bg-white overflow-hidden transition-all duration-500; flex: 0 0 calc((100% - (var(--res-show) - 1) * var(--res-gap)) / var(--res-show)); box-shadow: 0 1px 0 rgba(31, 31, 47, .04), 0 0 0 1px #ECE8F7; }
+  .res-card:hover { box-shadow: 0 0 0 1px rgba(107, 91, 214, .35), 0 24px 44px -28px rgba(61, 47, 160, .45); }
+  .res-compare { @apply relative overflow-hidden bg-surface-tint select-none; aspect-ratio: 4 / 5; touch-action: pan-y; }
+  .res-img { @apply absolute inset-0 w-full h-full object-cover; }
+  .res-after { @apply absolute inset-0; clip-path: inset(0 0 0 var(--pos)); }
+  .res-tag { @apply absolute top-3 rounded-full px-2.5 py-1 font-label text-[11px] uppercase tracking-[0.12em] pointer-events-none; backdrop-filter: blur(6px); }
+  .res-tag--before { @apply left-3; background: rgba(31, 31, 47, .55); color: #fff; }
+  .res-tag--after { @apply right-3 bg-white/90 text-primary; }
+  .res-time { @apply absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-label text-[12px] leading-none pointer-events-none; background: #F5B83D; color: #231A57; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .45); }
+  .res-line { @apply absolute top-0 bottom-0 w-[2px] pointer-events-none; left: var(--pos); transform: translateX(-1px); background: #fff; box-shadow: 0 0 0 1px rgba(31, 31, 47, .08); }
+  .res-knob { @apply absolute top-1/2 left-1/2 w-11 h-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white text-primary flex items-center justify-center pointer-events-auto cursor-ew-resize; box-shadow: 0 8px 20px -8px rgba(35, 26, 87, .55); touch-action: none; }
+  .res-knob svg { @apply -mx-1; }
+  .res-range { @apply absolute inset-0 w-full h-full opacity-0 pointer-events-none; }
+  .res-compare:focus-within .res-knob { outline: 3px solid rgba(107, 91, 214, .5); outline-offset: 2px; }
+  .res-body { @apply flex flex-1 flex-col gap-gutter-sm p-gutter-md lg:p-[20px]; }
+  .res-text { @apply relative m-0 pl-7 font-body text-[15px] leading-[23px] text-body-text text-pretty; }
+  .res-text::before { content: "\201C"; @apply absolute left-0 -top-2 font-display text-[44px] leading-none text-primary/30; }
+  .res-foot { @apply mt-auto pt-gutter-sm flex items-center gap-gutter-sm border-t border-card-border; }
+  .res-avatar { @apply shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-headline text-[15px] font-semibold text-white; background: linear-gradient(135deg, #6B5BD6, #3D2FA0); }
+  .res-name { @apply truncate font-headline text-[15px] leading-[20px] font-semibold text-heading; }
+  .res-verified { @apply mt-0.5 inline-flex items-center gap-1 font-body text-[12px] text-primary font-medium; }
+  .res-product { @apply ml-auto shrink-0 font-body text-[13px] text-muted-text underline underline-offset-2 hover:text-primary; }
   .res-note { @apply mt-gutter-sm font-body text-[13px] text-muted-text; }
 }
-@media (prefers-reduced-motion: reduce) { .res-card, .res-img { transition: none !important; transform: none !important; } }
+/* Smooth divider for taps and the first-view sweep (class added by results.js). */
+.res-compare.is-easing .res-after { transition: clip-path .45s cubic-bezier(.4, 0, .2, 1); }
+.res-compare.is-easing .res-line { transition: left .45s cubic-bezier(.4, 0, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .res-card { transition: none !important; } }
