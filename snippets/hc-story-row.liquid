@@ -1,0 +1,41 @@
+{%- comment -%}
+  One image + text row for sections/hc-image-text.liquid.
+  img, eyebrow, title, body, side ('left' | 'right'), button_label, button_link
+{%- endcomment -%}
+{%- assign alt = img.alt | default: title | default: product.title -%}
+<div class="it-wrap{% if side == 'right' %} it-wrap--right{% endif %}">
+  <div class="it-media" data-reveal>
+    {{ img | image_url: width: 1400 | image_tag:
+      class: 'it-img',
+      widths: '400, 600, 800, 1000, 1200, 1400',
+      sizes: '(min-width: 1024px) 600px, 100vw',
+      loading: 'lazy',
+      alt: alt }}
+  </div>
+  <div class="it-copy" data-reveal>
+    {%- if eyebrow != blank -%}<span class="hc-eyebrow">{{ eyebrow | escape }}</span>{%- endif -%}
+    {%- if title != blank -%}<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ title | escape }}</h2>{%- endif -%}
+    {%- if body != blank -%}
+      {%- assign lines = body | newline_to_br | split: '<br />' -%}
+      <div class="it-text">
+        {%- assign in_list = false -%}
+        {%- for l in lines -%}
+          {%- assign t = l | strip -%}
+          {%- if t == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign first = t | slice: 0 -%}
+          {%- if first == '-' or first == '•' -%}
+            {%- unless in_list -%}{{ '<ul class="it-list" role="list">' }}{%- assign in_list = true -%}{%- endunless -%}
+            <li>{% render 'hc-icon', name: 'check', class: 'w-4 h-4' %}<span>{{ t | remove_first: first | strip | escape }}</span></li>
+          {%- else -%}
+            {%- if in_list -%}{{ '</ul>' }}{%- assign in_list = false -%}{%- endif -%}
+            <p>{{ t | escape }}</p>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if in_list -%}{{ '</ul>' }}{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if button_label != blank and button_link != blank -%}
+      <a href="{{ button_link }}" class="it-btn">{{ button_label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-4 h-4' %}</a>
+    {%- endif -%}
+  </div>
+</div>

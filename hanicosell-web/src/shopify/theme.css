@@ -688,3 +688,5 @@
   .it-media { aspect-ratio: 4 / 5; }
   .it-wrap--right .it-media { order: 2; }
 }
+.it-stack { display: flex; flex-direction: column; gap: 48px; }
+@media (min-width: 1024px) { .it-stack { gap: 72px; } }
