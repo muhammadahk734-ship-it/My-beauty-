@@ -330,6 +330,8 @@
 @layer components {
   .pdp-rev-summary { @apply p-gutter-lg md:p-[34px] lg:p-[40px] bg-gradient-to-br from-surface-soft to-offer-banner/60 border-b lg:border-b-0 lg:border-r border-card-border; }
   .pdp-rev-main { @apply p-gutter-lg md:p-[34px] lg:p-[40px]; }
+  .pdp-rev-head { @apply flex flex-col gap-gutter-xs px-gutter-lg pt-gutter-lg pb-gutter-md md:px-[34px] md:pt-[34px] lg:px-[40px] lg:pt-[40px] bg-gradient-to-br from-surface-soft to-offer-banner/60 border-b border-card-border; }
+  .pdp-rev-app { @apply p-gutter-lg md:p-[34px] lg:p-[40px]; }
   .pdp-rev-steps { @apply grid gap-gutter-md sm:grid-cols-3; }
   .pdp-rev-steps li { @apply relative flex flex-col gap-1 rounded-lg border border-card-border bg-white p-gutter-md; counter-increment: revstep; }
   .pdp-rev-steps li::after { content: counter(revstep); @apply absolute top-gutter-md right-gutter-md font-headline text-[28px] leading-none text-primary/15; }
@@ -411,10 +413,25 @@
 /* Judge.me widget, restyled to the brand. Unlayered on purpose so it wins over the app's own CSS. */
 #judgeme_product_reviews { font-family: inherit; color: inherit; }
 #judgeme_product_reviews .jdgm-rev-widg { padding: 0; border: 0; background: none; }
+/* Our section header already says "Customer Reviews": drop Judge.me's repeat of it (old and new widget). */
 #judgeme_product_reviews .jdgm-rev-widg__title,
-#judgeme_product_reviews .jdgm-rev-widg__summary { display: none !important; }
-/* Judge.me's own write link stays in the page (it opens the form) but our summary button is the visible one. */
-#judgeme_product_reviews .jdgm-widget-actions-wrapper { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#judgeme_product_reviews .jm-review-widget-minimal-header__title { display: none !important; }
+#judgeme_product_reviews { max-width: none !important; }
+/* New (2025) Judge.me widget: brand colours over the app's inline values. */
+#judgeme_product_reviews .jm-review-widget {
+  --jm-review-widget-star-and-histogram-color: #F5B83D !important;
+  --jm-review-widget-text-color: #1F1F2F !important;
+  --jm-review-widget-lighter-text-color: #6E6A85 !important;
+  --jm-review-widget-button-color: #6B5BD6 !important;
+  --jm-review-widget-button-text-color: #FFFFFF !important;
+  --jm-widget-primary-color: #6B5BD6 !important;
+  --jm-review-widget-form-button-color: #6B5BD6 !important;
+  --jm-review-widget-form-text-color: #1F1F2F !important;
+  --jm-review-widget-form-field-background-color: #FAF9FF !important;
+  --jm-review-widget-bar-chart-height: 6px !important;
+  font-family: inherit;
+}
+#judgeme_product_reviews .jm-review-widget button { font-family: inherit; }
 #judgeme_product_reviews .jdgm-star { color: #F5B83D !important; }
 #judgeme_product_reviews .jdgm-histogram { margin: 0 0 16px; }
 #judgeme_product_reviews .jdgm-histogram__bar { background: #EEEAFB; border-radius: 999px; }

@@ -10,8 +10,8 @@ const WORDS = ['', 'Not for me', 'Could be better', 'It’s okay', 'Really like 
 export function initReviews() {
   const root = $('[data-reviews]');
   if (!root) return;
-  // Judge.me version (sections/hc-product-reviews.liquid) or the own version (hc-product-reviews-own.liquid).
-  if ($('#judgeme_product_reviews', root)) { initJudgeme(); return; }
+  // Judge.me version (sections/hc-product-reviews.liquid) runs itself; the rest is for the own version.
+  if ($('[data-review-app]', root)) return;
   initForm(root);
   initPaging(root);
   initLightbox(root);
@@ -128,37 +128,4 @@ function initLightbox(root) {
   });
   $('[data-review-lightbox-close]', dlg)?.addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-}
-
-/** Judge.me version: our button follows Judge.me's own write link and opens its form. */
-function initJudgeme() {
-  const root = $('[data-reviews]');
-  if (!root) return;
-  const btn = $('[data-review-write]', root);
-  const widget = $('#judgeme_product_reviews', root);
-  if (!btn || !widget) return;
-
-  const link = () => $('.jdgm-write-rev-link', widget);
-  // Follow Judge.me: show our button only while Judge.me shows its own write link
-  // (it hides it until it is ready, or when only verified buyers may review).
-  const sync = () => {
-    const l = link();
-    btn.hidden = !(l && window.jdgm && getComputedStyle(l).display !== 'none');
-  };
-  sync();
-  const mo = new MutationObserver(sync);
-  mo.observe(widget, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
-  window.addEventListener('load', () => setTimeout(sync, 1500), { once: true });
-
-  btn.addEventListener('click', () => {
-    const l = link();
-    if (!l) return;
-    l.click();
-    // Bring the form Judge.me opens into view.
-    // Older Judge.me widgets open the form inline; bring it into view. Newer ones open a pop-up.
-    setTimeout(() => {
-      const form = $('.jdgm-form-wrapper', widget) || $('.jdgm-form', widget);
-      if (form && form.offsetParent) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 300);
-  });
 }
