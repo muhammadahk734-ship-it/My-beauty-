@@ -1,0 +1,13 @@
+{%- comment -%}
+  Five stars filled to `value` (0–5, partial fill allowed). Params: value, size (Tailwind size classes, default w-5 h-5).
+  Only pass real ratings (product.metafields.reviews.*).
+{%- endcomment -%}
+{%- liquid
+  assign v = value | default: 0 | times: 1.0
+  assign pct = v | times: 20 | at_most: 100 | at_least: 0
+  assign sz = size | default: 'w-5 h-5'
+-%}
+<span class="hc-stars" role="img" aria-label="{{ v | round: 1 }} out of 5 stars">
+  <span class="hc-stars__base" aria-hidden="true">{%- for i in (1..5) -%}{% render 'hc-icon', name: 'star', fill: true, class: sz %}{%- endfor -%}</span>
+  <span class="hc-stars__fill" style="width: {{ pct }}%" aria-hidden="true">{%- for i in (1..5) -%}{% render 'hc-icon', name: 'star', fill: true, class: sz %}{%- endfor -%}</span>
+</span>

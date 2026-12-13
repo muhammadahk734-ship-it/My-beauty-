@@ -321,3 +321,41 @@
 .hc-badges--normal .hc-badge { text-transform: none; letter-spacing: .01em; }
 .hc-badges--flat .hc-badge { box-shadow: none; }
 .hc-badges--flat .hc-badge--white { box-shadow: inset 0 0 0 1px #E4E0F5; }
+
+/* ---------- Product reviews ---------- */
+.hc-stars { position: relative; display: inline-flex; vertical-align: middle; line-height: 0; }
+.hc-stars__base, .hc-stars__fill { display: inline-flex; gap: 2px; }
+.hc-stars__base { color: #E4E0F5; }
+.hc-stars__fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: #F5B83D; white-space: nowrap; }
+@layer components {
+  .pdp-rev-summary { @apply p-gutter-lg md:p-[34px] lg:p-[40px] bg-gradient-to-br from-surface-soft to-offer-banner/60 border-b lg:border-b-0 lg:border-r border-card-border; }
+  .pdp-rev-main { @apply p-gutter-lg md:p-[34px] lg:p-[40px]; }
+  .pdp-rev-steps { @apply grid gap-gutter-md sm:grid-cols-3; }
+  .pdp-rev-steps li { @apply relative flex flex-col gap-1 rounded-lg border border-card-border bg-white p-gutter-md; counter-increment: revstep; }
+  .pdp-rev-steps li::after { content: counter(revstep); @apply absolute top-gutter-md right-gutter-md font-headline text-[28px] leading-none text-primary/15; }
+  .pdp-rev-step-icon { @apply mb-1 w-10 h-10 rounded-full bg-surface-tint text-primary flex items-center justify-center; }
+  .pdp-rev-step-title { @apply font-body text-body-md font-semibold text-heading; }
+  .pdp-rev-step-text { @apply font-body text-[13px] leading-[18px] text-muted-text; }
+}
+.pdp-rev-steps { counter-reset: revstep; }
+
+/* Judge.me widget, restyled to the brand. Unlayered on purpose so it wins over the app's own CSS. */
+#judgeme_product_reviews { font-family: inherit; color: inherit; }
+#judgeme_product_reviews .jdgm-rev-widg { padding: 0; border: 0; background: none; }
+#judgeme_product_reviews .jdgm-rev-widg__title,
+#judgeme_product_reviews .jdgm-rev-widg__summary { display: none !important; }
+/* Judge.me's own write link stays in the page (it opens the form) but our summary button is the visible one. */
+#judgeme_product_reviews .jdgm-widget-actions-wrapper { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#judgeme_product_reviews .jdgm-star { color: #F5B83D !important; }
+#judgeme_product_reviews .jdgm-histogram { margin: 0 0 16px; }
+#judgeme_product_reviews .jdgm-histogram__bar { background: #EEEAFB; border-radius: 999px; }
+#judgeme_product_reviews .jdgm-histogram__bar-content { background: #6B5BD6; border-radius: 999px; }
+#judgeme_product_reviews .jdgm-rev { margin: 0 0 12px; padding: 20px; border: 1px solid #ECE8F7; border-radius: 16px; background: #fff; }
+#judgeme_product_reviews .jdgm-rev__title { font-weight: 600; color: #1F1F2F; }
+#judgeme_product_reviews .jdgm-rev__author { font-weight: 600; }
+#judgeme_product_reviews .jdgm-rev__buyer-badge { background: #6B5BD6; border-radius: 999px; }
+#judgeme_product_reviews .jdgm-rev__pics img, #judgeme_product_reviews .jdgm-rev__pic-img { border-radius: 10px; }
+#judgeme_product_reviews .jdgm-form-wrapper { margin: 0 0 20px; padding: 20px; border: 1px solid #ECE8F7; border-radius: 16px; background: #FAF9FF; }
+#judgeme_product_reviews .jdgm-form input, #judgeme_product_reviews .jdgm-form textarea { border-radius: 12px; border-color: #DCD6F2; font-family: inherit; }
+#judgeme_product_reviews .jdgm-btn, #judgeme_product_reviews .jdgm-submit-rev { background: #6B5BD6 !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; padding: 12px 24px !important; font-weight: 600; }
+#judgeme_product_reviews .jdgm-sort-dropdown { border-radius: 999px; }

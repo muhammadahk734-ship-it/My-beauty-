@@ -1,12 +1,60 @@
-{%- comment -%} Real product reviews from the Judge.me app (already installed on this store). {%- endcomment -%}
-<section id="reviews" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg scroll-mt-header">
-  <div data-reveal class="relative overflow-hidden rounded-lg lg:rounded-xl bg-gradient-to-br from-product-card to-offer-banner/60 border border-card-border shadow-soft p-gutter-lg md:p-[34px] lg:p-[44px]">
-    <span class="absolute -top-10 right-6 font-display text-[150px] leading-none text-primary/10 select-none" aria-hidden="true">&ldquo;</span>
-    {%- if section.settings.eyebrow != blank -%}<span class="hc-eyebrow mb-gutter-sm">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
-    <h2 class="relative font-headline text-headline-lg-mobile lg:text-headline-lg text-heading mb-gutter-lg">{{ section.settings.title | escape }}</h2>
-    <div class="relative hc-reviews-widget font-body text-body-lg text-body-text">
-      <div style="clear:both"></div>
-      <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget jdgm-outside-widget" data-id="{{ product.id }}">{%- if product.metafields.judgeme.widget != blank -%}{{ product.metafields.judgeme.widget }}{%- else -%}<p class="text-muted-text">No reviews yet. Be the first to share how this product works for you.</p>{%- endif -%}</div>
+{%- comment -%}
+  Product reviews. The rating summary reads the standard review fields Judge.me keeps in sync
+  (product.metafields.reviews.rating / rating_count); the reviews, photos and the write-a-review form
+  are Judge.me's own widget (needs the Judge.me app embed on). Real reviews only: nothing here is invented.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign r = product.metafields.reviews.rating.value
+  assign count = product.metafields.reviews.rating_count.value | default: 0
+  assign avg = 0
+  if r != blank
+    assign scale = r.scale_max | default: 5
+    assign avg = r.rating | times: 5.0 | divided_by: scale
+  endif
+-%}
+<section id="reviews" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg scroll-mt-header" data-reviews>
+  <div data-reveal class="pdp-rev rounded-lg lg:rounded-xl border border-card-border bg-white shadow-soft overflow-hidden">
+    <div class="grid lg:grid-cols-[340px_minmax(0,1fr)]">
+      <aside class="pdp-rev-summary">
+        {%- if s.eyebrow != blank -%}<span class="hc-eyebrow mb-gutter-sm">{{ s.eyebrow | escape }}</span>{%- endif -%}
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading">{{ s.title | escape }}</h2>
+
+        {%- if count > 0 -%}
+          <div class="mt-gutter-lg flex items-end gap-gutter-sm">
+            <p class="font-headline text-[56px] leading-[56px] font-semibold text-heading tabular-nums">{{ avg | round: 1 }}</p>
+            <div class="pb-1.5">
+              {% render 'hc-rating-stars', value: avg, size: 'w-5 h-5' %}
+              <p class="mt-0.5 font-body text-body-md text-muted-text">Based on {{ count }} review{% if count != 1 %}s{% endif %}</p>
+            </div>
+          </div>
+        {%- else -%}
+          <div class="mt-gutter-lg">
+            {% render 'hc-rating-stars', value: 0, size: 'w-6 h-6' %}
+            <p class="mt-gutter-sm font-headline text-[20px] leading-[28px] font-semibold text-heading">No reviews yet</p>
+            <p class="mt-1 font-body text-body-md text-body-text">{{ s.empty_text | escape }}</p>
+          </div>
+        {%- endif -%}
+
+        <button type="button" data-review-write class="hc-btn hc-btn-primary mt-gutter-lg w-full min-h-[48px] gap-2" hidden>
+          {% render 'hc-icon', name: 'brush', class: 'w-5 h-5' %}<span>{% if count > 0 %}Write a review{% else %}Be the first to review{% endif %}</span>
+        </button>
+
+        {%- if s.note != blank -%}
+          <p class="mt-gutter-md flex items-start gap-2 font-body text-[13px] leading-[18px] text-muted-text">{% render 'hc-icon', name: 'verified', class: 'w-4 h-4 mt-px text-primary' %}<span>{{ s.note | escape }}</span></p>
+        {%- endif -%}
+      </aside>
+
+      <div class="pdp-rev-main min-w-0">
+        {%- if count == 0 and s.show_steps -%}
+          <ol class="pdp-rev-steps" aria-label="How reviews work">
+            <li><span class="pdp-rev-step-icon">{% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}</span><span class="pdp-rev-step-title">{{ s.step1_title | escape }}</span><span class="pdp-rev-step-text">{{ s.step1_text | escape }}</span></li>
+            <li><span class="pdp-rev-step-icon">{% render 'hc-icon', name: 'spa', class: 'w-5 h-5' %}</span><span class="pdp-rev-step-title">{{ s.step2_title | escape }}</span><span class="pdp-rev-step-text">{{ s.step2_text | escape }}</span></li>
+            <li><span class="pdp-rev-step-icon">{% render 'hc-icon', name: 'star', fill: true, class: 'w-5 h-5' %}</span><span class="pdp-rev-step-title">{{ s.step3_title | escape }}</span><span class="pdp-rev-step-text">{{ s.step3_text | escape }}</span></li>
+          </ol>
+        {%- endif -%}
+        <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget jdgm-outside-widget" data-id="{{ product.id }}">{{ product.metafields.judgeme.widget }}</div>
+      </div>
     </div>
   </div>
 </section>
@@ -14,9 +62,18 @@
 {
   "name": "Product reviews",
   "settings": [
-    { "type": "paragraph", "content": "Shows your Judge.me reviews for this product. Turn on the Judge.me app embed in Theme settings → App embeds for the full widget (write a review, photos)." },
+    { "type": "paragraph", "content": "Shows your Judge.me reviews. The Judge.me app embed must be on (Theme settings → App embeds) for the review list and the write-a-review form." },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Community Notes" },
-    { "type": "text", "id": "title", "label": "Heading", "default": "Customer Reviews" }
+    { "type": "text", "id": "title", "label": "Heading", "default": "Customer Reviews" },
+    { "type": "text", "id": "empty_text", "label": "Text when there are no reviews", "default": "Tried it? Tell others how it worked for your skin." },
+    { "type": "text", "id": "note", "label": "Small note", "default": "Reviews from verified buyers carry a Verified badge." },
+    { "type": "checkbox", "id": "show_steps", "label": "Show 'how reviews work' steps when there are no reviews", "default": true },
+    { "type": "text", "id": "step1_title", "label": "Step 1 title", "default": "Order" },
+    { "type": "text", "id": "step1_text", "label": "Step 1 text", "default": "Pick your favourites and check out." },
+    { "type": "text", "id": "step2_title", "label": "Step 2 title", "default": "Try it" },
+    { "type": "text", "id": "step2_text", "label": "Step 2 text", "default": "After delivery we email you a review link." },
+    { "type": "text", "id": "step3_title", "label": "Step 3 title", "default": "Share" },
+    { "type": "text", "id": "step3_text", "label": "Step 3 text", "default": "Rate it, add photos, help others choose." }
   ]
 }
 {% endschema %}
