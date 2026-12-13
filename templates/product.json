@@ -1,64 +1,25 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "hanicosell",
   "sections": {
     "main": {
       "type": "hc-main-product",
-      "settings": {},
       "blocks": {
         "desc": {
           "type": "accordion",
           "settings": {
             "title": "Description",
             "source": "description",
+            "content": "",
             "open": true
-          }
-        },
-        "benefits": {
-          "type": "accordion",
-          "settings": {
-            "title": "Benefits",
-            "source": "benefits",
-            "open": false
-          }
-        },
-        "features": {
-          "type": "accordion",
-          "settings": {
-            "title": "Features",
-            "source": "features",
-            "open": false
-          }
-        },
-        "how": {
-          "type": "accordion",
-          "settings": {
-            "title": "How to Use",
-            "source": "how_to_use",
-            "open": false
-          }
-        },
-        "ingr": {
-          "type": "accordion",
-          "settings": {
-            "title": "Full ingredients (INCI)",
-            "source": "ingredients_full",
-            "open": false
-          }
-        },
-        "specs": {
-          "type": "accordion",
-          "settings": {
-            "title": "Specifications",
-            "source": "specs",
-            "open": false
-          }
-        },
-        "box": {
-          "type": "accordion",
-          "settings": {
-            "title": "What's in the Box",
-            "source": "in_the_box",
-            "open": false
           }
         },
         "sections": {
@@ -66,6 +27,7 @@
           "settings": {
             "title": "Details",
             "source": "desc_sections",
+            "content": "",
             "open": false
           }
         },
@@ -74,6 +36,61 @@
           "settings": {
             "title": "Key ingredients",
             "source": "key_ingredients",
+            "content": "",
+            "open": false
+          }
+        },
+        "benefits": {
+          "type": "accordion",
+          "settings": {
+            "title": "Benefits",
+            "source": "benefits",
+            "content": "",
+            "open": false
+          }
+        },
+        "how": {
+          "type": "accordion",
+          "settings": {
+            "title": "How to Use",
+            "source": "how_to_use",
+            "content": "",
+            "open": false
+          }
+        },
+        "ingr": {
+          "type": "accordion",
+          "settings": {
+            "title": "Full ingredients (INCI)",
+            "source": "ingredients_full",
+            "content": "",
+            "open": false
+          }
+        },
+        "features": {
+          "type": "accordion",
+          "settings": {
+            "title": "Features",
+            "source": "features",
+            "content": "",
+            "open": false
+          }
+        },
+        "specs": {
+          "type": "accordion",
+          "settings": {
+            "title": "Specifications",
+            "source": "specs",
+            "content": "",
+            "open": false
+          }
+        },
+        "box": {
+          "type": "accordion",
+          "settings": {
+            "title": "What's in the Box",
+            "source": "in_the_box",
+            "content": "",
             "open": false
           }
         }
@@ -88,37 +105,103 @@
         "features",
         "specs",
         "box"
-      ]
-    },
-    "recommendations": {
-      "type": "hc-recommendations",
-      "settings": {}
+      ],
+      "settings": {
+        "show_dynamic_checkout": true,
+        "shipping_note": "Free express shipping on orders over {threshold}",
+        "code_note": "{percent}% off your first order with",
+        "show_cards": true,
+        "cards_eyebrow": "Inside the formula",
+        "cards_title": "Why you'll love it",
+        "show_pack": false,
+        "pack_eyebrow": "Bundle & save",
+        "pack_title": "Complete your pack",
+        "pack_text": "Made to work together. Tick what you want.",
+        "pack_products": [],
+        "pack_discount": "atelier",
+        "pack_code": "",
+        "pack_percent": 10,
+        "show_delivery": true,
+        "delivery_title": "Estimated delivery",
+        "delivery_min": 5,
+        "delivery_max": 7,
+        "delivery_processing": 1,
+        "delivery_countdown": true,
+        "delivery_cutoff": 14,
+        "delivery_skip": "0,6",
+        "delivery_holidays": "",
+        "delivery_note": "Business days. Times can vary by location and carrier.",
+        "returns_note": "Shipping & returns information",
+        "returns_link": "/pages/shipping-and-returns"
+      }
     },
     "reviews": {
       "type": "hc-product-reviews",
       "blocks": {
         "judgeme_reviews": {
           "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
         }
       },
       "block_order": [
         "judgeme_reviews"
       ],
       "settings": {
-        "cards_desktop": 5
+        "eyebrow": "Community Notes",
+        "title": "Customer Reviews",
+        "note": "Reviews from verified buyers carry a Verified badge.",
+        "layout": "carousel",
+        "cards_desktop": 5,
+        "card_photos": "cover",
+        "photos_first": true,
+        "photo_badge": true,
+        "show_gallery": false
       }
     },
     "promo_banner": {
       "type": "hc-product-banner",
       "settings": {
+        "style": "deep",
+        "use_product_image": true,
+        "eyebrow": "Deromize Atelier",
+        "heading": "Build your ritual. Save up to 20%.",
+        "text": "Pick any 2, 3 or 4 products and your bundle saving is added in the cart: 10%, 15% or 20% off.",
+        "btn1_label": "Build your bundle",
         "btn1_link": "/pages/atelier",
-        "btn2_link": "/collections/all"
+        "btn2_label": "Shop all",
+        "btn2_link": "/collections/all",
+        "perk1": "Free shipping over {threshold}",
+        "perk2": "Secure checkout",
+        "perk3": "Easy returns",
+        "show_rating": true,
+        "chip_text": "Up to 20% off bundles"
       }
     },
     "results": {
       "type": "hc-results",
-      "settings": {}
+      "settings": {
+        "eyebrow": "The glow diaries",
+        "heading": "Glow, documented.",
+        "subheading": "Unretouched progress from people who made Deromize part of their daily ritual. Drag the line to see the change.",
+        "cards_desktop": 3,
+        "before_label": "Before",
+        "after_label": "After",
+        "disclaimer": "Photos shared with permission by our customers, not edited by us. Everyone's skin is different, so results vary."
+      }
+    },
+    "recommendations": {
+      "type": "hc-recommendations",
+      "settings": {
+        "eyebrow": "Complete the Ritual",
+        "title": "You May Also Love",
+        "fallback": "",
+        "limit": 4
+      }
     }
   },
   "order": [
