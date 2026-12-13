@@ -202,6 +202,10 @@
         "fallback": "",
         "limit": 4
       }
+    },
+    "ingredients": {
+      "type": "hc-ingredients",
+      "settings": {}
     }
   },
   "order": [
@@ -209,6 +213,7 @@
     "reviews",
     "promo_banner",
     "results",
+    "ingredients",
     "recommendations"
   ]
 }

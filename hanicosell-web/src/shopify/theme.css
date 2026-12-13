@@ -633,3 +633,42 @@
 .res-compare.is-easing .res-after { transition: clip-path .45s cubic-bezier(.4, 0, .2, 1); }
 .res-compare.is-easing .res-line { transition: left .45s cubic-bezier(.4, 0, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .res-card { transition: none !important; } }
+
+/* Key ingredients (sections/hc-ingredients.liquid). Phones: one row per ingredient with a small
+   photo. Tablet and up: cards in a grid, photo on top. */
+@layer components {
+  .ing-head { @apply mb-gutter-lg lg:mb-gutter-xl flex flex-col gap-gutter-xs max-w-2xl; }
+  .ing-grid { @apply grid gap-3 md:gap-4 lg:gap-5; grid-template-columns: minmax(0, 1fr); }
+  .ing-card { @apply min-w-0 flex items-start gap-4 rounded-[20px] bg-white p-3 transition-all duration-500;
+    box-shadow: 0 0 0 1px rgba(107, 91, 214, .14), 0 2px 6px -2px rgba(35, 26, 87, .06), 0 14px 30px -22px rgba(61, 47, 160, .34); }
+  .ing-card:hover { box-shadow: 0 0 0 1px rgba(107, 91, 214, .28), 0 4px 10px -4px rgba(35, 26, 87, .08), 0 22px 40px -24px rgba(61, 47, 160, .45); }
+  .ing-media { @apply relative shrink-0 w-[84px] h-[84px] rounded-[14px] overflow-hidden flex items-center justify-center; }
+  .ing-img { @apply absolute inset-0 w-full h-full object-cover transition-transform duration-700; }
+  .ing-card:hover .ing-img { transform: scale(1.04); }
+  .ing-letter { @apply font-display text-[38px] leading-none; color: rgba(35, 26, 87, .55); }
+  .ing-body { @apply min-w-0 flex flex-col gap-1 pt-0.5; }
+  .ing-role { @apply self-start rounded-full bg-primary/10 px-2.5 py-[3px] font-label text-[11px] uppercase tracking-[0.1em] text-primary; }
+  .ing-name { @apply font-headline text-[17px] leading-[22px] font-semibold text-heading; }
+  .ing-desc { @apply font-body text-[14px] leading-[21px] text-body-text text-pretty; }
+  .ing-src { @apply mt-0.5 inline-flex items-center gap-1 font-body text-[12px] text-muted-text; }
+  .ing-inci { @apply mt-gutter-lg rounded-[16px] bg-surface-soft border border-card-border; }
+  .ing-inci summary { @apply flex cursor-pointer list-none items-center justify-between gap-3 px-gutter-md py-3.5 font-headline text-[15px] font-semibold text-heading; }
+  .ing-inci summary::-webkit-details-marker { display: none; }
+  .ing-inci p { @apply px-gutter-md pb-gutter-md font-body text-[13px] leading-[21px] text-body-text; }
+}
+.ing-inci-icon { transition: transform .3s ease; }
+.ing-inci[open] .ing-inci-icon { transform: rotate(90deg); }
+.ing-tone-0 { background: linear-gradient(140deg, #EEEAFB, #DCD6F2); }
+.ing-tone-1 { background: linear-gradient(140deg, #FDF1DC, #F7DDB0); }
+.ing-tone-2 { background: linear-gradient(140deg, #E5F2EC, #CDE6DA); }
+.ing-tone-3 { background: linear-gradient(140deg, #FBE7EC, #F3CFD8); }
+@media (min-width: 768px) {
+  .ing-grid { grid-template-columns: repeat(min(var(--ing-cols, 4), 2), minmax(0, 1fr)); }
+  .ing-card { flex-direction: column; gap: 14px; padding: 12px 12px 18px; }
+  .ing-media { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; }
+  .ing-letter { font-size: 64px; }
+  .ing-body { padding: 0 6px; }
+}
+@media (min-width: 1024px) { .ing-grid { grid-template-columns: repeat(min(var(--ing-cols, 4), 3), minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .ing-grid { grid-template-columns: repeat(var(--ing-cols, 4), minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .ing-card, .ing-img { transition: none !important; } }

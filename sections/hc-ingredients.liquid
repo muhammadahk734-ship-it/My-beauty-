@@ -1,0 +1,130 @@
+{%- comment -%}
+  Key ingredients for the product on the page.
+  Source 1 (with images): product metafield custom.ingredients, a list of "Ingredient" entries
+  (Content > Metaobjects > Ingredient: name, image, short tag, description, source).
+  Source 2 (text only): product metafield custom.key_ingredients, one ingredient per line as
+  "Name | what it does". Ingredients without an image get a lettered tile.
+  The section hides itself on products that have neither.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign list = product.metafields.custom.ingredients.value
+  assign text_lines = ''
+  if list == blank or list.size == 0
+    assign list = blank
+    assign raw = product.metafields.custom.key_ingredients.value
+    if raw != blank
+      assign text_lines = raw | newline_to_br | split: '<br />'
+    endif
+  endif
+  assign count = 0
+  if list != blank
+    assign count = list.size
+  elsif text_lines != ''
+    for l in text_lines
+      assign t = l | strip
+      if t != blank
+        assign count = count | plus: 1
+      endif
+    endfor
+  endif
+  if count > s.max_items
+    assign count = s.max_items
+  endif
+  assign cols = s.cols_desktop
+  if count < cols and count > 0
+    assign cols = count
+  endif
+  comment
+    Even rows: 5 or 6 ingredients on a 4-5 column grid leave a lonely last row, so use 3.
+  endcomment
+  if cols >= 4 and count > cols and count <= 6
+    assign cols = 3
+  endif
+  assign inci = product.metafields.custom.ingredients_full.value
+  if inci contains 'TO CONFIRM'
+    assign inci = blank
+  endif
+-%}
+{%- if count > 0 or request.design_mode -%}
+<section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg" aria-labelledby="ing-title-{{ section.id }}">
+  <div class="ing-head" data-reveal>
+    {%- if s.eyebrow != blank -%}<span class="hc-eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
+    <h2 id="ing-title-{{ section.id }}" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ s.heading | default: 'Key ingredients' | escape }}</h2>
+    {%- if s.subheading != blank -%}<p class="font-body text-body-lg text-body-text">{{ s.subheading | escape }}</p>{%- endif -%}
+  </div>
+
+  {%- if count == 0 -%}
+    <p class="res-empty">This product has no ingredients yet. In the product, fill "Key ingredients (with images)" (pick entries from Content &gt; Metaobjects &gt; Ingredient), or "Key ingredients" with one line per ingredient as "Name | what it does". This section stays hidden on products without them.</p>
+  {%- else -%}
+    <ul class="ing-grid" role="list" style="--ing-cols: {{ cols }};">
+      {%- if list != blank -%}
+        {%- for ing in list limit: count -%}
+          {%- liquid
+            assign name = ing.name.value
+            assign img = ing.image.value
+            assign role = ing.role.value
+            assign desc = ing.description.value
+            assign src = ing.source.value
+          -%}
+          {%- render 'hc-ingredient-card', name: name, img: img, role: role, desc: desc, src: src, index: forloop.index -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign shown = 0 -%}
+        {%- for l in text_lines -%}
+          {%- liquid
+            assign t = l | strip
+            if t == blank
+              continue
+            endif
+            if shown >= count
+              break
+            endif
+            assign shown = shown | plus: 1
+            assign desc = ''
+            if t contains '|'
+              assign parts = t | split: '|'
+              assign name = parts[0] | strip
+              assign desc = parts[1] | strip
+            elsif t contains ':'
+              assign parts = t | split: ':'
+              assign name = parts[0] | strip
+              assign desc = t | remove_first: parts[0] | remove_first: ':' | strip
+            else
+              assign name = t
+            endif
+          -%}
+          {%- render 'hc-ingredient-card', name: name, img: blank, role: blank, desc: desc, src: blank, index: shown -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+
+    {%- if s.show_inci and inci != blank -%}
+      <details class="ing-inci">
+        <summary>
+          <span>{{ s.inci_label | default: 'Full ingredient list' | escape }}</span>
+          {% render 'hc-icon', name: 'chevron_right', class: 'ing-inci-icon w-5 h-5' %}
+        </summary>
+        <p>{{ inci | escape }}</p>
+      </details>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Key ingredients",
+  "settings": [
+    { "type": "paragraph", "content": "Each product shows its own ingredients. Fill them in the product: \"Key ingredients (with images)\" picks from Content > Metaobjects > Ingredient. Products without ingredients hide this section." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What's inside" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Key ingredients" },
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    { "type": "range", "id": "cols_desktop", "label": "Ingredients per row on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "max_items", "label": "Most ingredients to show", "min": 2, "max": 12, "step": 1, "default": 8 },
+    { "type": "checkbox", "id": "show_inci", "label": "Show the full ingredient list (from \"Full ingredients\")", "info": "Leave off if the product info tabs already show it.", "default": false },
+    { "type": "text", "id": "inci_label", "label": "Full list button text", "default": "Full ingredient list" }
+  ],
+  "presets": [{ "name": "Key ingredients" }]
+}
+{% endschema %}

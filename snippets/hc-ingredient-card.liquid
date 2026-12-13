@@ -1,0 +1,45 @@
+{%- comment -%}
+  One ingredient tile for sections/hc-ingredients.liquid.
+  name, img (image or blank), role, desc, src, index
+{%- endcomment -%}
+{%- liquid
+  assign letter = name | strip | slice: 0 | upcase
+  assign tone = index | modulo: 4
+-%}
+<li class="ing-card" data-reveal>
+  <div class="ing-media ing-tone-{{ tone }}">
+    {%- if img != blank -%}
+      {%- liquid
+        assign max_w = img.width
+        if img.height < max_w
+          assign max_w = img.height
+        endif
+        assign srcset = ''
+        for w in (1..4)
+          assign iw = w | times: 160
+          if iw >= max_w
+            break
+          endif
+          assign u = img | image_url: width: iw, height: iw, crop: 'center'
+          assign srcset = srcset | append: u | append: ' ' | append: iw | append: 'w, '
+        endfor
+        assign u = img | image_url: width: max_w, height: max_w, crop: 'center'
+        assign srcset = srcset | append: u | append: ' ' | append: max_w | append: 'w'
+        assign fallback = img | image_url: width: 480, height: 480, crop: 'center'
+        if max_w < 480
+          assign fallback = u
+        endif
+        assign alt = img.alt | default: name
+      -%}
+      <img class="ing-img" src="{{ fallback }}" srcset="{{ srcset }}" sizes="(min-width: 1024px) 300px, (min-width: 768px) 45vw, 96px" width="{{ max_w }}" height="{{ max_w }}" loading="lazy" decoding="async" alt="{{ alt | escape }}">
+    {%- else -%}
+      <span class="ing-letter" aria-hidden="true">{{ letter }}</span>
+    {%- endif -%}
+  </div>
+  <div class="ing-body">
+    {%- if role != blank -%}<span class="ing-role">{{ role | escape }}</span>{%- endif -%}
+    <h3 class="ing-name">{{ name | escape }}</h3>
+    {%- if desc != blank -%}<p class="ing-desc">{{ desc | escape }}</p>{%- endif -%}
+    {%- if src != blank -%}<p class="ing-src">{% render 'hc-icon', name: 'sparkle', class: 'w-3.5 h-3.5' %}{{ src | escape }}</p>{%- endif -%}
+  </div>
+</li>
