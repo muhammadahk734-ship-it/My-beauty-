@@ -5,7 +5,7 @@
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign cols = s.cards_desktop | default: 4
+  assign cols = s.cards_desktop | default: 5
 -%}
 <section id="reviews" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg scroll-mt-header" data-reviews>
   <div data-reveal class="pdp-rev rounded-lg lg:rounded-xl border border-card-border bg-white shadow-soft overflow-hidden"
@@ -93,10 +93,11 @@
       "type": "range",
       "id": "cards_desktop",
       "label": "Cards per row on desktop",
+      "info": "Phones show 2 cards, tablets about 3, small laptops up to 4.",
       "min": 3,
       "max": 5,
       "step": 1,
-      "default": 4
+      "default": 5
     },
     {
       "type": "select",

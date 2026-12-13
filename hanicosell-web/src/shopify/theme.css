@@ -331,7 +331,7 @@
   .pdp-rev-summary { @apply p-gutter-lg md:p-[34px] lg:p-[40px] bg-gradient-to-br from-surface-soft to-offer-banner/60 border-b lg:border-b-0 lg:border-r border-card-border; }
   .pdp-rev-main { @apply p-gutter-lg md:p-[34px] lg:p-[40px]; }
   .pdp-rev-head { @apply flex items-end justify-between gap-gutter-md px-gutter-lg pt-gutter-lg pb-gutter-md md:px-[34px] md:pt-[34px] lg:px-[40px] lg:pt-[40px] bg-gradient-to-br from-surface-soft to-offer-banner/60 border-b border-card-border; }
-  .pdp-rev-app { @apply p-gutter-lg md:p-[34px] lg:p-[40px]; }
+  .pdp-rev-app { @apply px-4 py-gutter-lg sm:p-gutter-lg md:p-[34px] lg:p-[40px]; }
   .pdp-rev-nav { @apply hidden md:flex shrink-0 gap-2; }
   .pdp-rev-arrow { @apply w-11 h-11 rounded-full border border-card-border bg-white text-heading flex items-center justify-center transition-colors hover:border-primary hover:text-primary disabled:opacity-40 disabled:pointer-events-none; }
   .pdp-rev-steps { @apply grid gap-gutter-md sm:grid-cols-3; }
@@ -440,9 +440,31 @@
 #judgeme_product_reviews .jm-review-widget button { font-family: inherit; }
 
 /* Review cards (section settings: layout, cards per row, photos, photos first, badge, photo strip). */
+.pdp-rev { --rev-gap: 10px; --rev-pad: 11px; --rev-show: 2; --rev-grid: 2; }
+@media (min-width: 640px) { .pdp-rev { --rev-gap: 12px; --rev-pad: 14px; --rev-show: 2.5; } }
+/* Two cards on a phone: tighter type and badge so they fit. */
+@media (max-width: 639px) {
+  #judgeme_product_reviews .jm-review-item { font-size: 13px; }
+  #judgeme_product_reviews .jm-review-item .jm-star-rating__font-icon { font-size: 1.1em !important; }
+  #judgeme_product_reviews .jm-review-item .jm-reviewer-avatar { width: 30px !important; height: 30px !important; min-width: 30px; font-size: 13px; }
+  #judgeme_product_reviews .jm-review-item .jm-reviewer-info__name { font-size: 13px !important; }
+  #judgeme_product_reviews .jm-review-item .jm-review-content__body { font-size: 13px; line-height: 1.45; }
+  .pdp-rev[data-rev-badge="true"] #judgeme_product_reviews .jm-review-item:has(.jm-media-thumbnail-list__thumbnail)::after {
+    top: 8px; right: 8px; padding: 3px 8px 3px 22px; font-size: 11px; background-position: 7px 50%; background-size: 11px 11px;
+  }
+}
+@media (min-width: 768px) { .pdp-rev { --rev-gap: 14px; --rev-pad: 16px; --rev-show: 3.2; --rev-grid: 3; } }
+@media (min-width: 1024px) { .pdp-rev { --rev-gap: 16px; --rev-show: min(var(--rev-cols), 4); --rev-grid: min(var(--rev-cols), 4); } }
+@media (min-width: 1280px) { .pdp-rev { --rev-show: var(--rev-cols); --rev-grid: var(--rev-cols); } }
+#judgeme_product_reviews .jm-reviewer-info { flex-wrap: nowrap !important; min-width: 0; }
+#judgeme_product_reviews .jm-reviewer-info__details, #judgeme_product_reviews .jm-reviewer-info__details > .jm-cluster { min-width: 0; flex: 1 1 auto; }
+#judgeme_product_reviews .jm-reviewer-info__name {
+  display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  white-space: normal !important; text-overflow: clip !important; overflow-wrap: anywhere; line-height: 1.3;
+}
 .pdp-rev[data-rev-gallery="false"] #judgeme_product_reviews .jm-media-preview { display: none !important; }
 .pdp-rev:is([data-rev-layout="carousel"], [data-rev-layout="grid"]) #judgeme_product_reviews .jm-review-item {
-  position: relative; min-width: 0; margin: 0 !important; padding: 18px !important;
+  position: relative; min-width: 0; margin: 0 !important; padding: var(--rev-pad) !important;
   border: 1px solid #ECE8F7 !important; border-radius: 18px; background: #fff; overflow: hidden;
   transition: border-color .3s, box-shadow .3s, transform .3s;
 }
@@ -452,17 +474,17 @@
 }
 .pdp-rev:is([data-rev-layout="carousel"], [data-rev-layout="grid"]) #judgeme_product_reviews .jm-review-item > .jm-stack { display: flex !important; flex-direction: column; height: 100%; }
 .pdp-rev[data-rev-layout="carousel"] #judgeme_product_reviews .jdgm-review-list {
-  display: flex !important; flex-direction: row !important; flex-wrap: nowrap; align-items: stretch; gap: 16px !important;
+  display: flex !important; flex-direction: row !important; flex-wrap: nowrap; align-items: stretch; gap: var(--rev-gap) !important;
   overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth;
   padding: 4px 2px 14px; scrollbar-width: thin; scrollbar-color: #DCD6F2 transparent;
 }
-.pdp-rev[data-rev-layout="carousel"] #judgeme_product_reviews .jm-review-item { flex: 0 0 82%; scroll-snap-align: start; }
-@media (min-width: 640px) { .pdp-rev[data-rev-layout="carousel"] #judgeme_product_reviews .jm-review-item { flex-basis: calc((100% - 16px) / 2.15); } }
-@media (min-width: 1024px) { .pdp-rev[data-rev-layout="carousel"] #judgeme_product_reviews .jm-review-item { flex-basis: calc((100% - (var(--rev-cols) - 1) * 16px) / var(--rev-cols)); } }
-.pdp-rev[data-rev-layout="grid"] #judgeme_product_reviews .jdgm-review-list { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 16px !important; }
-@media (min-width: 640px) { .pdp-rev[data-rev-layout="grid"] #judgeme_product_reviews .jdgm-review-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .pdp-rev[data-rev-layout="grid"] #judgeme_product_reviews .jdgm-review-list { grid-template-columns: repeat(var(--rev-cols), minmax(0, 1fr)); } }
-
+/* Cards visible at once (--rev-show): a part card peeks in on phone and tablet to show the row swipes. */
+.pdp-rev[data-rev-layout="carousel"] #judgeme_product_reviews .jm-review-item {
+  flex: 0 0 calc((100% - (var(--rev-show) - 1) * var(--rev-gap)) / var(--rev-show)); scroll-snap-align: start;
+}
+.pdp-rev[data-rev-layout="grid"] #judgeme_product_reviews .jdgm-review-list {
+  display: grid !important; grid-template-columns: repeat(var(--rev-grid), minmax(0, 1fr)); gap: var(--rev-gap) !important;
+}
 /* Reviews with photos: first, and marked. */
 .pdp-rev[data-rev-photos-first="true"] #judgeme_product_reviews .jm-review-item:has(.jm-media-thumbnail-list__thumbnail) { order: -1; }
 .pdp-rev[data-rev-badge="true"] #judgeme_product_reviews .jm-review-item:has(.jm-media-thumbnail-list__thumbnail)::after {
@@ -475,14 +497,14 @@
 /* Photo inside each card. */
 .pdp-rev[data-rev-photos="hide"] #judgeme_product_reviews .jm-review-item .jm-cluster:has(.jm-media-thumbnail-list__thumbnail) { display: none !important; }
 .pdp-rev[data-rev-photos="cover"] #judgeme_product_reviews .jm-review-item .jm-cluster:has(> .jm-box .jm-media-thumbnail-list__thumbnail) {
-  order: -1; margin: -18px -18px 4px; gap: 6px !important;
+  order: -1; margin: calc(-1 * var(--rev-pad)) calc(-1 * var(--rev-pad)) 4px; gap: 6px !important;
 }
 .pdp-rev[data-rev-photos="cover"] #judgeme_product_reviews .jm-review-item .jm-cluster:has(> .jm-box .jm-media-thumbnail-list__thumbnail) > .jm-box:first-child { flex: 0 0 100%; }
 .pdp-rev[data-rev-photos="cover"] #judgeme_product_reviews .jm-review-item .jm-cluster:has(> .jm-box .jm-media-thumbnail-list__thumbnail) > .jm-box:first-child .jm-media-thumbnail-list__thumbnail {
   width: 100% !important; height: auto !important; aspect-ratio: 4 / 3 !important; border-radius: 0 !important;
 }
 .pdp-rev[data-rev-photos="cover"] #judgeme_product_reviews .jm-review-item .jm-cluster:has(> .jm-box .jm-media-thumbnail-list__thumbnail) > .jm-box:not(:first-child) { margin-top: -2px; }
-.pdp-rev[data-rev-photos="cover"] #judgeme_product_reviews .jm-review-item .jm-cluster:has(> .jm-box .jm-media-thumbnail-list__thumbnail) > .jm-box:nth-child(2) { margin-left: 18px; }
+.pdp-rev[data-rev-photos="cover"] #judgeme_product_reviews .jm-review-item .jm-cluster:has(> .jm-box .jm-media-thumbnail-list__thumbnail) > .jm-box:nth-child(2) { margin-left: var(--rev-pad); }
 .pdp-rev[data-rev-photos="cover"] #judgeme_product_reviews .jm-review-item .jm-cluster:has(> .jm-box .jm-media-thumbnail-list__thumbnail) > .jm-box:not(:first-child) .jm-media-thumbnail-list__thumbnail { width: 52px !important; height: 52px !important; border-radius: 10px !important; }
 .pdp-rev[data-rev-photos="cover"] #judgeme_product_reviews .jm-review-item .jm-media-thumbnail-list__thumbnail img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .pdp-rev[data-rev-photos="cover"] #judgeme_product_reviews .jm-review-item:hover .jm-cluster > .jm-box:first-child .jm-media-thumbnail-list__thumbnail img { transform: scale(1.04); }

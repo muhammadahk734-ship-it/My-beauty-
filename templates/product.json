@@ -105,7 +105,9 @@
       "block_order": [
         "judgeme_reviews"
       ],
-      "settings": {}
+      "settings": {
+        "cards_desktop": 5
+      }
     }
   },
   "order": [
