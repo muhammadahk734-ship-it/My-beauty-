@@ -26,6 +26,19 @@ export function initVideoCards() {
       if (video.paused) video.play().catch(() => {});
       else video.pause();
     });
+    const sound = $('[data-video-sound]', card);
+    sound?.addEventListener('click', () => {
+      const on = video.muted;
+      // Only one video plays with sound at a time.
+      if (on) cards.forEach((c) => { if (c !== card) { const o = $('video', c); if (!o.muted) $('[data-video-sound]', c)?.click(); } });
+      video.muted = !on;
+      sound.setAttribute('aria-pressed', String(on));
+      $('[data-icon-muted]', sound).hidden = on;
+      $('[data-icon-sound]', sound).hidden = !on;
+      const sr = $('.sr-only', sound);
+      if (sr) sr.textContent = sr.textContent.replace(/^Turn sound (on|off)/, on ? 'Turn sound off' : 'Turn sound on');
+      if (on && video.paused) { card.dataset.userPaused = ''; video.play().catch(() => {}); }
+    });
   });
 
   if (reducedMotion() || !('IntersectionObserver' in window)) return;

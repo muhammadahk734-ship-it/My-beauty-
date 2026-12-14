@@ -214,6 +214,10 @@
       "settings": {
         "image_side": "left"
       }
+    },
+    "product_videos": {
+      "type": "hc-product-videos",
+      "settings": {}
     }
   },
   "order": [
@@ -223,6 +227,7 @@
     "results",
     "ingredients",
     "image_text",
+    "product_videos",
     "recommendations"
   ]
 }

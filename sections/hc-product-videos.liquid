@@ -1,0 +1,82 @@
+{%- comment -%}
+  Product videos: vertical video cards for the product on the page.
+  Source 1: product metafield custom.videos ("Product videos", a list of video files).
+  Source 2: videos uploaded to the product's own media.
+  The video's alt text (Content > Files, or the media's alt text) shows as the tag on the card.
+  The section hides itself on products without videos.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign vids = product.metafields.custom.videos.value
+  if vids == blank or vids.size == 0
+    assign vids = product.media | where: 'media_type', 'video'
+  endif
+  assign count = vids.size | default: 0
+  if count > s.max_items
+    assign count = s.max_items
+  endif
+  assign cols = 4
+  if count < 4 and count > 0
+    assign cols = count
+  endif
+-%}
+{%- if count > 0 or request.design_mode -%}
+<section class="pb-section-sm lg:pb-section-lg" aria-labelledby="pv-title-{{ section.id }}">
+  <div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop">
+    <div class="ing-head" data-reveal>
+      {%- if s.eyebrow != blank -%}<span class="hc-eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
+      <h2 id="pv-title-{{ section.id }}" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ s.heading | default: 'See it in action' | escape }}</h2>
+      {%- if s.subheading != blank -%}<p class="font-body text-body-lg text-body-text">{{ s.subheading | escape }}</p>{%- endif -%}
+    </div>
+    {%- if count == 0 -%}
+      <p class="res-empty">This product has no videos yet. In the product, add files to "Product videos" (or upload a video to the product's media). Vertical 9:16 clips look best. This section stays hidden on products without videos.</p>
+    {%- endif -%}
+  </div>
+
+  {%- if count > 0 -%}
+  <ul class="pv-row" role="list" style="--pv-cols: {{ cols }};" tabindex="0" aria-label="{{ product.title | escape }} videos, scroll sideways for more">
+    {%- for v in vids limit: count -%}
+      {%- liquid
+        assign cap = v.alt | strip
+        if cap == product.title
+          assign cap = ''
+        endif
+        assign label = cap | default: product.title
+      -%}
+      <li class="pv-card" data-reveal>
+        <div class="pv-media" data-video-card>
+          {{ v | video_tag: class: 'pv-video', image_size: '720x', muted: true, loop: true, playsinline: true, preload: 'none', autoplay: false, controls: false }}
+          {%- if cap != blank -%}<span class="pv-tag">{{ cap | escape }}</span>{%- endif -%}
+          <div class="pv-controls">
+            <button type="button" data-video-sound aria-pressed="false" class="pv-btn pv-btn--sm">
+              <span data-icon-muted>{% render 'hc-icon', name: 'volume_off', class: 'w-5 h-5' %}</span>
+              <span data-icon-sound hidden>{% render 'hc-icon', name: 'volume_up', class: 'w-5 h-5' %}</span>
+              <span class="sr-only">Turn sound on: {{ label | escape }}</span>
+            </button>
+            <button type="button" data-video-toggle aria-pressed="false" class="pv-btn">
+              <span data-icon-play>{% render 'hc-icon', name: 'play_arrow', class: 'w-6 h-6' %}</span>
+              <span data-icon-pause hidden>{% render 'hc-icon', name: 'pause', class: 'w-6 h-6' %}</span>
+              <span class="sr-only">Play video: {{ label | escape }}</span>
+            </button>
+          </div>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product videos",
+  "settings": [
+    { "type": "paragraph", "content": "Each product shows its own videos. Add them in the product under \"Product videos\", or upload videos to the product's media. Each video's alt text shows as its tag. Products without videos hide this section." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Watch" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See it in action" },
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    { "type": "range", "id": "max_items", "label": "Most videos to show", "min": 1, "max": 12, "step": 1, "default": 8 }
+  ],
+  "presets": [{ "name": "Product videos" }]
+}
+{% endschema %}

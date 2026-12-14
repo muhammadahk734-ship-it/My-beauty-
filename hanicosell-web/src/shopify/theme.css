@@ -688,3 +688,22 @@
 }
 .it-stack { display: flex; flex-direction: column; gap: 48px; }
 @media (min-width: 1024px) { .it-stack { gap: 72px; } }
+
+/* Product videos (sections/hc-product-videos.liquid): vertical 9:16 cards, sideways scroll on phones. */
+.pv-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px max(5vw, 16px) 24px; scroll-padding-inline: max(5vw, 16px); max-width: 80rem; margin: 0 auto; scrollbar-width: none; }
+.pv-row::-webkit-scrollbar { display: none; }
+.pv-card { flex: 0 0 64%; min-width: 0; scroll-snap-align: start; }
+@media (min-width: 640px) { .pv-card { flex-basis: 40%; } }
+@media (min-width: 1024px) {
+  .pv-row { display: grid; grid-template-columns: repeat(var(--pv-cols, 4), minmax(0, 1fr)); gap: 24px; overflow: visible; padding-inline: 32px; }
+  .pv-row[style*="--pv-cols: 1"], .pv-row[style*="--pv-cols: 2"] { max-width: 48rem; }
+}
+.pv-media { position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #EFEDF8; box-shadow: 0 10px 30px -12px rgba(60, 45, 140, .28); }
+.pv-video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s ease; }
+.pv-card:hover .pv-video { transform: scale(1.04); }
+.pv-tag { position: absolute; top: 12px; left: 12px; z-index: 2; max-width: calc(100% - 24px); border-radius: 999px; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); padding: 5px 12px; font-size: 13px; font-weight: 600; color: #1D1B2E; box-shadow: 0 4px 14px -6px rgba(0,0,0,.25); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-controls { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: flex; align-items: center; gap: 8px; }
+.pv-btn { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); color: #1D1B2E; box-shadow: 0 6px 18px -6px rgba(0,0,0,.3); transition: transform .2s ease; }
+.pv-btn:hover { transform: scale(1.08); }
+.pv-btn:active { transform: scale(.95); }
+.pv-btn--sm { width: 40px; height: 40px; }
