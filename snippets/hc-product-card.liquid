@@ -95,6 +95,22 @@
         {%- if p != blank -%}</a>{%- endif -%}
       </h3>
       {%- if subtitle != blank -%}<p class="hidden lg:block mt-1 font-body text-body-md text-muted-text">{{ subtitle | escape }}</p>{%- endif -%}
+      {%- comment -%} Real rating only, from the review app's standard fields (Judge.me keeps them in sync). {%- endcomment -%}
+      {%- liquid
+        assign pr = p.metafields.reviews.rating.value
+        assign pr_count = p.metafields.reviews.rating_count.value | default: 0
+      -%}
+      {%- if pr != blank and pr_count > 0 -%}
+        {%- liquid
+          assign pr_scale = pr.scale_max | default: 5
+          assign pr_avg = pr.rating | times: 5.0 | divided_by: pr_scale
+        -%}
+        <a href="{{ p.url }}#reviews" class="pc-rating" aria-label="Rated {{ pr_avg | round: 1 }} out of 5 from {{ pr_count }} review{% if pr_count != 1 %}s{% endif %}">
+          {% render 'hc-rating-stars', value: pr_avg, size: 'w-[15px] h-[15px]' %}
+          <span class="pc-rating__num" aria-hidden="true">{{ pr_avg | round: 1 }}</span>
+          <span class="pc-rating__count" aria-hidden="true">({{ pr_count }})</span>
+        </a>
+      {%- endif -%}
     </header>
     <div class="flex flex-wrap items-baseline gap-x-gutter-sm gap-y-1 mb-gutter-md">
       <span class="font-headline text-[17px] leading-[24px] lg:text-[19px] text-heading tabular-nums">{{ price | money }}</span>

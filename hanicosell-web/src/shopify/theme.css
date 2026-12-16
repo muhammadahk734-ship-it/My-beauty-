@@ -713,3 +713,9 @@
 .pv-play { width: 38px; height: 38px; margin-left: auto; }
 .pv-sound { position: absolute; top: 10px; right: 10px; z-index: 2; width: 32px; height: 32px; background: rgba(20, 16, 40, .45); color: #fff; }
 .pv-sound[aria-pressed="true"] { background: #6B5BD6; }
+
+/* Star rating on product cards (snippets/hc-product-card.liquid), real review-app ratings only. */
+.pc-rating { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; line-height: 18px; color: #6B6880; }
+.pc-rating:hover .pc-rating__count { color: #6B5BD6; text-decoration: underline; text-underline-offset: 2px; }
+.pc-rating__num { font-weight: 700; color: #1D1B2E; font-variant-numeric: tabular-nums; }
+.pc-rating__count { font-variant-numeric: tabular-nums; }
