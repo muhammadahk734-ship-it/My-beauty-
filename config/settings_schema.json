@@ -250,6 +250,19 @@
       },
       {
         "type": "text",
+        "id": "hc_ship_countries",
+        "label": "Countries you ship to",
+        "info": "Two-letter country codes, comma separated. Visitors from other countries see \"Ships to the US & EU only\" instead of \"Sold out\".",
+        "default": "US,AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE"
+      },
+      {
+        "type": "text",
+        "id": "hc_ship_regions_label",
+        "label": "Text for visitors you don't ship to",
+        "default": "Ships to the US & EU only"
+      },
+      {
+        "type": "text",
         "id": "hc_discount_code",
         "label": "Welcome discount code",
         "info": "Create the same code in Shopify admin → Discounts first. Empty hides the code on product pages and the home offer banner."

@@ -1,12 +1,16 @@
 {%- comment -%}
   Button text for a variant that can't be bought here. Params: variant.
-  Stock that exists but isn't sold to the visitor's country (e.g. a supplier that ships only to the US and EU)
-  reads "Not available in <country>" instead of "Sold out", so the label tells the truth.
+  Visitors from a country the store doesn't ship to (Theme settings > "Countries you ship to") see
+  "Ships to the US & EU only" instead of a misleading "Sold out". Everyone else sees "Sold out".
 {%- endcomment -%}
 {%- liquid
-  assign in_stock = false
-  if variant.inventory_management == blank or variant.inventory_quantity > 0 or variant.inventory_policy == 'continue'
-    assign in_stock = true
+  assign list = settings.hc_ship_countries | upcase | remove: ' ' | prepend: ',' | append: ','
+  assign cc = localization.country.iso_code | upcase | prepend: ',' | append: ','
+  assign outside = false
+  if settings.hc_ship_countries != blank and localization.country.iso_code != blank
+    unless list contains cc
+      assign outside = true
+    endunless
   endif
 -%}
-{%- if in_stock and localization.country.name != blank -%}Not available in {{ localization.country.name | escape }}{%- else -%}Sold out{%- endif -%}
+{%- if outside -%}{{ settings.hc_ship_regions_label | default: 'Ships to the US & EU only' | escape }}{%- else -%}Sold out{%- endif -%}
