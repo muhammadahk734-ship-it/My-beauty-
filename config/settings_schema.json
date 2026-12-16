@@ -252,8 +252,7 @@
         "type": "text",
         "id": "hc_discount_code",
         "label": "Welcome discount code",
-        "info": "Create the same code in Shopify admin → Discounts.",
-        "default": "HANICO15"
+        "info": "Create the same code in Shopify admin → Discounts first. Empty hides the code on product pages and the home offer banner."
       },
       {
         "type": "number",

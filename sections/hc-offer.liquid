@@ -1,5 +1,7 @@
 {%- assign s = section.settings -%}
 {%- assign code = settings.hc_discount_code -%}
+{%- comment -%} The whole offer is about the code, so it hides when Theme settings has no discount code. {%- endcomment -%}
+{%- if code != blank -%}
 <section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm lg:pb-section-lg">
   <div data-reveal="zoom" class="relative overflow-hidden rounded-lg lg:rounded-xl bg-gradient-to-r from-offer-banner via-[#E3DAFD] to-offer-banner hc-gradient-shift border border-white/70 shadow-soft p-gutter-lg md:p-[34px] lg:p-[44px] flex flex-col lg:flex-row items-start lg:items-center lg:justify-between gap-gutter-lg lg:gap-gutter-xl">
     <span class="absolute top-6 right-8 text-lid-accent/70 animate-twinkle" aria-hidden="true">{% render 'hc-icon', name: 'flare', class: 'w-8 h-8' %}</span>
@@ -26,6 +28,7 @@
     {%- endif -%}
   </div>
 </section>
+{%- endif -%}
 {% schema %}
 {
   "name": "Deromize offer",
