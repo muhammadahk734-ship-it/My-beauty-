@@ -218,10 +218,50 @@
     "product_videos": {
       "type": "hc-product-videos",
       "settings": {}
+    },
+    "marquee": {
+      "type": "hc-marquee",
+      "blocks": {
+        "t1": {
+          "type": "text",
+          "settings": {
+            "text": "Free shipping to the US & EU"
+          }
+        },
+        "t2": {
+          "type": "text",
+          "settings": {
+            "text": "Secure checkout"
+          }
+        },
+        "t3": {
+          "type": "text",
+          "settings": {
+            "text": "Full ingredient list on every product"
+          }
+        },
+        "t4": {
+          "type": "text",
+          "settings": {
+            "text": "Real reviews from real customers"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "style": "purple",
+        "speed": 30
+      }
     }
   },
   "order": [
     "main",
+    "marquee",
     "reviews",
     "promo_banner",
     "results",

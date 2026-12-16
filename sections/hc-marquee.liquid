@@ -1,0 +1,60 @@
+{%- comment -%}
+  Scrolling text band. Each "Text" block is one item; items are separated by the brand sparkle.
+  The track is rendered twice and slides by half its width, so the loop is seamless.
+  Pauses on hover; stays still for visitors who turned on reduced motion.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+<section class="mq mq--{{ s.style | default: 'purple' }}{% if s.tilt %} mq--tilt{% endif %}" style="--mq-speed: {{ s.speed | default: 30 }}s;" aria-label="{{ s.label | default: 'Highlights' | escape }}" {{ section.shopify_attributes }}>
+  <div class="mq-band">
+    <div class="mq-track{% if s.reverse %} mq-track--rev{% endif %}">
+      {%- for n in (1..2) -%}
+        <ul class="mq-list" role="list"{% if n == 2 %} aria-hidden="true"{% endif %}>
+          {%- for i in (1..2) -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.text != blank -%}
+                <li class="mq-item"{% if n == 1 and i == 1 %} {{ block.shopify_attributes }}{% endif %}>
+                  <span>{{ block.settings.text | escape }}</span>
+                  {% render 'hc-icon', name: 'sparkle', class: 'mq-sep' %}
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Scrolling text bar",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Colour", "options": [
+      { "value": "purple", "label": "Purple" },
+      { "value": "dark", "label": "Dark" },
+      { "value": "soft", "label": "Soft lilac" }
+    ], "default": "purple" },
+    { "type": "range", "id": "speed", "label": "Seconds per loop (higher = slower)", "min": 10, "max": 80, "step": 5, "default": 30 },
+    { "type": "checkbox", "id": "reverse", "label": "Scroll left to right", "default": false },
+    { "type": "checkbox", "id": "tilt", "label": "Slight tilt", "default": false },
+    { "type": "text", "id": "label", "label": "Name for screen readers", "default": "Highlights" }
+  ],
+  "blocks": [
+    { "type": "text", "name": "Text", "settings": [
+      { "type": "text", "id": "text", "label": "Text", "info": "Keep it short and true, e.g. a shipping or checkout fact." }
+    ] }
+  ],
+  "max_blocks": 8,
+  "presets": [{
+    "name": "Scrolling text bar",
+    "blocks": [
+      { "type": "text", "settings": { "text": "Free shipping to the US & EU" } },
+      { "type": "text", "settings": { "text": "Secure checkout" } },
+      { "type": "text", "settings": { "text": "Full ingredient list on every product" } },
+      { "type": "text", "settings": { "text": "Real reviews from real customers" } }
+    ]
+  }]
+}
+{% endschema %}
