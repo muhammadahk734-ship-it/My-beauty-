@@ -1,0 +1,51 @@
+{%- comment -%} Numbered steps on a lilac band, with an optional button. Each "Step" block is one card. {%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+<section class="rs" aria-labelledby="rs-title-{{ section.id }}">
+  <div class="rs-wrap">
+    <div class="rs-head" data-reveal>
+      {%- if s.eyebrow != blank -%}<span class="hc-eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
+      <h2 id="rs-title-{{ section.id }}" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p class="font-body text-body-lg text-body-text">{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+    <ol class="rs-grid" role="list" data-reveal-stagger>
+      {%- for block in section.blocks -%}
+        <li class="rs-card" data-reveal {{ block.shopify_attributes }}>
+          <span class="rs-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <span class="rs-icon">{% render 'hc-icon', name: block.settings.icon, class: 'w-6 h-6' %}</span>
+          <h3 class="rs-title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}<p class="rs-text">{{ block.settings.text | escape }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if s.btn_label != blank -%}
+      <div class="rs-foot" data-reveal><a href="{{ s.btn_link | default: '/pages/atelier' }}" class="rh-btn rh-btn--primary">{{ s.btn_label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-5 h-5' %}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ritual steps",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build your ritual in three steps" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "text", "id": "btn_label", "label": "Button", "default": "Build your own set" },
+    { "type": "text", "id": "btn_link", "label": "Button link", "default": "/pages/atelier" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "spa", "options": [
+        { "value": "spa", "label": "Leaf" }, { "value": "science", "label": "Flask" }, { "value": "water_drop", "label": "Drop" },
+        { "value": "local_shipping", "label": "Truck" }, { "value": "self_care", "label": "Self care" }, { "value": "face", "label": "Face" },
+        { "value": "shopping_bag", "label": "Bag" }, { "value": "lock", "label": "Lock" } ] },
+      { "type": "text", "id": "title", "label": "Title", "default": "Step" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Ritual steps", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

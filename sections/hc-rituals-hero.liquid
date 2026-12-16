@@ -1,0 +1,81 @@
+{%- comment -%}
+  Rituals page hero: heading, text, buttons, real store facts, and a fan of up to three real product photos
+  (picked products, else the newest products in the store).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign total = collections.all.products_count
+-%}
+<section class="rh" aria-labelledby="rh-title-{{ section.id }}">
+  <div class="rh-glow" aria-hidden="true"></div>
+  <div class="rh-wrap">
+    <div class="rh-copy hero-in" style="--d:0">
+      {%- if s.eyebrow != blank -%}<span class="hc-eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
+      <h1 id="rh-title-{{ section.id }}" class="rh-title">{{ s.title_before | escape }} <em>{{ s.title_italic | escape }}</em></h1>
+      {%- if s.text != blank -%}<p class="rh-text">{{ s.text | escape }}</p>{%- endif -%}
+      <div class="rh-cta">
+        {%- if s.btn1_label != blank -%}<a href="{{ s.btn1_link | default: '#collection' }}" class="rh-btn rh-btn--primary">{{ s.btn1_label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-5 h-5' %}</a>{%- endif -%}
+        {%- if s.btn2_label != blank -%}<a href="{{ s.btn2_link | default: '/pages/atelier' }}" class="rh-btn rh-btn--ghost">{{ s.btn2_label | escape }}</a>{%- endif -%}
+      </div>
+      <ul class="rh-facts" role="list">
+        {%- if s.show_count and total > 0 -%}
+          <li><span class="rh-fact-num">{{ total }}</span><span>{% if total == 1 %}formula{% else %}formulas{% endif %}</span></li>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'fact' and block.settings.text != blank -%}
+            <li {{ block.shopify_attributes }}>{% render 'hc-icon', name: block.settings.icon, class: 'w-5 h-5 text-primary' %}<span>{{ block.settings.text | escape }}</span></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <div class="rh-fan hero-in" style="--d:1" aria-hidden="true">
+      {%- capture fan -%}
+        {%- for p in s.products limit: 3 -%}
+          {%- if p.featured_image -%}
+            <a href="{{ p.url }}" tabindex="-1" class="rh-card rh-card--{{ forloop.index }}">{{ p.featured_image | image_url: width: 640 | image_tag: widths: '320, 480, 640', sizes: '(min-width: 1024px) 260px, 40vw', loading: 'eager', alt: '' }}<span class="rh-card-name">{{ p.title | escape }}</span></a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if fan != blank -%}
+        {{ fan }}
+      {%- else -%}
+        {%- assign newest = collections.all.products | sort: 'created_at' | reverse -%}
+        {%- for p in newest limit: 3 -%}
+          {%- if p.featured_image -%}
+            <a href="{{ p.url }}" tabindex="-1" class="rh-card rh-card--{{ forloop.index }}">{{ p.featured_image | image_url: width: 640 | image_tag: widths: '320, 480, 640', sizes: '(min-width: 1024px) 260px, 40vw', loading: 'eager', alt: '' }}<span class="rh-card-name">{{ p.title | escape }}</span></a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rituals hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Deromize edit" },
+    { "type": "text", "id": "title_before", "label": "Heading", "default": "All our" },
+    { "type": "text", "id": "title_italic", "label": "Heading, italic word", "default": "rituals" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Face care and bath rituals in one place. Every formula lists its full ingredients, so you always know what goes on your skin." },
+    { "type": "text", "id": "btn1_label", "label": "Main button", "default": "Shop the collection" },
+    { "type": "text", "id": "btn1_link", "label": "Main button link", "default": "#collection" },
+    { "type": "text", "id": "btn2_label", "label": "Second button", "default": "Build your own set" },
+    { "type": "text", "id": "btn2_link", "label": "Second button link", "default": "/pages/atelier" },
+    { "type": "checkbox", "id": "show_count", "label": "Show the number of products", "default": true },
+    { "type": "product_list", "id": "products", "label": "Photos (up to 3 products)", "limit": 3, "info": "Empty = the 3 newest products." }
+  ],
+  "blocks": [
+    { "type": "fact", "name": "Fact", "settings": [
+      { "type": "paragraph", "content": "Only add facts that are true for your store." },
+      { "type": "select", "id": "icon", "label": "Icon", "default": "local_shipping", "options": [
+        { "value": "local_shipping", "label": "Truck" }, { "value": "lock", "label": "Lock" }, { "value": "science", "label": "Flask" },
+        { "value": "spa", "label": "Leaf" }, { "value": "eco", "label": "Eco" }, { "value": "verified", "label": "Badge" } ] },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "Rituals hero" }]
+}
+{% endschema %}

@@ -1,0 +1,163 @@
+{
+  "layout": "hanicosell",
+  "sections": {
+    "hero": {
+      "type": "hc-rituals-hero",
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "icon": "local_shipping",
+            "text": "Free shipping to the US & EU"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "icon": "science",
+            "text": "Full ingredient lists"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "settings": {}
+    },
+    "collection": {
+      "type": "hc-collection",
+      "blocks": {
+        "c1": {
+          "type": "filter",
+          "settings": {
+            "id": "face-care",
+            "label": "Face care",
+            "label_mobile": "Face"
+          }
+        },
+        "c2": {
+          "type": "filter",
+          "settings": {
+            "id": "body-care",
+            "label": "Body & bath",
+            "label_mobile": "Body & bath"
+          }
+        },
+        "c3": {
+          "type": "filter",
+          "settings": {
+            "id": "vegan-claims",
+            "label": "Vegan",
+            "label_mobile": "Vegan"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "eyebrow": "Shop the edit",
+        "title": "Every ritual, one shelf",
+        "mode": "auto",
+        "sort": "newest",
+        "limit": 24,
+        "auto_chips": false,
+        "hide_empty_chips": true,
+        "all_chip": "All Rituals",
+        "all_chip_mobile": "All"
+      }
+    },
+    "marquee": {
+      "type": "hc-marquee",
+      "blocks": {
+        "t1": {
+          "type": "text",
+          "settings": {
+            "text": "Free shipping to the US & EU"
+          }
+        },
+        "t2": {
+          "type": "text",
+          "settings": {
+            "text": "Secure checkout"
+          }
+        },
+        "t3": {
+          "type": "text",
+          "settings": {
+            "text": "Full ingredient list on every product"
+          }
+        },
+        "t4": {
+          "type": "text",
+          "settings": {
+            "text": "Real reviews from real customers"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "style": "dark",
+        "speed": 35,
+        "tilt": true
+      }
+    },
+    "steps": {
+      "type": "hc-ritual-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "icon": "face",
+            "title": "Pick what you need",
+            "text": "Filter by face care or body & bath and open any product to see what it does and how to use it."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "icon": "science",
+            "title": "Check every ingredient",
+            "text": "Each product page lists its key ingredients and the full INCI list, so there are no surprises."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "icon": "local_shipping",
+            "title": "Checkout, shipped free",
+            "text": "Pay through secure checkout. Orders to the US and the EU ship free."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "collection",
+    "marquee",
+    "steps"
+  ]
+}
