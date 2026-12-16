@@ -1,7 +1,7 @@
 {%- comment -%} Numbered steps on a lilac band, with an optional button. Each "Step" block is one card. {%- endcomment -%}
 {%- assign s = section.settings -%}
 {%- if section.blocks.size > 0 -%}
-<section class="rs" aria-labelledby="rs-title-{{ section.id }}">
+<section id="how-it-works" class="rs scroll-mt-header" aria-labelledby="rs-title-{{ section.id }}">
   <div class="rs-wrap">
     <div class="rs-head" data-reveal>
       {%- if s.eyebrow != blank -%}<span class="hc-eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}

@@ -42,8 +42,8 @@
         "nav3": {
           "type": "link",
           "settings": {
-            "label": "New Arrivals",
-            "href": "/#new-arrivals"
+            "label": "How it works",
+            "href": "/#how-it-works"
           }
         },
         "nav4": {
@@ -56,8 +56,8 @@
         "nav5": {
           "type": "link",
           "settings": {
-            "label": "Reviews",
-            "href": "/#reviews"
+            "label": "Contact",
+            "href": "/pages/contact"
           }
         }
       },

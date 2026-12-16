@@ -4,20 +4,22 @@
   "sections": {
     "footer": {
       "type": "hc-footer",
-      "settings": {},
+      "settings": {
+        "tagline": "Face care and bath rituals. Free shipping to the US & EU."
+      },
       "blocks": {
         "shop": {
           "type": "column",
           "settings": {
             "title": "Shop",
-            "links": "Best Sellers | /#collection\nNew Arrivals | /#new-arrivals\nEssentials | /#essentials\nThe Atelier | /pages/atelier"
+            "links": "All Rituals | /pages/rituals\nBest Sellers | /#collection\nThe Atelier | /pages/atelier"
           }
         },
         "care": {
           "type": "column",
           "settings": {
             "title": "Care",
-            "links": "Shipping & Returns | /pages/shipping-and-returns\nFAQ | /pages/faq\nContact Concierge | /pages/contact"
+            "links": "Contact us | /pages/contact\nPrivacy policy | /policies/privacy-policy"
           }
         }
       },

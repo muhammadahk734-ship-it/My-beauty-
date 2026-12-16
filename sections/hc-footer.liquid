@@ -7,8 +7,10 @@
       <span class="font-display text-[29px] leading-[38px] lg:text-[34px] lg:leading-[45px] text-heading">{{ brand | escape }}</span>
       <p class="font-body text-body-lg text-muted-text text-pretty lg:max-w-xs">{{ s.tagline | escape }}</p>
     </div>
+    {%- comment -%} Link columns: side by side on phones, their own grid columns on desktop. {%- endcomment -%}
+    <div class="grid grid-cols-2 gap-gutter-lg lg:contents">
     {%- for block in section.blocks -%}
-      <nav aria-label="{{ block.settings.title | escape }}" class="hidden lg:flex lg:col-span-2 flex-col gap-gutter-sm" {{ block.shopify_attributes }}>
+      <nav aria-label="{{ block.settings.title | escape }}" class="flex lg:col-span-2 flex-col gap-gutter-sm" {{ block.shopify_attributes }}>
         <h3 class="font-label text-label-sm uppercase tracking-[0.14em] text-lid-accent">{{ block.settings.title | escape }}</h3>
         {%- assign lines = block.settings.links | newline_to_br | split: '<br />' -%}
         {%- for line in lines -%}
@@ -19,6 +21,7 @@
         {%- endfor -%}
       </nav>
     {%- endfor -%}
+    </div>
     <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
       <h3 class="font-headline text-headline-md text-heading">{{ s.news_title | escape }}</h3>
       <p class="font-body text-body-md text-muted-text">{{ s.news_text | escape }}</p>

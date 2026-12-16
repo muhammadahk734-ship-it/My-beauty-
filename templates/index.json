@@ -4,25 +4,26 @@
     "hero": {
       "type": "hc-hero",
       "settings": {
-        "eyebrow": "Skin · Hair · Lips · Science",
+        "eyebrow": "Face care · Bath rituals",
         "title_before": "Rituals for Effortlessly",
         "title_italic": "Beautiful",
         "title_after": "Skin",
-        "text": "Cold-pressed plum botanicals, barrier-repair peptides, and silk-textured formulas crafted in small batches for luminous, calm skin every day.",
-        "text_mobile": "Cold-pressed plum botanicals and barrier-repair peptides crafted for luminous, calm skin every day.",
-        "primary_label": "Shop Bestsellers",
+        "text": "Face serums and mineral bath rituals with every ingredient listed, shipped free to the US and the EU.",
+        "text_mobile": "Face serums and bath rituals with every ingredient listed, shipped free to the US & EU.",
+        "primary_label": "Shop the collection",
         "primary_href": "#collection",
-        "secondary_label": "Explore New Arrivals",
-        "secondary_href": "#new-arrivals",
+        "secondary_label": "See all rituals",
+        "secondary_href": "/pages/rituals",
         "show_rating": false,
-        "chip_1": "Dermatology safe",
+        "chip_1": "Vegan formulas",
         "chip_2": "Free shipping to the US & EU",
-        "point_1": "Science driven",
+        "point_1": "Full ingredient lists",
         "point_1_icon": "science",
-        "point_2": "Clean beauty",
-        "point_2_icon": "eco",
+        "point_2": "Bundle & save up to 20%",
+        "point_2_icon": "redeem",
         "point_3": "Secure checkout",
-        "point_3_icon": "verified"
+        "point_3_icon": "verified",
+        "image": "shopify://shop_images/wtBpM7lotod-mXMdf0WKpkDhNCCigh.jpg"
       }
     },
     "trust": {
@@ -33,291 +34,189 @@
     "categories": {
       "type": "hc-categories",
       "settings": {
-        "eyebrow": "Curated Aisles",
-        "title": "Shop by Category",
-        "link_label": "View All Formulas →",
-        "link_href": "#collection"
+        "eyebrow": "Shop by need",
+        "title": "Find your ritual",
+        "link_label": "See all rituals →",
+        "link_href": "/pages/rituals"
       },
       "blocks": {
-        "c-serums": {
+        "c-face": {
           "type": "category",
           "settings": {
-            "name": "Serums",
-            "text": "Peptide & glow elixirs",
-            "icon": "water_drop",
-            "filter": "serums"
+            "name": "Face care",
+            "text": "Serums for daily skin care",
+            "icon": "face",
+            "filter": "face-care"
           }
         },
-        "c-moisturizers": {
+        "c-body": {
           "type": "category",
           "settings": {
-            "name": "Moisturizers",
-            "text": "Velvet barrier creams",
-            "icon": "flare",
-            "filter": "moisturizers"
+            "name": "Body & bath",
+            "text": "Bath salts and bath bombs",
+            "icon": "spa",
+            "filter": "body-care"
           }
         },
-        "c-lip-care": {
+        "c-vegan": {
           "type": "category",
           "settings": {
-            "name": "Lip Care",
-            "text": "Tinted peptide balms",
-            "icon": "brush",
-            "filter": "lip-care"
-          }
-        },
-        "c-eye-care": {
-          "type": "category",
-          "settings": {
-            "name": "Eye Care",
-            "text": "Brightening contours",
-            "icon": "visibility",
-            "filter": "eye-care"
+            "name": "Vegan",
+            "text": "Every formula is vegan",
+            "icon": "favorite",
+            "filter": "vegan-claims"
           }
         }
       },
       "block_order": [
-        "c-serums",
-        "c-moisturizers",
-        "c-lip-care",
-        "c-eye-care"
+        "c-face",
+        "c-body",
+        "c-vegan"
       ]
     },
     "collection": {
       "type": "hc-collection",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Most loved",
+        "title": "Our formulas",
+        "mode": "auto",
+        "auto_chips": false,
+        "hide_empty_chips": true
+      },
       "blocks": {
-        "f-serums": {
+        "f-face": {
           "type": "filter",
           "settings": {
-            "id": "serums",
-            "label": "Serums",
-            "label_mobile": "Serums"
+            "id": "face-care",
+            "label": "Face care",
+            "label_mobile": "Face"
           }
         },
-        "f-moisturizers": {
+        "f-body": {
           "type": "filter",
           "settings": {
-            "id": "moisturizers",
-            "label": "Moisturizers",
-            "label_mobile": "Creams"
+            "id": "body-care",
+            "label": "Body & bath",
+            "label_mobile": "Body & bath"
           }
         },
-        "f-lip-care": {
+        "f-vegan": {
           "type": "filter",
           "settings": {
-            "id": "lip-care",
-            "label": "Lip Care",
-            "label_mobile": "Lips"
-          }
-        },
-        "f-eye-care": {
-          "type": "filter",
-          "settings": {
-            "id": "eye-care",
-            "label": "Eye Care",
-            "label_mobile": "Eyes"
-          }
-        },
-        "p0": {
-          "type": "product",
-          "settings": {
-            "filter": "serums",
-            "name": "Velvet Plum Peptide Serum",
-            "short_name": "Velvet Plum Serum",
-            "subtitle": "Plumping Glow Elixir · 30 ml",
-            "concern": "Dullness & Fine Lines",
-            "concern_short": "Dullness & Glow",
-            "demo_price": 68,
-            "badge": "",
-            "asset_image": "hc-velvet-plum-peptide-serum.webp"
-          }
-        },
-        "p1": {
-          "type": "product",
-          "settings": {
-            "filter": "moisturizers",
-            "name": "Rose Ceramide Cloud Cream",
-            "short_name": "Rose Cloud Cream",
-            "subtitle": "Deep Barrier Moisture · 50 ml",
-            "concern": "Dry & Sensitive Barrier",
-            "concern_short": "Barrier Repair",
-            "demo_price": 54,
-            "badge": ""
-          }
-        },
-        "p2": {
-          "type": "product",
-          "settings": {
-            "filter": "lip-care",
-            "name": "Silk Berry Peptide Lip Glaze",
-            "short_name": "Berry Lip Glaze",
-            "subtitle": "Cushioning Lip Treatment · 12 ml",
-            "concern": "Chapped & Dry Lips",
-            "concern_short": "Dry Lips",
-            "demo_price": 28,
-            "badge": "New Shade"
-          }
-        },
-        "p3": {
-          "type": "product",
-          "settings": {
-            "filter": "eye-care",
-            "name": "Midnight Orchid Eye Elixir",
-            "short_name": "Orchid Eye Elixir",
-            "subtitle": "Depuffing Contour Concentrate · 15 ml",
-            "concern": "Dark Circles & Puffiness",
-            "concern_short": "Dark Circles",
-            "demo_price": 62,
-            "badge": ""
+            "id": "vegan-claims",
+            "label": "Vegan",
+            "label_mobile": "Vegan"
           }
         }
       },
       "block_order": [
-        "f-serums",
-        "f-moisturizers",
-        "f-lip-care",
-        "f-eye-care",
-        "p0",
-        "p1",
-        "p2",
-        "p3"
+        "f-face",
+        "f-body",
+        "f-vegan"
       ]
-    },
-    "banners": {
-      "type": "hc-banners",
-      "blocks": {
-        "new": {
-          "type": "banner",
-          "settings": {
-            "tone": "new",
-            "anchor": "new-arrivals",
-            "eyebrow": "Just Landed",
-            "eyebrow_mobile": "Just Landed",
-            "title": "New Arrivals",
-            "text": "Discover our limited-edition botanical plum infusions formulated for autumn radiance.",
-            "text_mobile": "Limited-edition botanical plum infusions for autumn radiance.",
-            "cta_label": "Shop New Arrivals",
-            "cta_href": "#collection"
-          }
-        },
-        "ess": {
-          "type": "banner",
-          "settings": {
-            "tone": "essentials",
-            "anchor": "essentials",
-            "eyebrow": "Daily Curated Set",
-            "eyebrow_mobile": "Curated Set",
-            "title": "Beauty Essentials",
-            "text": "Three effortless steps—cleanse, serum, and seal—designed to work in quiet harmony.",
-            "text_mobile": "Three effortless daily steps designed to work in harmony.",
-            "cta_label": "Explore Essentials",
-            "cta_href": "#collection"
-          }
-        }
-      },
-      "block_order": [
-        "new",
-        "ess"
-      ],
-      "settings": {}
     },
     "offer": {
       "type": "hc-offer",
       "settings": {}
     },
-    "reviews": {
-      "type": "hc-reviews",
-      "settings": {
-        "eyebrow": "Community Notes",
-        "title": "Loved by Our Ritualists"
-      },
+    "marquee": {
+      "type": "hc-marquee",
       "blocks": {
-        "r0": {
-          "type": "review",
+        "t1": {
+          "type": "text",
           "settings": {
-            "name": "Elena Rostova",
-            "rating": 5,
-            "product": "Serum",
-            "quote": "The Velvet Plum Peptide Serum feels like liquid silk. Within two weeks my skin barrier felt calmer and noticeably more luminous.",
-            "verified_buyer": false
+            "text": "Free shipping to the US & EU"
           }
         },
-        "r1": {
-          "type": "review",
+        "t2": {
+          "type": "text",
           "settings": {
-            "name": "Sora Lindqvist",
-            "rating": 5,
-            "product": "Cloud Cream",
-            "quote": "I replaced three heavy creams with the Rose Ceramide Cloud Cream. Zero stickiness, gorgeous plum-lidded jar on my vanity.",
-            "verified_buyer": false
+            "text": "Bundle 2, 3 or 4 and save up to 20%"
           }
         },
-        "r2": {
-          "type": "review",
+        "t3": {
+          "type": "text",
           "settings": {
-            "name": "Maya Chen",
-            "rating": 5,
-            "product": "Lip Glaze",
-            "quote": "Silk Berry Peptide Lip Glaze gives the prettiest sheer rose tint and actually heals dry lips overnight.",
-            "verified_buyer": false
+            "text": "Full ingredient list on every product"
+          }
+        },
+        "t4": {
+          "type": "text",
+          "settings": {
+            "text": "Secure checkout"
           }
         }
       },
       "block_order": [
-        "r0",
-        "r1",
-        "r2"
-      ]
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "style": "purple",
+        "speed": 35
+      }
     },
-    "videos": {
-      "type": "hc-video-cards",
+    "atelier": {
+      "type": "hc-product-banner",
       "settings": {
-        "eyebrow": "Watch the Ritual",
-        "title": "See It on Skin",
-        "text": "Short clips of each formula in use — tap a card to shop it.",
-        "anchor": "watch"
-      },
+        "style": "deep",
+        "image": "shopify://shop_images/3O28MLM6zmpJWdAgv1xjlT4ZC8Kt51gp.jpg",
+        "use_product_image": false,
+        "eyebrow": "Deromize Atelier",
+        "heading": "Build your ritual. Save up to 20%.",
+        "text": "Pick any 2, 3 or 4 products and your bundle saving is added in the cart: 10%, 15% or 20% off.",
+        "btn1_label": "Build your bundle",
+        "btn1_link": "/pages/atelier",
+        "btn2_label": "See all rituals",
+        "btn2_link": "/pages/rituals",
+        "perk1": "Free shipping to the US & EU",
+        "perk2": "Secure checkout",
+        "perk3": "",
+        "show_rating": false,
+        "chip_text": "Up to 20% off bundles"
+      }
+    },
+    "steps": {
+      "type": "hc-ritual-steps",
       "blocks": {
-        "v0": {
-          "type": "video",
+        "s1": {
+          "type": "step",
           "settings": {
-            "name": "Velvet Plum Peptide Serum",
-            "caption": "How to apply",
-            "demo_price": 68
+            "icon": "face",
+            "title": "Pick what you need",
+            "text": "Choose face care or body & bath and open any product to see what it does and how to use it."
           }
         },
-        "v1": {
-          "type": "video",
+        "s2": {
+          "type": "step",
           "settings": {
-            "name": "Rose Ceramide Cloud Cream",
-            "caption": "Texture",
-            "demo_price": 54
+            "icon": "science",
+            "title": "Check every ingredient",
+            "text": "Each product page lists its key ingredients and the full INCI list, so there are no surprises."
           }
         },
-        "v2": {
-          "type": "video",
+        "s3": {
+          "type": "step",
           "settings": {
-            "name": "Silk Berry Peptide Lip Glaze",
-            "caption": "Swatch",
-            "demo_price": 28
-          }
-        },
-        "v3": {
-          "type": "video",
-          "settings": {
-            "name": "Midnight Orchid Eye Elixir",
-            "caption": "Morning routine",
-            "demo_price": 62
+            "icon": "local_shipping",
+            "title": "Checkout, shipped free",
+            "text": "Pay through secure checkout. Orders to the US and the EU ship free."
           }
         }
       },
       "block_order": [
-        "v0",
-        "v1",
-        "v2",
-        "v3"
-      ]
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "heading": "How it works",
+        "eyebrow": "Simple from start to finish",
+        "btn_label": "Shop the collection",
+        "btn_link": "#collection"
+      }
     }
   },
   "order": [
@@ -325,9 +224,9 @@
     "trust",
     "categories",
     "collection",
-    "reviews",
-    "videos",
-    "banners",
+    "marquee",
+    "atelier",
+    "steps",
     "offer"
   ]
 }
