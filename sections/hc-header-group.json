@@ -22,7 +22,7 @@
           "type": "link",
           "settings": {
             "label": "Shop All",
-            "href": "/#collection"
+            "href": "/pages/rituals"
           }
         },
         "nav1": {
