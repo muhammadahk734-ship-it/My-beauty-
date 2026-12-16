@@ -1,0 +1,12 @@
+{%- comment -%}
+  Button text for a variant that can't be bought here. Params: variant.
+  Stock that exists but isn't sold to the visitor's country (e.g. a supplier that ships only to the US and EU)
+  reads "Not available in <country>" instead of "Sold out", so the label tells the truth.
+{%- endcomment -%}
+{%- liquid
+  assign in_stock = false
+  if variant.inventory_management == blank or variant.inventory_quantity > 0 or variant.inventory_policy == 'continue'
+    assign in_stock = true
+  endif
+-%}
+{%- if in_stock and localization.country.name != blank -%}Not available in {{ localization.country.name | escape }}{%- else -%}Sold out{%- endif -%}

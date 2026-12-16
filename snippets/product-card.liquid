@@ -62,7 +62,7 @@
             <button type="button" class="btn btn--soft" data-quick-view="{{ product.handle }}">{% render 'icon', name: 'cart' %}Choose options</button>
           {%- endif -%}
         {%- else -%}
-          <button type="button" class="btn btn--soft" disabled>Sold out</button>
+          <button type="button" class="btn btn--soft" disabled>{% render 'hc-unavailable-label', variant: variant %}</button>
         {%- endif -%}
       </div>
     {%- endif -%}

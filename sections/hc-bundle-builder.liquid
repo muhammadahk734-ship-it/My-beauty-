@@ -152,7 +152,7 @@
                 {%- endunless -%}
                 <div class="mt-auto pt-gutter-sm">
                   <button type="button" data-bp-add class="pc-cta w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full border border-primary/30 bg-surface-soft px-gutter-sm font-label text-label-lg text-primary disabled:opacity-50 disabled:cursor-not-allowed" {% unless product.available %}disabled{% endunless %}>
-                    {% render 'hc-icon', name: 'add', class: 'w-4 h-4' %}<span data-bp-add-label>{% if product.available %}Add to box{% else %}Sold out{% endif %}</span>
+                    {% render 'hc-icon', name: 'add', class: 'w-4 h-4' %}<span data-bp-add-label>{% if product.available %}Add to box{% else %}{% render 'hc-unavailable-label', variant: product.selected_or_first_available_variant %}{% endif %}</span>
                   </button>
                   <div data-bp-stepper hidden class="flex items-center justify-between min-h-[40px] rounded-full bg-primary text-on-primary px-1">
                     <button type="button" data-bp-dec class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/15">{% render 'hc-icon', name: 'remove', class: 'w-4 h-4' %}<span class="sr-only">Remove one {{ product.title | escape }}</span></button>

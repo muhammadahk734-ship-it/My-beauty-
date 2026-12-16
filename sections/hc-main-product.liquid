@@ -454,7 +454,7 @@
             <button type="button" data-qty-inc class="w-12 h-14 inline-flex items-center justify-center text-heading rounded-full transition-colors hover:text-primary">{% render 'hc-icon', name: 'add', class: 'w-5 h-5' %}<span class="sr-only">Increase quantity</span></button>
           </div>
           <button type="submit" name="add" data-atc data-name="{{ product.title | escape }}" class="hc-btn hc-btn-primary flex-1 min-h-[48px] text-[16px] disabled:bg-primary/50 disabled:shadow-none disabled:cursor-not-allowed disabled:transform-none"{% unless current.available %} disabled{% endunless %}>
-            {% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}<span data-atc-label>{% if current.available %}Add to Cart{% else %}Sold out{% endif %}</span>
+            {% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}<span data-atc-label>{% if current.available %}Add to Cart{% else %}{% render 'hc-unavailable-label', variant: current %}{% endif %}</span>
           </button>
         </div>
         {%- if s.show_dynamic_checkout -%}
@@ -616,9 +616,22 @@
         </section>
       {%- endif -%}
 
-      {%- assign threshold = settings.hc_free_shipping_threshold | default: 0 -%}
+      {%- liquid
+        assign threshold = settings.hc_free_shipping_threshold | default: 0
+        # A note that names the threshold only makes sense when there is one.
+        assign show_ship = false
+        if s.shipping_note != blank
+          if threshold > 0
+            assign show_ship = true
+          else
+            unless s.shipping_note contains '{threshold}'
+              assign show_ship = true
+            endunless
+          endif
+        endif
+      -%}
       <ul class="hero-in flex flex-col gap-gutter-md rounded-lg bg-gradient-to-br from-surface-soft to-offer-banner/60 border border-card-border p-gutter-lg" style="--d:4">
-        {%- if threshold > 0 -%}
+        {%- if show_ship -%}
           <li class="flex items-center gap-gutter-md font-body text-body-md text-body-text"><span class="w-10 h-10 shrink-0 rounded-full bg-surface text-lid-accent flex items-center justify-center shadow-soft">{% render 'hc-icon', name: 'local_shipping', class: 'w-5 h-5' %}</span><span>{% render 'hc-fill', text: s.shipping_note %}</span></li>
         {%- endif -%}
         {%- if settings.hc_discount_code != blank -%}
@@ -919,7 +932,7 @@
       <p class="font-title text-title-md text-heading truncate">{{ product.title | escape }}</p>
       <p data-sticky-price class="font-label text-label-lg text-heading tabular-nums">{{ current.price | money }}</p>
     </div>
-    <button type="button" data-sticky-atc-btn tabindex="-1" class="hc-btn hc-btn-primary shrink-0 min-h-[48px] px-gutter-lg disabled:bg-primary/50"{% unless current.available %} disabled{% endunless %}>{% if current.available %}Add to Cart{% else %}Sold out{% endif %}</button>
+    <button type="button" data-sticky-atc-btn tabindex="-1" class="hc-btn hc-btn-primary shrink-0 min-h-[48px] px-gutter-lg disabled:bg-primary/50"{% unless current.available %} disabled{% endunless %}>{% if current.available %}Add to Cart{% else %}{% render 'hc-unavailable-label', variant: current %}{% endif %}</button>
   </div>
 </div>
 
@@ -928,7 +941,7 @@
     "url": {{ product.url | json }},
     "variants": [
       {%- for v in product.variants -%}
-        { "id": {{ v.id }}, "available": {{ v.available | json }}, "price": {{ v.price }}, "compare": {{ v.compare_at_price | default: 0 }}, "options": {{ v.options | json }}, "media": {{ v.featured_media.id | default: 0 }} }{% unless forloop.last %},{% endunless %}
+        { "id": {{ v.id }}, "available": {{ v.available | json }}, "unavailable": {% capture ul %}{% render 'hc-unavailable-label', variant: v %}{% endcapture %}{{ ul | strip | json }}, "price": {{ v.price }}, "compare": {{ v.compare_at_price | default: 0 }}, "options": {{ v.options | json }}, "media": {{ v.featured_media.id | default: 0 }} }{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
     ]
   }

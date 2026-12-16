@@ -6,7 +6,9 @@
         "disabled": false,
         "settings": {}
       }
-    }
+    },
+    "hc_free_shipping_threshold": 0,
+    "hc_offer_trust1": "Free shipping to the US & EU"
   },
   "presets": {
     "Default": {}

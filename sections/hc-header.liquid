@@ -54,10 +54,13 @@
   <div class="lg:hidden">
     <div class="px-page-margin md:px-page-margin-desktop py-gutter-sm flex items-center justify-between">
       <button type="button" data-menu-open aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-soft text-heading transition-transform duration-200 active:scale-95">{% render 'hc-icon', name: 'menu', class: 'w-6 h-6' %}</button>
-      <a href="{{ routes.root_url }}" class="font-display text-[25px] leading-[33px] text-heading">
+      <a href="{{ routes.root_url }}" class="inline-flex flex-col items-center leading-none">
         {%- if logo != blank -%}
           {{ logo | image_url: width: 400 | image_tag: class: 'block w-auto max-w-[180px] object-contain', style: logo_style_m, widths: '120, 240, 400', sizes: '180px', alt: brand, loading: 'eager' }}
-        {%- else -%}{{ brand | escape }}{%- endif -%}
+        {%- else -%}
+          <span class="inline-flex items-start gap-0.5 font-display font-semibold text-[24px] leading-[28px] tracking-[-0.04em] text-heading">{{ brand | escape }}<svg class="w-[11px] h-[11px] text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 5.9 4.1 9.4 10 10-5.9.6-9.4 4.1-10 10-.6-5.9-4.1-9.4-10-10C7.9 9.4 11.4 5.9 12 0z"/></svg></span>
+        {%- endif -%}
+        {%- if section.settings.tagline != blank and show_tagline -%}<span class="hc-tagline mt-1 pl-[0.5em] font-label font-medium text-[8px] leading-[10px] uppercase tracking-[0.5em] text-primary">{{ section.settings.tagline | escape }}</span>{%- endif -%}
       </a>
       <button type="button" data-cart-open aria-haspopup="dialog" class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary shadow-glow transition-transform duration-200 active:scale-95">
         {% render 'hc-icon', name: 'shopping_bag', class: 'w-6 h-6' %}<span class="sr-only">Cart, </span>
@@ -84,7 +87,7 @@
     </div>
     <nav aria-label="Mobile" class="flex-1 overflow-y-auto px-page-margin py-gutter-sm">
       {%- for block in section.blocks -%}
-        <a href="{{ block.settings.href }}" data-drawer-link class="group flex items-center justify-between min-h-[48px] border-b border-card-border font-headline text-[17px] leading-[26px] text-heading transition-colors duration-state-change hover:text-primary">{{ block.settings.label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-6 h-6 text-muted-text transition-transform duration-300 group-hover:translate-x-1 group-hover:text-primary' %}</a>
+        <a href="{{ block.settings.href }}" data-drawer-link class="group flex items-center justify-between min-h-[48px] border-b border-card-border font-headline font-semibold text-[17px] leading-[26px] text-heading transition-colors duration-state-change hover:text-primary">{{ block.settings.label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-6 h-6 text-muted-text transition-transform duration-300 group-hover:translate-x-1 group-hover:text-primary' %}</a>
       {%- endfor -%}
       {%- assign care = linklists[section.settings.care_menu] -%}
       {%- if care.links.size > 0 -%}

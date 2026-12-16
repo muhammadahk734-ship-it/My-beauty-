@@ -125,7 +125,7 @@
         {% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}<span data-label>Add to Cart</span><span class="sr-only">: {{ name | escape }}</span>
       </button>
     {%- elsif p != blank -%}
-      <button type="button" disabled class="w-full inline-flex items-center justify-center rounded-full bg-surface-soft text-muted-text min-h-[46px] px-gutter-md font-label text-label-lg cursor-not-allowed">Sold out</button>
+      <button type="button" disabled class="w-full inline-flex items-center justify-center text-center rounded-full bg-surface-soft text-muted-text min-h-[46px] px-gutter-md py-1.5 font-label text-label-sm lg:text-label-lg cursor-not-allowed">{% render 'hc-unavailable-label', variant: v %}</button>
     {%- else -%}
       <button type="button" data-coming-soon="{{ name | escape }}" class="pc-cta w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-soft text-heading border border-card-border min-h-[46px] px-gutter-md font-label text-label-lg">
         {% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}<span data-label>Add to Cart</span><span class="sr-only">: {{ name | escape }}</span>

@@ -86,7 +86,7 @@ function initVariants(section, formatMoney, gallery) {
     atc.disabled = !variant.available;
     const delivery = $('[data-delivery]', section);
     if (delivery) delivery.hidden = !variant.available;
-    atcLabel.textContent = variant.available ? 'Add to Cart' : 'Sold out';
+    atcLabel.textContent = variant.available ? 'Add to Cart' : (variant.unavailable || 'Sold out');
     if (stickyBtn) { stickyBtn.disabled = !variant.available; stickyBtn.textContent = atcLabel.textContent; }
     $('[data-price]', section).textContent = formatMoney(variant.price);
     if (stickyPrice) stickyPrice.textContent = formatMoney(variant.price);

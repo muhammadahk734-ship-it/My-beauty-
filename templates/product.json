@@ -108,7 +108,7 @@
       ],
       "settings": {
         "show_dynamic_checkout": true,
-        "shipping_note": "Free express shipping on orders over {threshold}",
+        "shipping_note": "Free shipping to the US & EU",
         "code_note": "{percent}% off your first order with",
         "show_cards": true,
         "cards_eyebrow": "Inside the formula",
@@ -175,7 +175,7 @@
         "btn1_link": "/pages/atelier",
         "btn2_label": "Shop all",
         "btn2_link": "/collections/all",
-        "perk1": "Free shipping over {threshold}",
+        "perk1": "Free shipping to the US & EU",
         "perk2": "Secure checkout",
         "perk3": "Easy returns",
         "show_rating": true,

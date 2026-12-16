@@ -5,7 +5,7 @@
     "announcement": {
       "type": "hc-announcement",
       "settings": {
-        "messages": "Free Express Shipping on orders over {threshold}\nBeauty, backed by science"
+        "messages": "Free shipping to the US & EU\nBeauty, backed by science"
       }
     },
     "header": {

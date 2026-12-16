@@ -16,13 +16,13 @@
         "secondary_href": "#new-arrivals",
         "show_rating": false,
         "chip_1": "Dermatology safe",
-        "chip_2": "Free shipping over {threshold}",
+        "chip_2": "Free shipping to the US & EU",
         "point_1": "Science driven",
         "point_1_icon": "science",
         "point_2": "Clean beauty",
         "point_2_icon": "eco",
-        "point_3": "{percent}% off first order",
-        "point_3_icon": "redeem"
+        "point_3": "Secure checkout",
+        "point_3_icon": "lock"
       }
     },
     "trust": {
