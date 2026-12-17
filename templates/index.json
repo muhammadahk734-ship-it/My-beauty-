@@ -33,9 +33,9 @@
     "categories": {
       "type": "hc-categories",
       "settings": {
-        "eyebrow": "Curated Aisles",
-        "title": "Shop by Category",
-        "link_label": "View All Formulas →",
+        "eyebrow": "",
+        "title": "",
+        "link_label": "",
         "link_href": "#collection"
       },
       "blocks": {
