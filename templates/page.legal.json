@@ -1,0 +1,78 @@
+{
+  "layout": "hanicosell",
+  "sections": {
+    "legal": {
+      "type": "hc-legal",
+      "settings": {
+        "eyebrow": "Help & legal",
+        "nav_title": "Help & legal",
+        "help_title": "Still have a question?",
+        "help_text": "Message us and we'll help with your order.",
+        "help_label": "Contact us",
+        "help_url": "/pages/contact",
+        "brand": "Deromize"
+      },
+      "blocks": {
+        "ship": {
+          "type": "tab",
+          "settings": {
+            "label": "Shipping",
+            "url": "/pages/shipping",
+            "icon": "local_shipping"
+          }
+        },
+        "returns": {
+          "type": "tab",
+          "settings": {
+            "label": "Returns & refunds",
+            "url": "/pages/returns",
+            "icon": "assignment_return"
+          }
+        },
+        "privacy": {
+          "type": "tab",
+          "settings": {
+            "label": "Privacy policy",
+            "url": "/pages/privacy",
+            "icon": "shield"
+          }
+        },
+        "terms": {
+          "type": "tab",
+          "settings": {
+            "label": "Terms of service",
+            "url": "/pages/terms",
+            "icon": "gavel"
+          }
+        },
+        "contact": {
+          "type": "tab",
+          "settings": {
+            "label": "Contact information",
+            "url": "/pages/contact-information",
+            "icon": "mail"
+          }
+        },
+        "choices": {
+          "type": "tab",
+          "settings": {
+            "label": "Your privacy choices",
+            "url": "/pages/data-sharing-opt-out",
+            "icon": "tune"
+          }
+        }
+      },
+      "block_order": [
+        "ship",
+        "returns",
+        "privacy",
+        "terms",
+        "contact",
+        "choices"
+      ]
+    }
+  },
+  "order": [
+    "legal"
+  ]
+}

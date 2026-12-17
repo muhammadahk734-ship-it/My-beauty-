@@ -2,36 +2,62 @@
 {%- assign brand = s.brand | default: shop.name -%}
 <footer class="relative overflow-hidden bg-gradient-to-b from-surface to-surface-tint border-t border-outline/60">
   <span class="hc-orb w-[380px] h-[380px] bg-[#DDD2FD] -bottom-40 -right-24" aria-hidden="true"></span>
+
+  {%- comment -%} Promise strip: only things the store really does. {%- endcomment -%}
+  {%- assign perks = s.perks | newline_to_br | split: '<br />' -%}
+  {%- if s.perks != blank -%}
+  <div class="relative border-b border-outline/40">
+    <ul class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-gutter-lg grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+      {%- for line in perks -%}
+        {%- assign parts = line | strip | split: '|' -%}
+        {%- if parts.size >= 2 -%}
+        {%- assign perk_icon = parts[0] | strip -%}
+        <li class="flex items-center gap-gutter-sm min-w-0">
+          <span class="w-10 h-10 shrink-0 rounded-full bg-white shadow-soft flex items-center justify-center text-primary">{% render 'hc-icon', name: perk_icon, class: 'w-5 h-5' %}</span>
+          <span class="min-w-0">
+            <span class="block font-title text-[15px] leading-[20px] font-semibold text-heading">{{ parts[1] | strip | escape }}</span>
+            {%- if parts[2] != blank -%}<span class="block font-body text-[13px] leading-[18px] text-muted-text">{{ parts[2] | strip | escape }}</span>{%- endif -%}
+          </span>
+        </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+  {%- endif -%}
+
   <div class="relative max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-section-sm lg:py-[62px] flex flex-col lg:grid lg:grid-cols-12 gap-gutter-xl" data-reveal>
-    <div class="lg:col-span-4 flex flex-col gap-gutter-xs lg:gap-gutter-sm">
+    <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
       <span class="font-display text-[29px] leading-[38px] lg:text-[34px] lg:leading-[45px] text-heading">{{ brand | escape }}</span>
-      <p class="font-body text-body-lg text-muted-text text-pretty lg:max-w-xs">{{ s.tagline | escape }}</p>
+      <p class="font-body text-body-lg text-muted-text text-pretty">{{ s.tagline | escape }}</p>
+      {%- if s.email != blank -%}
+        <a href="mailto:{{ s.email | escape }}" class="inline-flex items-center gap-gutter-xs font-body text-[13px] leading-[18px] text-body-text hover:text-primary transition-colors min-w-0">{% render 'hc-icon', name: 'mail', class: 'w-5 h-5 shrink-0 text-primary' %}{{ s.email | escape | replace: '@', '<wbr>@' }}</a>
+      {%- endif -%}
     </div>
-    {%- comment -%} Link columns: side by side on phones, their own grid columns on desktop. {%- endcomment -%}
-    <div class="grid grid-cols-2 gap-gutter-lg lg:contents">
+    {%- comment -%} Link columns: two per row on phones, their own grid columns on desktop. {%- endcomment -%}
+    <div class="grid grid-cols-2 gap-x-gutter-lg gap-y-gutter-xl lg:col-span-6 lg:grid-cols-3">
     {%- for block in section.blocks -%}
-      <nav aria-label="{{ block.settings.title | escape }}" class="flex lg:col-span-2 flex-col gap-gutter-sm" {{ block.shopify_attributes }}>
+      <nav aria-label="{{ block.settings.title | escape }}" class="flex flex-col gap-gutter-sm min-w-0" {{ block.shopify_attributes }}>
         <h3 class="font-label text-label-sm uppercase tracking-[0.14em] text-lid-accent">{{ block.settings.title | escape }}</h3>
         {%- assign lines = block.settings.links | newline_to_br | split: '<br />' -%}
         {%- for line in lines -%}
           {%- assign parts = line | strip | split: '|' -%}
           {%- if parts.size == 2 -%}
-            <a href="{{ parts[1] | strip }}" class="group inline-flex items-center gap-1 font-body text-body-lg text-body-text transition-colors duration-state-change hover:text-primary"><span class="w-0 overflow-hidden transition-[width] duration-300 group-hover:w-3" aria-hidden="true">›</span>{{ parts[0] | strip | escape }}</a>
+            <a href="{{ parts[1] | strip }}" class="group inline-flex items-center gap-1 font-body text-body-md lg:text-body-lg text-body-text transition-colors duration-state-change hover:text-primary"><span class="w-0 overflow-hidden transition-[width] duration-300 group-hover:w-3" aria-hidden="true">›</span>{{ parts[0] | strip | escape }}</a>
           {%- endif -%}
         {%- endfor -%}
       </nav>
     {%- endfor -%}
     </div>
-    <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+    <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
       <h3 class="font-headline text-headline-md text-heading">{{ s.news_title | escape }}</h3>
       <p class="font-body text-body-md text-muted-text">{{ s.news_text | escape }}</p>
       {%- form 'customer', id: 'hc-newsletter' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
-        <div class="flex flex-col lg:flex-row lg:items-center gap-gutter-sm lg:pt-gutter-xs">
+        <div class="flex flex-col gap-gutter-sm lg:pt-gutter-xs">
           <label for="newsletter-email" class="sr-only">Email address</label>
           <input id="newsletter-email" name="contact[email]" type="email" required autocomplete="email" placeholder="{{ s.news_placeholder | escape }}" aria-describedby="newsletter-msg"
             class="flex-1 w-full h-[44px] rounded-full bg-surface border border-outline/60 px-gutter-lg font-body text-body-md text-body-text placeholder:text-muted-text transition-[box-shadow,border-color] duration-300 focus:border-primary focus:ring-0 focus:shadow-ring aria-[invalid=true]:border-error">
-          <button type="submit" class="hc-btn hc-btn-primary w-full lg:w-auto min-h-[46px]">{{ s.news_button | escape }}</button>
+          <button type="submit" class="hc-btn hc-btn-primary w-full min-h-[46px]">{{ s.news_button | escape }}</button>
         </div>
         <p id="newsletter-msg" data-newsletter-msg class="font-body text-body-md empty:hidden mt-gutter-sm {% if form.errors %}text-error{% else %}text-primary{% endif %}" aria-live="polite">
           {%- if form.posted_successfully? -%}You’re on the list. Watch your inbox for early access.{%- elsif form.errors -%}{{ form.errors.translated_fields.email | default: 'Email' }} {{ form.errors.messages.email | default: 'could not be saved. Please try again.' }}{%- endif -%}
@@ -39,8 +65,15 @@
       {%- endform -%}
     </div>
   </div>
-  <div class="relative border-t border-outline/40 py-gutter-lg px-page-margin md:px-page-margin-desktop text-center">
-    <p class="font-label text-label-sm text-muted-text">{% render 'hc-fill', text: s.copyright %}</p>
+  <div class="relative border-t border-outline/40">
+    <div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-gutter-lg flex flex-col-reverse md:flex-row items-center justify-between gap-gutter-md">
+      <p class="font-label text-label-sm text-muted-text text-center md:text-left">{% render 'hc-fill', text: s.copyright %}</p>
+      {%- if s.show_payments and shop.enabled_payment_types.size > 0 -%}
+      <ul class="flex flex-wrap items-center justify-center gap-2" aria-label="Payment methods">
+        {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'h-6 w-auto' }}</li>{%- endfor -%}
+      </ul>
+      {%- endif -%}
+    </div>
   </div>
 </footer>
 {% schema %}
@@ -49,6 +82,9 @@
   "settings": [
     { "type": "text", "id": "brand", "label": "Brand name", "default": "Deromize" },
     { "type": "text", "id": "tagline", "label": "Tagline", "default": "Beauty, backed by science. Skin · Hair · Lips." },
+    { "type": "text", "id": "email", "label": "Contact email shown in the footer" },
+    { "type": "textarea", "id": "perks", "label": "Promise strip", "info": "One per line: icon | title | small text. Icons: local_shipping, assignment_return, verified, science. Only list things that are true." },
+    { "type": "checkbox", "id": "show_payments", "label": "Show payment icons", "default": true },
     { "type": "header", "content": "Newsletter" },
     { "type": "paragraph", "content": "Sign-ups are saved as customers tagged 'newsletter' with email marketing consent (Shopify admin → Customers)." },
     { "type": "text", "id": "news_title", "label": "Heading", "default": "Private Invitations" },
@@ -71,6 +107,6 @@
       ]
     }
   ],
-  "max_blocks": 2
+  "max_blocks": 3
 }
 {% endschema %}

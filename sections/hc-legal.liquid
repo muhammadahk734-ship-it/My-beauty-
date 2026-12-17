@@ -1,0 +1,115 @@
+{%- comment -%}
+  Legal and help pages (shipping, returns, privacy, terms...). A tab menu of every legal page,
+  then the page's own text from Shopify admin → Online Store → Pages.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="relative overflow-hidden bg-gradient-to-br from-hero-from via-[#F1EDFF] to-hero-to">
+  <span class="hc-orb w-[360px] h-[360px] bg-[#D9CCFD] -top-32 -right-24" aria-hidden="true"></span>
+  <div class="relative max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pt-section-sm pb-gutter-xl lg:pt-[72px] lg:pb-[56px]">
+    {%- if s.eyebrow != blank -%}<span class="hc-eyebrow mb-gutter-sm">{{ s.eyebrow | escape }}</span>{%- endif -%}
+    <h1 class="font-headline text-[34px] leading-[42px] lg:text-[48px] lg:leading-[56px] tracking-[-0.02em] text-heading text-balance">{{ page.title | escape }}</h1>
+    {%- if s.intro != blank -%}<p class="mt-gutter-sm max-w-2xl font-body text-body-lg text-muted-text text-pretty">{{ s.intro | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-gutter-xl lg:py-[56px] lg:grid lg:grid-cols-12 lg:gap-[48px]">
+  {%- if section.blocks.size > 0 -%}
+  <nav aria-label="{{ s.nav_title | default: 'Help & legal' | escape }}" class="lg:col-span-3 mb-gutter-xl lg:mb-0">
+    <div class="lg:sticky lg:top-[140px]">
+      <p class="hidden lg:block mb-gutter-sm font-label text-label-sm uppercase tracking-[0.14em] text-lid-accent">{{ s.nav_title | escape }}</p>
+      <ul class="legal-tabs -mx-page-margin px-page-margin md:mx-0 md:px-0 flex lg:flex-col gap-gutter-xs overflow-x-auto review-row">
+        {%- for block in section.blocks -%}
+          {%- assign url = block.settings.url -%}
+          {%- assign active = false -%}
+          {%- if url == request.path -%}{%- assign active = true -%}{%- endif -%}
+          <li class="shrink-0" {{ block.shopify_attributes }}>
+            <a href="{{ url }}"{% if active %} aria-current="page"{% endif %} class="legal-tab flex items-center gap-gutter-sm rounded-full lg:rounded-md px-gutter-md lg:px-gutter-md py-2.5 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+              {% render 'hc-icon', name: block.settings.icon, class: 'w-5 h-5 shrink-0' %}
+              <span>{{ block.settings.label | escape }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </nav>
+  <script>
+    (function () {
+      var a = document.querySelector('.legal-tabs [aria-current="page"]');
+      if (!a) return;
+      var row = a.closest('.legal-tabs');
+      if (row.scrollWidth > row.clientWidth) row.scrollLeft = a.parentElement.offsetLeft - 16;
+    })();
+  </script>
+  {%- endif -%}
+
+  <div class="{% if section.blocks.size > 0 %}lg:col-span-9{% else %}lg:col-span-12{% endif %} min-w-0">
+    <article class="legal-prose hc-card p-gutter-lg md:p-gutter-xl lg:p-[44px]">
+      {%- liquid
+        assign body = page.content
+        if body == blank
+          case page.handle
+            when 'privacy', 'privacy-policy'
+              assign body = shop.privacy_policy.body
+            when 'terms', 'terms-of-service'
+              assign body = shop.terms_of_service.body
+            when 'shipping', 'shipping-policy'
+              assign body = shop.shipping_policy.body
+            when 'returns', 'refund-policy'
+              assign body = shop.refund_policy.body
+          endcase
+        endif
+        if s.brand != blank and shop.name != s.brand
+          assign body = body | replace: shop.name, s.brand
+        endif
+      -%}
+      {{ body }}
+    </article>
+    {%- if s.help_title != blank -%}
+    <aside class="mt-gutter-lg rounded-lg bg-surface-tint border border-card-border p-gutter-lg lg:p-gutter-xl flex flex-col sm:flex-row sm:items-center gap-gutter-md justify-between">
+      <div class="flex items-start gap-gutter-md">
+        <span class="w-11 h-11 shrink-0 rounded-full bg-white shadow-soft flex items-center justify-center text-primary">{% render 'hc-icon', name: 'mail', class: 'w-5 h-5' %}</span>
+        <div>
+          <p class="font-title text-title-md text-heading">{{ s.help_title | escape }}</p>
+          {%- if s.help_text != blank -%}<p class="font-body text-body-md text-muted-text">{{ s.help_text | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+      {%- if s.help_label != blank -%}<a href="{{ s.help_url }}" class="hc-btn hc-btn-primary shrink-0">{{ s.help_label | escape }}</a>{%- endif -%}
+    </aside>
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Legal page",
+  "settings": [
+    { "type": "paragraph", "content": "The page text comes from Online Store → Pages. A page left empty shows the matching Shopify policy (privacy, terms, shipping, returns). Use the tabs below to list every legal page." },
+    { "type": "text", "id": "brand", "label": "Brand name in the text", "default": "Deromize", "info": "Replaces the store's admin name (e.g. 'My Store 4') in policy text." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Help & legal" },
+    { "type": "textarea", "id": "intro", "label": "Short intro under the title" },
+    { "type": "text", "id": "nav_title", "label": "Tab menu heading", "default": "Help & legal" },
+    { "type": "header", "content": "Help box" },
+    { "type": "text", "id": "help_title", "label": "Heading", "default": "Still have a question?" },
+    { "type": "text", "id": "help_text", "label": "Text", "default": "Message us and we'll help with your order." },
+    { "type": "text", "id": "help_label", "label": "Button", "default": "Contact us" },
+    { "type": "url", "id": "help_url", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shipping" },
+        { "type": "url", "id": "url", "label": "Page" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "local_shipping", "options": [
+          { "value": "local_shipping", "label": "Truck" },
+          { "value": "assignment_return", "label": "Return" },
+          { "value": "shield", "label": "Shield" },
+          { "value": "gavel", "label": "Terms" },
+          { "value": "mail", "label": "Mail" },
+          { "value": "tune", "label": "Settings" } ] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Legal page" }]
+}
+{% endschema %}
