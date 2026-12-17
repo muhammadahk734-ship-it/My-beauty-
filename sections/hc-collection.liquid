@@ -140,6 +140,11 @@
     <p class="font-body text-body-md text-muted-text mt-gutter-xs mb-gutter-lg">{{ s.empty_hint | escape }}</p>
     <button type="button" data-reset-filters class="hc-btn hc-btn-primary">{{ s.reset_label | escape }}</button>
   </div>
+  {%- if s.view_all_label != blank and s.view_all_href != blank and request.path != s.view_all_href -%}
+    <div class="mt-gutter-xl flex justify-center" data-reveal>
+      <a href="{{ s.view_all_href }}" class="hc-btn hc-btn-primary">{{ s.view_all_label | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-5 h-5' %}</a>
+    </div>
+  {%- endif -%}
 </section>
 {% schema %}
 {
@@ -163,6 +168,9 @@
     { "type": "checkbox", "id": "hide_empty_chips", "label": "Hide chips with no products", "default": true },
     { "type": "text", "id": "all_chip", "label": "'All' filter label", "default": "All Rituals" },
     { "type": "text", "id": "all_chip_mobile", "label": "'All' filter label (phone)", "default": "All" },
+    { "type": "header", "content": "Button under the products" },
+    { "type": "text", "id": "view_all_label", "label": "Button text", "info": "e.g. See all rituals. Leave empty to hide the button." },
+    { "type": "url", "id": "view_all_href", "label": "Button link", "info": "e.g. the All Rituals page." },
     { "type": "text", "id": "empty_text", "label": "No results heading", "default": "No products found" },
     { "type": "text", "id": "empty_hint", "label": "No results hint", "default": "Try another category or search term." },
     { "type": "text", "id": "reset_label", "label": "Reset button", "default": "Reset filters" }

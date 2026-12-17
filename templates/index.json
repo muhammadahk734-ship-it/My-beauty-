@@ -85,7 +85,10 @@
     },
     "collection": {
       "type": "hc-collection",
-      "settings": {},
+      "settings": {
+        "view_all_label": "See all rituals",
+        "view_all_href": "/pages/rituals"
+      },
       "blocks": {
         "f-serums": {
           "type": "filter",
