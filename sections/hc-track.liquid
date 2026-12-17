@@ -1,0 +1,114 @@
+{%- comment -%}
+  Track your order: paste the tracking number from the shipping email and open it on a
+  multi-carrier tracking site. No order data is stored on this page.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="relative overflow-hidden bg-gradient-to-br from-hero-from via-[#F1EDFF] to-hero-to">
+  <span class="hc-orb w-[380px] h-[380px] bg-[#D9CCFD] -top-32 -right-24" aria-hidden="true"></span>
+  <span class="hc-orb w-[300px] h-[300px] bg-[#EDE9FE] bottom-[-140px] left-1/4 [animation-delay:-8s]" aria-hidden="true"></span>
+  <div class="relative max-w-3xl mx-auto px-page-margin md:px-page-margin-desktop pt-section-sm pb-section-sm lg:pt-[72px] lg:pb-[64px] text-center">
+    {%- if s.eyebrow != blank -%}<span class="hc-eyebrow mb-gutter-sm justify-center">{{ s.eyebrow | escape }}</span>{%- endif -%}
+    <h1 class="font-headline text-[34px] leading-[42px] lg:text-[48px] lg:leading-[56px] tracking-[-0.02em] text-heading text-balance">{{ page.title | escape }}</h1>
+    {%- if s.intro != blank -%}<p class="mt-gutter-sm mx-auto max-w-xl font-body text-body-lg text-muted-text text-pretty">{{ s.intro | escape }}</p>{%- endif -%}
+
+    <form id="track-form" class="hc-card mt-gutter-xl p-gutter-md md:p-gutter-lg text-left" data-track-url="{{ s.track_url | escape }}" novalidate>
+      <label for="track-number" class="block mb-gutter-xs font-label text-label-lg text-heading">{{ s.field_label | escape }}</label>
+      <div class="flex flex-col sm:flex-row gap-gutter-sm">
+        <input id="track-number" name="tracking" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="{{ s.placeholder | escape }}" aria-describedby="track-msg"
+          class="flex-1 min-w-0 h-[50px] rounded-full bg-surface border border-outline/60 px-gutter-lg font-body text-body-lg text-body-text placeholder:text-muted-text focus:border-primary focus:ring-0 focus:shadow-ring aria-[invalid=true]:border-error">
+        <button type="submit" class="hc-btn hc-btn-primary min-h-[50px] shrink-0">{% render 'hc-icon', name: 'local_shipping', class: 'w-5 h-5' %}{{ s.button | escape }}</button>
+      </div>
+      <p id="track-msg" class="mt-gutter-xs font-body text-body-md text-muted-text" aria-live="polite">{{ s.field_help | escape }}</p>
+    </form>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-section-sm lg:py-section-lg">
+  <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-center mb-gutter-lg lg:mb-[37px]">{{ s.steps_title | escape }}</h2>
+  <ol class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg">
+    {%- for block in section.blocks -%}
+      <li class="hc-card relative p-gutter-lg lg:p-gutter-xl" {{ block.shopify_attributes }}>
+        <span class="absolute top-3 right-5 font-display text-[56px] leading-none text-primary/10 select-none" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+        <span class="w-12 h-12 rounded-full bg-surface-tint text-primary flex items-center justify-center mb-gutter-md">{% render 'hc-icon', name: block.settings.icon, class: 'w-6 h-6' %}</span>
+        <h3 class="font-title text-title-lg text-heading mb-gutter-xs">{{ block.settings.title | escape }}</h3>
+        <p class="font-body text-body-md text-muted-text text-pretty">{{ block.settings.text | escape }}</p>
+      </li>
+    {%- endfor -%}
+  </ol>
+
+  <div class="mt-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-md lg:gap-gutter-lg">
+    <a href="{{ routes.account_url }}" class="group rounded-lg bg-surface-tint border border-card-border p-gutter-lg flex items-center gap-gutter-md hover:border-primary/40 transition-colors">
+      <span class="w-11 h-11 shrink-0 rounded-full bg-white shadow-soft flex items-center justify-center text-primary">{% render 'hc-icon', name: 'shopping_bag', class: 'w-5 h-5' %}</span>
+      <span class="min-w-0 flex-1"><span class="block font-title text-title-md text-heading">{{ s.account_title | escape }}</span><span class="block font-body text-body-md text-muted-text">{{ s.account_text | escape }}</span></span>
+      {% render 'hc-icon', name: 'chevron_right', class: 'w-5 h-5 text-primary shrink-0' %}
+    </a>
+    <a href="{{ s.help_url | default: '/pages/contact' }}" class="group rounded-lg bg-surface-tint border border-card-border p-gutter-lg flex items-center gap-gutter-md hover:border-primary/40 transition-colors">
+      <span class="w-11 h-11 shrink-0 rounded-full bg-white shadow-soft flex items-center justify-center text-primary">{% render 'hc-icon', name: 'mail', class: 'w-5 h-5' %}</span>
+      <span class="min-w-0 flex-1"><span class="block font-title text-title-md text-heading">{{ s.help_title | escape }}</span><span class="block font-body text-body-md text-muted-text">{{ s.help_text | escape }}</span></span>
+      {% render 'hc-icon', name: 'chevron_right', class: 'w-5 h-5 text-primary shrink-0' %}
+    </a>
+  </div>
+  {%- if page.content != blank -%}<div class="legal-prose mt-gutter-xl max-w-3xl mx-auto">{{ page.content }}</div>{%- endif -%}
+</section>
+
+<script>
+  (function () {
+    var form = document.getElementById('track-form');
+    if (!form) return;
+    var input = form.querySelector('input');
+    var msg = document.getElementById('track-msg');
+    var help = msg.textContent;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var num = input.value.replace(/[^A-Za-z0-9-]/g, '').toUpperCase();
+      if (num.length < 6) {
+        input.setAttribute('aria-invalid', 'true');
+        msg.textContent = {{ s.error | json }};
+        msg.className = 'mt-gutter-xs font-body text-body-md text-error';
+        input.focus();
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      msg.textContent = help;
+      msg.className = 'mt-gutter-xs font-body text-body-md text-muted-text';
+      window.open(form.dataset.trackUrl.replace('{number}', encodeURIComponent(num)), '_blank', 'noopener');
+    });
+  })();
+</script>
+{% schema %}
+{
+  "name": "Track order",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Order help" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Paste the tracking number from your shipping confirmation email to see where your parcel is." },
+    { "type": "text", "id": "field_label", "label": "Field label", "default": "Tracking number" },
+    { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "e.g. LV123456789EE" },
+    { "type": "text", "id": "field_help", "label": "Help under the field", "default": "Opens your parcel's live status on 17TRACK in a new tab. Works with all carriers." },
+    { "type": "text", "id": "button", "label": "Button", "default": "Track parcel" },
+    { "type": "text", "id": "error", "label": "Error message", "default": "Please enter the tracking number from your shipping email." },
+    { "type": "text", "id": "track_url", "label": "Tracking site address", "default": "https://t.17track.net/en#nums={number}", "info": "{number} is replaced with the customer's tracking number." },
+    { "type": "header", "content": "Steps" },
+    { "type": "text", "id": "steps_title", "label": "Heading", "default": "Where to find your tracking number" },
+    { "type": "header", "content": "Help links" },
+    { "type": "text", "id": "account_title", "label": "Account link title", "default": "View my orders" },
+    { "type": "text", "id": "account_text", "label": "Account link text", "default": "Sign in to see every order and its status." },
+    { "type": "text", "id": "help_title", "label": "Help link title", "default": "Need help with an order?" },
+    { "type": "text", "id": "help_text", "label": "Help link text", "default": "Message us with your order number." },
+    { "type": "url", "id": "help_url", "label": "Help link" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "mail", "options": [
+          { "value": "mail", "label": "Mail" }, { "value": "local_shipping", "label": "Truck" },
+          { "value": "verified", "label": "Check" }, { "value": "search", "label": "Search" }, { "value": "shopping_bag", "label": "Bag" } ] },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Track order" }]
+}
+{% endschema %}

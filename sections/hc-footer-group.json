@@ -7,7 +7,7 @@
       "settings": {
         "tagline": "Face care and bath rituals. Free shipping to the US & EU.",
         "email": "muhammadahk734@gmail.com",
-        "perks": "local_shipping | Free shipping | To the US & EU\nassignment_return | 30-day returns | Free return shipping\nverified | Secure checkout | Powered by Shopify\nscience | Full ingredient lists | On every product",
+        "perks": "local_shipping | Free shipping | To the US & EU\nassignment_return | Damage cover | Free replacement or refund\nverified | Secure checkout | Powered by Shopify\nscience | Full ingredient lists | On every product",
         "show_payments": true
       },
       "blocks": {
@@ -22,7 +22,7 @@
           "type": "column",
           "settings": {
             "title": "Help",
-            "links": "Contact us | /pages/contact\nShipping | /pages/shipping\nReturns & refunds | /pages/returns"
+            "links": "Track order | /pages/track-order\nContact us | /pages/contact\nShipping | /pages/shipping\nReturns & refunds | /pages/returns"
           }
         },
         "legal": {

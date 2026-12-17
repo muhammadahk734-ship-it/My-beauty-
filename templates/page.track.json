@@ -1,0 +1,45 @@
+{
+  "layout": "hanicosell",
+  "sections": {
+    "track": {
+      "type": "hc-track",
+      "settings": {
+        "help_url": "/pages/contact"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "icon": "mail",
+            "title": "Check your shipping email",
+            "text": "When your order is dispatched, we email you a shipping confirmation with your tracking number and a tracking link."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "icon": "search",
+            "title": "Paste the number above",
+            "text": "Copy the tracking number from that email into the box at the top of this page and press Track parcel."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "icon": "local_shipping",
+            "title": "Follow your parcel",
+            "text": "Orders are prepared in 3–7 business days. EU delivery takes 5–10 business days and US delivery 10–20 business days after dispatch."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    }
+  },
+  "order": [
+    "track"
+  ]
+}

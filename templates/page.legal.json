@@ -60,9 +60,18 @@
             "url": "/pages/data-sharing-opt-out",
             "icon": "tune"
           }
+        },
+        "track": {
+          "type": "tab",
+          "settings": {
+            "label": "Track order",
+            "url": "/pages/track-order",
+            "icon": "search"
+          }
         }
       },
       "block_order": [
+        "track",
         "ship",
         "returns",
         "privacy",

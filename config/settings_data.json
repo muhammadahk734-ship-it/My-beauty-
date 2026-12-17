@@ -8,7 +8,8 @@
       }
     },
     "hc_free_shipping_threshold": 0,
-    "hc_offer_trust1": "Free shipping to the US & EU"
+    "hc_offer_trust1": "Free shipping to the US & EU",
+    "hc_offer_trust3": "Free damage replacement"
   },
   "presets": {
     "Default": {}

@@ -131,8 +131,8 @@
         "delivery_skip": "0,6",
         "delivery_holidays": "",
         "delivery_note": "Business days. Times can vary by location and carrier.",
-        "returns_note": "Shipping & returns information",
-        "returns_link": "/pages/shipping-and-returns"
+        "returns_note": "Returns & refunds policy",
+        "returns_link": "/pages/returns"
       }
     },
     "reviews": {
@@ -177,7 +177,7 @@
         "btn2_link": "/collections/all",
         "perk1": "Free shipping to the US & EU",
         "perk2": "Secure checkout",
-        "perk3": "Easy returns",
+        "perk3": "Free damage replacement",
         "show_rating": true,
         "chip_text": "Up to 20% off bundles"
       }
