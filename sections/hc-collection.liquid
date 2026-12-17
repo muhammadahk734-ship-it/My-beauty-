@@ -82,9 +82,15 @@
       <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-heading text-balance">{{ s.title | escape }}</h2>
     </div>
     <div class="-mx-page-margin px-page-margin md:mx-0 md:px-0 flex md:flex-wrap items-center gap-gutter-sm overflow-x-auto review-row" role="group" aria-label="Filter products by category">
+      {%- if s.all_chip_href != blank and request.path != s.all_chip_href -%}
+      <a href="{{ s.all_chip_href }}" aria-pressed="true" class="filter-chip shrink-0 inline-flex items-center justify-center gap-1 rounded-full min-h-[44px] px-gutter-lg font-label text-label-lg">
+        {{ s.all_chip | escape }}{% render 'hc-icon', name: 'chevron_right', class: 'w-4 h-4' %}
+      </a>
+      {%- else -%}
       <button type="button" data-filter="all" aria-pressed="true" class="filter-chip shrink-0 inline-flex items-center justify-center rounded-full min-h-[44px] px-gutter-lg font-label text-label-lg">
         {{ s.all_chip | escape }}
       </button>
+      {%- endif -%}
       {%- for block in section.blocks -%}
         {%- assign cid = block.settings.id | handleize -%}
         {%- assign ckey = ',' | append: cid | append: ',' -%}
@@ -167,6 +173,7 @@
     { "type": "checkbox", "id": "auto_chips", "label": "Add a chip for each product type", "default": true, "info": "Automatic mode. Uses the Product type field, e.g. Serum." },
     { "type": "checkbox", "id": "hide_empty_chips", "label": "Hide chips with no products", "default": true },
     { "type": "text", "id": "all_chip", "label": "'All' filter label", "default": "All Rituals" },
+    { "type": "url", "id": "all_chip_href", "label": "'All' button opens a page", "info": "Optional. Pick the All Rituals page to make this button open it instead of filtering." },
     { "type": "text", "id": "all_chip_mobile", "label": "'All' filter label (phone)", "default": "All" },
     { "type": "header", "content": "Button under the products" },
     { "type": "text", "id": "view_all_label", "label": "Button text", "info": "e.g. See all rituals. Leave empty to hide the button." },

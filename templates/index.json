@@ -87,7 +87,8 @@
       "type": "hc-collection",
       "settings": {
         "view_all_label": "See all rituals",
-        "view_all_href": "/pages/rituals"
+        "view_all_href": "/pages/rituals",
+        "all_chip_href": "/pages/rituals"
       },
       "blocks": {
         "f-serums": {
