@@ -29,18 +29,17 @@
         <input type="hidden" name="contact[tags]" value="newsletter">
         <div class="flex flex-col lg:flex-row lg:items-center gap-gutter-sm lg:pt-gutter-xs">
           <label for="newsletter-email" class="sr-only">Email address</label>
-          <input id="newsletter-email" name="contact[email]" type="email" required autocomplete="email" placeholder="{{ s.news_placeholder | escape }}" data-placeholder-mobile="{{ s.news_placeholder_mobile | default: s.news_placeholder | escape }}" aria-describedby="newsletter-msg"
+          <input id="newsletter-email" name="contact[email]" type="email" required autocomplete="email" placeholder="{{ s.news_placeholder | escape }}" aria-describedby="newsletter-msg"
             class="flex-1 w-full h-[44px] rounded-full bg-surface border border-outline/60 px-gutter-lg font-body text-body-md text-body-text placeholder:text-muted-text transition-[box-shadow,border-color] duration-300 focus:border-primary focus:ring-0 focus:shadow-ring aria-[invalid=true]:border-error">
-          <button type="submit" class="hc-btn hc-btn-primary w-full lg:w-auto min-h-[46px]"><span class="lg:hidden">{{ s.news_button_mobile | default: s.news_button | escape }}</span><span class="hidden lg:inline">{{ s.news_button | escape }}</span></button>
+          <button type="submit" class="hc-btn hc-btn-primary w-full lg:w-auto min-h-[46px]">{{ s.news_button | escape }}</button>
         </div>
         <p id="newsletter-msg" data-newsletter-msg class="font-body text-body-md empty:hidden mt-gutter-sm {% if form.errors %}text-error{% else %}text-primary{% endif %}" aria-live="polite">
           {%- if form.posted_successfully? -%}You’re on the list. Watch your inbox for early access.{%- elsif form.errors -%}{{ form.errors.translated_fields.email | default: 'Email' }} {{ form.errors.messages.email | default: 'could not be saved. Please try again.' }}{%- endif -%}
         </p>
       {%- endform -%}
     </div>
-    <p class="lg:hidden font-label text-label-sm text-muted-text text-center">{% render 'hc-fill', text: s.copyright_mobile %}</p>
   </div>
-  <div class="relative hidden lg:block border-t border-outline/40 py-gutter-lg px-page-margin-desktop text-center">
+  <div class="relative border-t border-outline/40 py-gutter-lg px-page-margin md:px-page-margin-desktop text-center">
     <p class="font-label text-label-sm text-muted-text">{% render 'hc-fill', text: s.copyright %}</p>
   </div>
 </footer>

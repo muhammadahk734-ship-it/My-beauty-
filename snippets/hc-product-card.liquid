@@ -86,15 +86,15 @@
       </div>
     </div>
     {%- if b.concern != blank or b.concern_short != blank -%}
-      <span class="inline-flex items-center gap-1 font-label text-label-sm text-italic-accent mb-gutter-xs">{% render 'hc-icon', name: 'spa', class: 'w-4 h-4' %}<span class="lg:hidden">{{ b.concern_short | default: b.concern | escape }}</span><span class="hidden lg:inline">{{ b.concern | escape }}</span></span>
+      <span class="inline-flex items-center gap-1 font-label text-label-sm text-italic-accent mb-gutter-xs">{% render 'hc-icon', name: 'spa', class: 'w-4 h-4' %}{{ b.concern | escape }}</span>
     {%- endif -%}
     <header class="mb-gutter-sm">
       <h3 class="font-title text-title-md lg:text-title-lg text-heading">
         {%- if p != blank -%}<a href="{{ p.url }}" class="transition-colors duration-state-change hover:text-primary">{%- endif -%}
-        <span class="lg:hidden">{{ short | escape }}</span><span class="hidden lg:inline">{{ name | escape }}</span>
+        {{ name | escape }}
         {%- if p != blank -%}</a>{%- endif -%}
       </h3>
-      {%- if subtitle != blank -%}<p class="hidden lg:block mt-1 font-body text-body-md text-muted-text">{{ subtitle | escape }}</p>{%- endif -%}
+      {%- if subtitle != blank -%}<p class="mt-1 font-body text-body-md text-muted-text">{{ subtitle | escape }}</p>{%- endif -%}
       {%- comment -%} Real rating only, from the review app's standard fields (Judge.me keeps them in sync). {%- endcomment -%}
       {%- liquid
         assign pr = p.metafields.reviews.rating.value

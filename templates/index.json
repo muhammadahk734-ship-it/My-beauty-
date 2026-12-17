@@ -229,47 +229,11 @@
     "reviews": {
       "type": "hc-reviews",
       "settings": {
-        "eyebrow": "Community Notes",
-        "title": "Loved by Our Ritualists"
+        "eyebrow": "Customer reviews",
+        "title": "What our customers say"
       },
-      "blocks": {
-        "r0": {
-          "type": "review",
-          "settings": {
-            "name": "Elena Rostova",
-            "rating": 5,
-            "product": "Serum",
-            "quote": "The Velvet Plum Peptide Serum feels like liquid silk. Within two weeks my skin barrier felt calmer and noticeably more luminous.",
-            "verified_buyer": false
-          }
-        },
-        "r1": {
-          "type": "review",
-          "settings": {
-            "name": "Sora Lindqvist",
-            "rating": 5,
-            "product": "Cloud Cream",
-            "quote": "I replaced three heavy creams with the Rose Ceramide Cloud Cream. Zero stickiness, gorgeous plum-lidded jar on my vanity.",
-            "verified_buyer": false
-          }
-        },
-        "r2": {
-          "type": "review",
-          "settings": {
-            "name": "Maya Chen",
-            "rating": 5,
-            "product": "Lip Glaze",
-            "quote": "Silk Berry Peptide Lip Glaze gives the prettiest sheer rose tint and actually heals dry lips overnight.",
-            "verified_buyer": false
-          }
-        }
-      },
-      "block_order": [
-        "r0",
-        "r1",
-        "r2"
-      ],
-      "disabled": true
+      "blocks": {},
+      "block_order": []
     },
     "videos": {
       "type": "hc-video-cards",

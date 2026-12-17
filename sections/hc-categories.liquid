@@ -1,11 +1,11 @@
 {%- assign s = section.settings -%}
 <section id="categories" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-section-sm lg:py-section-lg scroll-mt-header">
   {% render 'hc-heading', eyebrow: s.eyebrow, title: s.title, link_label: s.link_label, link_href: s.link_href %}
-  {%- comment -%} Compact tiles: icon above the name on phones and tablets, icon beside it on desktop. Up to 6 categories sit on one row on desktop. {%- endcomment -%}
+  {%- comment -%} Same tile on every screen: icon beside the name and description. Up to 6 categories sit on one row on desktop. {%- endcomment -%}
   {%- liquid
     case section.blocks.size
       when 3
-        assign cols = '!grid-cols-3 md:grid-cols-3'
+        assign cols = 'md:grid-cols-3'
       when 5
         assign cols = 'md:grid-cols-3 lg:grid-cols-5'
       when 6
@@ -14,17 +14,17 @@
         assign cols = 'md:grid-cols-4'
     endcase
   -%}
-  <div class="grid grid-cols-2 {{ cols }} gap-gutter-sm md:gap-gutter-md" data-reveal-stagger>
+  <div class="grid grid-cols-1 sm:grid-cols-2 {{ cols }} gap-gutter-sm md:gap-gutter-md" data-reveal-stagger>
     {%- for block in section.blocks -%}
       {%- assign b = block.settings -%}
-      <a href="{% if b.filter != blank %}#collection{% else %}{{ b.href }}{% endif %}"{% if b.filter != blank %} data-category-jump="{{ b.filter | handleize }}"{% endif %} data-reveal class="cat-tile group relative overflow-hidden flex flex-col lg:flex-row items-center gap-gutter-sm lg:gap-3 text-center lg:text-left rounded-lg bg-gradient-to-br from-surface-tint to-surface-soft border border-card-border px-gutter-sm py-gutter-md lg:pl-gutter-md lg:pr-[28px]" {{ block.shopify_attributes }}>
+      <a href="{% if b.filter != blank %}#collection{% else %}{{ b.href }}{% endif %}"{% if b.filter != blank %} data-category-jump="{{ b.filter | handleize }}"{% endif %} data-reveal class="cat-tile group relative overflow-hidden flex flex-row items-center gap-3 text-left rounded-lg bg-gradient-to-br from-surface-tint to-surface-soft border border-card-border pl-gutter-md pr-[28px] py-gutter-md" {{ block.shopify_attributes }}>
         <span class="absolute -top-8 -right-8 w-20 h-20 rounded-full bg-white/50 blur-2xl transition-transform duration-700 group-hover:scale-150" aria-hidden="true"></span>
         <span class="cat-icon relative shrink-0 w-11 h-11 rounded-full bg-white shadow-soft flex items-center justify-center text-primary">{% render 'hc-icon', name: b.icon, class: 'w-[22px] h-[22px]' %}</span>
         <span class="relative min-w-0 flex-1">
-          <span class="block font-headline font-semibold text-[15px] leading-[20px] lg:text-[16px] lg:leading-[22px] text-heading tracking-[-0.01em]">{{ b.name | escape }}</span>
-          {%- if b.text != blank -%}<span class="hidden lg:block mt-0.5 font-body text-[13px] leading-[18px] text-muted-text line-clamp-2">{{ b.text | escape }}</span>{%- endif -%}
+          <span class="block font-headline font-semibold text-[16px] leading-[22px] text-heading tracking-[-0.01em]">{{ b.name | escape }}</span>
+          {%- if b.text != blank -%}<span class="block mt-0.5 font-body text-[13px] leading-[18px] text-muted-text line-clamp-2">{{ b.text | escape }}</span>{%- endif -%}
         </span>
-        <span class="cat-more hidden lg:inline-flex absolute right-1.5 top-1/2 -mt-3 w-6 h-6 rounded-full bg-white/80 items-center justify-center text-primary" aria-hidden="true">{% render 'hc-icon', name: 'chevron_right', class: 'w-4 h-4' %}</span>
+        <span class="cat-more inline-flex absolute right-1.5 top-1/2 -mt-3 w-6 h-6 rounded-full bg-white/80 items-center justify-center text-primary" aria-hidden="true">{% render 'hc-icon', name: 'chevron_right', class: 'w-4 h-4' %}</span>
       </a>
     {%- endfor -%}
   </div>

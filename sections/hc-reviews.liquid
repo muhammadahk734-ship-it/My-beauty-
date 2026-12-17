@@ -27,14 +27,20 @@
     {%- endfor -%}
   </div>
 </section>
+{%- elsif request.design_mode -%}
+<section id="reviews" class="max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop pb-section-sm">
+  <div class="rounded-lg border border-dashed border-outline bg-surface-tint p-gutter-lg text-center font-body text-body-md text-muted-text">
+    Reviews section: add a <strong>Review</strong> block for each real customer review. Shoppers don't see this section until it has one.
+  </div>
+</section>
 {%- endif -%}
 {% schema %}
 {
   "name": "Deromize reviews",
   "settings": [
     { "type": "paragraph", "content": "Add only real customer reviews. The section stays hidden until it has at least one." },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Community Notes" },
-    { "type": "text", "id": "title", "label": "Heading", "default": "Loved by Our Ritualists" }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Customer reviews" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "What our customers say" }
   ],
   "blocks": [
     {
@@ -45,6 +51,7 @@
         { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
         { "type": "textarea", "id": "quote", "label": "Review" },
         { "type": "text", "id": "product", "label": "Product" },
+        { "type": "paragraph", "content": "Copy the customer's words as written. Tick the box below only if they bought from you." },
         { "type": "checkbox", "id": "verified_buyer", "label": "Confirmed buyer", "default": false }
       ]
     }

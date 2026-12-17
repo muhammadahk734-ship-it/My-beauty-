@@ -83,7 +83,7 @@
     </div>
     <div class="-mx-page-margin px-page-margin md:mx-0 md:px-0 flex md:flex-wrap items-center gap-gutter-sm overflow-x-auto review-row" role="group" aria-label="Filter products by category">
       <button type="button" data-filter="all" aria-pressed="true" class="filter-chip shrink-0 inline-flex items-center justify-center rounded-full min-h-[44px] px-gutter-lg font-label text-label-lg">
-        <span class="lg:hidden">{{ s.all_chip_mobile | default: s.all_chip | escape }}</span><span class="hidden lg:inline">{{ s.all_chip | escape }}</span>
+        {{ s.all_chip | escape }}
       </button>
       {%- for block in section.blocks -%}
         {%- assign cid = block.settings.id | handleize -%}
@@ -97,7 +97,7 @@
         {%- endif -%}
         {%- if block.type == 'filter' and show_chip -%}
           <button type="button" data-filter="{{ block.settings.id | handleize }}" aria-pressed="false" class="filter-chip shrink-0 inline-flex items-center justify-center rounded-full min-h-[44px] px-gutter-lg font-label text-label-lg" {{ block.shopify_attributes }}>
-            <span class="lg:hidden">{{ block.settings.label_mobile | default: block.settings.label | escape }}</span><span class="hidden lg:inline">{{ block.settings.label | escape }}</span>
+            {{ block.settings.label | escape }}
           </button>
         {%- endif -%}
       {%- endfor -%}

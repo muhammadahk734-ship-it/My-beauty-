@@ -10,7 +10,7 @@ export function initShopifyNewsletter() {
     const msg = form.querySelector('[data-newsletter-msg]');
     const mq = window.matchMedia('(max-width: 1023px)');
     const desktopPh = input.getAttribute('placeholder');
-    const setPh = () => { input.placeholder = mq.matches ? input.dataset.placeholderMobile : desktopPh; };
+    const setPh = () => { input.placeholder = (mq.matches && input.dataset.placeholderMobile) || desktopPh; };
     setPh();
     mq.addEventListener?.('change', setPh);
     const showError = (text) => { msg.textContent = text; msg.className = 'font-body text-body-md mt-gutter-sm text-error'; };

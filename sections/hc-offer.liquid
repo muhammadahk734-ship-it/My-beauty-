@@ -9,9 +9,9 @@
     <span class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-white/40 blur-3xl" aria-hidden="true"></span>
     <div class="relative flex flex-col gap-gutter-md">
       <span class="hc-eyebrow">{{ s.eyebrow | escape }}</span>
-      <h2 class="font-display text-[29px] leading-[38px] lg:text-[43px] lg:leading-[55px] text-heading text-balance"><span class="lg:hidden">{% render 'hc-fill', text: s.title_mobile %}</span><span class="hidden lg:inline">{% render 'hc-fill', text: s.title %}</span></h2>
+      <h2 class="font-display text-[29px] leading-[38px] lg:text-[43px] lg:leading-[55px] text-heading text-balance">{% render 'hc-fill', text: s.title %}</h2>
       <div class="flex flex-wrap items-center gap-gutter-sm font-body text-body-lg text-body-text">
-        <span class="lg:hidden">{{ s.before_mobile | escape }}</span><span class="hidden lg:inline">{{ s.before | escape }}</span>
+        {{ s.before | escape }}
         {%- if code != blank -%}
           <span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface/90 border-2 border-dashed border-primary/40 pl-gutter-md pr-1 py-1 shadow-soft">
             <span class="font-mono text-mono-sm text-heading">{{ code | escape }}</span>
@@ -20,7 +20,7 @@
             </button>
           </span>
         {%- endif -%}
-        <span class="lg:hidden">{{ s.after_mobile | escape }}</span><span class="hidden lg:inline">{{ s.after | escape }}</span>
+        {{ s.after | escape }}
       </div>
     </div>
     {%- if s.cta_label != blank -%}
